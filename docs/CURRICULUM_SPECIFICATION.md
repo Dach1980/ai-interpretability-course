@@ -74,278 +74,253 @@
 # Этап 0. Научная и вычислительная грамотность
 
 ### Модуль 0. Введение в исследование интерпретируемости
-**Темы:** что такое AI/ML/DL; понятия interpretability, explainability, transparency, accountability; различие глобального и локального объяснения; post-hoc и intrinsically interpretable models; model-agnostic и model-specific; XAI vs Mechanistic Interpretability; типы исследовательских вопросов; ограничения объяснений.
-
+**Темы:** AI, ML и DL; interpretability, explainability, transparency и accountability; глобальные и локальные объяснения; post-hoc и intrinsically interpretable models; model-agnostic и model-specific методы; XAI и Mechanistic Interpretability; исследовательские вопросы и ограничения объяснений.  
 **Предпосылки:** отсутствуют.  
-**Результат:** обучающийся различает классы задач и умеет сформулировать вопрос, на который метод объяснения может ответить.  
-**Практика:** классификация реальных утверждений об объяснимости; разбор случаев, где объяснение не является доказательством.
+**Результат:** обучающийся различает классы задач интерпретируемости и формулирует проверяемый вопрос к модели.  
+**Практика:** классификация утверждений об объяснимости; разбор случаев, где объяснение не является доказательством механизма.
 
 ### Модуль 1. Инструментарий исследователя
-**Темы:** терминал; Git/GitHub; структура проекта; Python environment; Jupyter; VS Code; pip; requirements/lock files; воспроизводимость; логирование; seeds; CPU/GPU; основы Linux/Windows CLI.
+**Темы:** терминал; Git/GitHub; структура проекта; Python environments; Jupyter; VS Code; pip; зависимости и lock files; воспроизводимость; логирование; seeds; CPU/GPU; основы командной строки Windows/Linux.  
+**Предпосылки:** базовая работа с компьютером.  
+**Результат:** воспроизводимое окружение, запуск ноутбуков и фиксация программной конфигурации.  
+**Практика:** репозиторий лабораторной работы с README, конфигурацией и журналом запуска.
 
-**Предпосылки:** базовая работа с ПК.  
-**Результат:** создано воспроизводимое окружение курса, студент умеет запускать ноутбуки и фиксировать версии.  
-**Практика:** репозиторий лабораторной работы с README и конфигурацией.
-
-# Этап I. Фундамент
+# Этап I. Фундаментальные знания
 
 ### Модуль 2. Python для научных вычислений
-**Темы:** типы данных, выражения, условия, циклы, функции, области видимости, модули, пакеты, исключения, файлы, итераторы, генераторы, comprehensions, классы, typing, тестирование, отладка, профилирование.
-
+**Темы:** типы данных; выражения и операторы; условия и циклы; функции; области видимости; модули и пакеты; исключения; файлы; итераторы и генераторы; comprehensions; классы; typing; тестирование; отладка и профилирование.  
 **Предпосылки:** модуль 1.  
-**Результат:** самостоятельные небольшие программы и тестируемые экспериментальные скрипты.  
-**Практика:** обработка CSV/JSON, расчёт метрик, визуализация, pytest.
+**Результат:** самостоятельные исследовательские скрипты и тестируемые программы.  
+**Практика:** обработка CSV/JSON, расчёт метрик и тестирование с pytest.
 
 ### Модуль 3. NumPy, pandas и визуализация данных
-**Темы:** ndarray, shape/dtype, индексация, broadcasting, векторизация, матричные операции, DataFrame, пропуски, группировки, Matplotlib, распределения и диагностические графики.
-
+**Темы:** ndarray; shape/dtype; индексация; broadcasting; векторизация; матричные операции; DataFrame; пропуски; группировки; Matplotlib; распределения и диагностические графики.  
 **Предпосылки:** модуль 2.  
-**Результат:** обработка табличных данных и визуальная проверка результатов эксперимента.  
+**Результат:** обработка табличных и числовых данных, визуальная диагностика экспериментов.  
 **Практика:** исследовательский анализ небольшого датасета.
 
 ### Модуль 4. Математика I: алгебра и функции
-**Темы:** множества, числа, степени и логарифмы, функции и графики, суммы, произведения, системы уравнений, экспонента, sigmoid, softmax, нормы и расстояния.
-
+**Темы:** множества и числа; степени и логарифмы; функции и графики; суммы и произведения; системы уравнений; экспонента; sigmoid; softmax; нормы и расстояния.  
 **Предпосылки:** школьная алгебра.  
-**Результат:** чтение математической записи ML-алгоритмов.
+**Результат:** чтение математической записи алгоритмов ML и DL.  
+**Практика:** исследование функций активации и геометрии простых преобразований.
 
 ### Модуль 5. Математика II: линейная алгебра
-**Темы:** скаляры, векторы, матрицы, тензоры; линейные комбинации; линейная независимость; базис и размерность; скалярное произведение; матричное умножение; ранг; проекции; собственные значения и векторы; ортогональность; SVD; PCA.
-
+**Темы:** скаляры, векторы, матрицы и тензоры; линейные комбинации; независимость; базис и размерность; скалярное произведение; матричное умножение; ранг; проекции; собственные значения и векторы; ортогональность; SVD; PCA.  
 **Предпосылки:** модуль 4.  
 **Результат:** понимание геометрии векторных представлений и матричных преобразований.  
-**Практика:** PCA и анализ геометрии embeddings.
+**Практика:** PCA и исследование геометрии embeddings.
 
 ### Модуль 6. Математика III: анализ и оптимизация
-**Темы:** предел и непрерывность на интуитивном уровне; производная; частная производная; градиент; Jacobian; chain rule; directional derivative; Taylor expansion; Hessian; gradient descent; learning rate; вычислительный граф.
-
+**Темы:** предел и непрерывность на интуитивном уровне; производная; частная производная; градиент; Jacobian; chain rule; directional derivative; Taylor expansion; Hessian; gradient descent; learning rate; вычислительный граф.  
 **Предпосылки:** модули 4–5.  
-**Результат:** понимание backpropagation, градиентных объяснений и якобианных методов.  
-**Практика:** численное и аналитическое дифференцирование функций.
+**Результат:** понимание backpropagation, градиентных атрибуций и якобианных методов.  
+**Практика:** аналитическое и численное дифференцирование.
 
 ### Модуль 7. Математика IV: вероятность и статистика
-**Темы:** случайные события и величины; условная вероятность; Bayes; основные распределения; ожидание и дисперсия; выборка; оценивание; доверительные интервалы; проверка гипотез; bootstrap; корреляция; множественные сравнения; энтропия, cross-entropy и KL divergence.
-
+**Темы:** случайные события и величины; условная вероятность; Bayes; основные распределения; ожидание и дисперсия; выборка; оценивание; доверительные интервалы; проверка гипотез; bootstrap; корреляция; множественные сравнения; энтропия, cross-entropy и KL divergence.  
 **Предпосылки:** модуль 4.  
 **Результат:** корректная интерпретация статистических результатов и неопределённости.  
 **Практика:** bootstrap-интервалы и сравнение экспериментальных групп.
 
 ### Модуль 8. Основы машинного обучения
-**Темы:** постановка задачи; признаки и целевая переменная; supervised/unsupervised learning; регрессия и классификация; train/validation/test; cross-validation; leakage; bias-variance; overfitting; regularization; метрики; калибровка; class imbalance; baseline.
-
+**Темы:** постановка задачи; признаки и целевая переменная; supervised/unsupervised learning; регрессия и классификация; train/validation/test; cross-validation; leakage; bias-variance; overfitting; regularization; метрики; калибровка; дисбаланс классов; baseline.  
 **Предпосылки:** модули 2–7.  
 **Результат:** обучение и оценка базовых ML-моделей без утечки данных.  
 **Практика:** baseline-модель, анализ ошибок и отчёт о качестве.
 
-### Модуль 9. Глубокое обучение и PyTorch
-**Темы:** нейрон как вычислительный элемент; MLP; activation functions; loss functions; forward pass; backpropagation; optimizers; batching; initialization; normalization; dropout; GPU; tensors; autograd; training loop; checkpoints.
-
+### Модуль 9. Deep Learning и PyTorch
+**Темы:** нейрон как вычислительный элемент; MLP; обзор CNN; свёртка и pooling на вводном уровне; activation и loss functions; forward pass; backpropagation; optimizers; batching; initialization; normalization; dropout; residual connections на концептуальном уровне; GPU; tensors; autograd; training loop; checkpoints.  
 **Предпосылки:** модули 5–8.  
-**Результат:** самостоятельная реализация и обучение небольшой нейронной сети.  
-**Практика:** MLP на табличном/простом учебном датасете, анализ градиентов.
+**Результат:** обучение небольшой нейронной сети и понимание вычислительного графа; базовая ориентация в MLP и CNN.  
+**Практика:** MLP на учебном датасете, анализ градиентов и ознакомительный эксперимент с небольшой CNN.
 
 ### Модуль 10. Научный эксперимент и чтение статей
-**Темы:** исследовательский вопрос; гипотеза; operationalization; контрольные группы; ablation; baseline; effect size; статистическая значимость и практическая значимость; репликация; reproducibility; citation management; структура научной статьи; критическое чтение.
-
+**Темы:** исследовательский вопрос; гипотеза; operationalization; контрольные группы; ablation; baseline; effect size; статистическая и практическая значимость; репликация; reproducibility; citation management; структура научной статьи; критическое чтение.  
 **Предпосылки:** модули 1–9.  
 **Результат:** протокол эксперимента и критический разбор научной публикации.  
 **Практика:** воспроизведение небольшого опубликованного результата.
 
-# Этап II. Классический Explainable AI
+# Этап II. Explainable AI
 
-### Модуль 11. Интерпретируемые модели
-**Темы:** линейная и логистическая регрессия; регуляризация; GLM; GAM; деревья решений; rule lists; Explainable Boosting Machines; prototype-based models; ограничения прозрачности.
-
+### Модуль 11. Интерпретируемые модели машинного обучения
+**Темы:** линейная и логистическая регрессия; регуляризация; GLM; GAM; деревья решений; rule lists; Explainable Boosting Machines; prototype-based models; ограничения прозрачности.  
 **Предпосылки:** модуль 8.  
-**Результат:** умение отличать прозрачную модель от post-hoc объяснения.  
+**Результат:** различение intrinsically interpretable моделей и post-hoc объяснений.  
 **Практика:** сравнение прозрачной модели с black-box baseline.
 
-### Модуль 12. Таксономия XAI и feature importance
-**Темы:** локальные/глобальные объяснения; feature attribution; perturbation; permutation importance; drop-column importance; impurity importance; conditional vs marginal importance; коррелированные признаки.
-
+### Модуль 12. Таксономия XAI и важность признаков
+**Темы:** локальные и глобальные объяснения; feature attribution; perturbation; permutation importance; drop-column importance; impurity importance; conditional и marginal importance; коррелированные признаки.  
 **Предпосылки:** модули 8, 10–11.  
-**Результат:** выбор метода importance с пониманием его предпосылок.  
-**Практика:** сравнение нескольких оценок важности признаков.
+**Результат:** выбор метода оценки важности с пониманием его предпосылок.  
+**Практика:** сравнение оценок важности на независимых и коррелированных признаках.
 
 ### Модуль 13. PDP, ICE, ALE и взаимодействия признаков
-**Темы:** partial dependence; individual conditional expectation; accumulated local effects; feature interaction; Friedman H-statistic; extrapolation; correlated features; визуальная диагностика.
-
+**Темы:** partial dependence; individual conditional expectation; accumulated local effects; feature interaction; Friedman H-statistic; extrapolation; correlated features; визуальная диагностика.  
 **Предпосылки:** модули 7–8, 12.  
-**Результат:** анализ зависимости предсказания от признаков и взаимодействий.  
+**Результат:** анализ зависимости предсказания от признаков и их взаимодействий.  
 **Практика:** сравнение PDP/ICE/ALE на коррелированных данных.
 
-### Модуль 14. LIME и локальные суррогатные модели
-**Темы:** локальная аппроксимация; perturbation distribution; sampling; kernel weighting; sparse surrogate; fidelity; instability; выбор окрестности.
+### Модуль 14. Основы причинного мышления
+**Темы:** correlation versus causation; причинные графы DAG; confounding; backdoor/frontdoor intuition; interventions и do-operator; potential outcomes; counterfactual reasoning; identification assumptions; causal versus associational claims.  
+**Предпосылки:** модуль 7 и основы регрессии из модуля 8.  
+**Результат:** различение ассоциации, предсказания, вмешательства и причинного эффекта; понимание допущений причинного вывода.  
+**Практика:** построение DAG, разбор confounding и сравнение наблюдательного и интервенционного вопросов.
 
+### Модуль 15. LIME и локальные суррогатные модели
+**Темы:** локальная аппроксимация; perturbation distribution; sampling; kernel weighting; sparse surrogate; fidelity; instability; выбор окрестности.  
 **Предпосылки:** модули 5, 8, 12.  
 **Результат:** реализация и критическая оценка локального суррогатного объяснения.  
 **Практика:** объяснение отдельных предсказаний и тест стабильности.
 
-### Модуль 15. SHAP и семейство Shapley-based методов
-**Темы:** cooperative game theory; Shapley values; axioms; KernelSHAP; TreeSHAP; DeepSHAP; background dataset; feature dependence; masking; computational complexity; global aggregation; interaction values.
+### Модуль 16. SHAP и семейство Shapley-based методов
+**Темы:** cooperative game theory; Shapley values; axioms; KernelSHAP; TreeSHAP; DeepSHAP; background dataset; feature dependence; masking; computational complexity; global aggregation; interaction values.  
+**Предпосылки:** модули 7–8, 12–15.  
+**Результат:** понимание того, что именно измеряет SHAP и какие предпосылки влияют на результат.  
+**Практика:** сравнение SHAP/LIME/permutation importance и чувствительности к background data.
 
-**Предпосылки:** модули 7–8, 12–14.  
-**Результат:** понимание, что именно измеряет SHAP и при каких предпосылках.  
-**Практика:** сравнение SHAP/LIME/permutation importance и анализ чувствительности к background data.
+### Модуль 17. Anchors, правила и контрфактические объяснения
+**Темы:** sufficient conditions; rule-based explanations; Anchors; counterfactual explanations; actionable recourse; plausibility; proximity; sparsity; diversity; feasibility; causal и non-causal counterfactuals.  
+**Предпосылки:** модули 7–8, 11–16.  
+**Результат:** построение правил и контрфактических примеров с разграничением изменения входа модели и реального причинного вмешательства.  
+**Практика:** поиск допустимых контрфактических изменений и проверка их реализуемости.
 
-### Модуль 16. Anchors, правила и контрфактические объяснения
-**Темы:** sufficient conditions; rule-based explanations; Anchors; counterfactuals; actionable recourse; plausibility; proximity; sparsity; diversity; feasibility; causal vs non-causal counterfactuals.
+### Модуль 18. Продвинутые методы Causal ML
+**Темы:** propensity score; matching; instrumental variables; difference-in-differences; causal forests; heterogeneous treatment effects; double/debiased ML; sensitivity analysis; assumptions and identification.  
+**Предпосылки:** модуль 14 и основы регрессии.  
+**Результат:** понимание методов оценки причинных эффектов и границ их применимости.  
+**Практика:** оценка эффекта вмешательства и анализ чувствительности.
 
-**Предпосылки:** модули 7–8, 11–15.  
-**Результат:** построение и оценка правил и контрфактических примеров.  
-**Практика:** поиск допустимых контрфактических изменений.
-
-### Модуль 17. Причинный анализ и Causal ML
-**Темы:** correlation vs causation; DAG; confounding; interventions; do-operator; potential outcomes; propensity score; matching; instrumental variables; difference-in-differences; causal forests; heterogeneous treatment effects; double/debiased ML; assumptions and identification.
-
-**Предпосылки:** модуль 7 и основы регрессии.  
-**Результат:** понимание границ причинных утверждений и основных методов оценки эффектов.  
-**Практика:** DAG, оценка эффекта вмешательства и анализ чувствительности.
-
-### Модуль 18. Оценка качества XAI
-**Темы:** fidelity/faithfulness; infidelity; sensitivity; stability; robustness; completeness; comprehensiveness; sufficiency; sanity checks; randomization tests; ROAR/ROAD; human-grounded evaluation; metric gaming; explanation attacks.
-
-**Предпосылки:** модули 10–17.  
-**Результат:** протокол оценки объяснений, не сводящийся к красивой визуализации.  
+### Модуль 19. Оценка качества и надёжности XAI
+**Темы:** fidelity/faithfulness; infidelity; sensitivity; stability; robustness; completeness; comprehensiveness; sufficiency; sanity checks; randomization tests; ROAR/ROAD; human-grounded evaluation; metric gaming; explanation attacks.  
+**Предпосылки:** модули 10–18.  
+**Результат:** протокол оценки объяснений, не сводящийся к визуальной убедительности.  
 **Практика:** adversarial и sanity-check тестирование LIME/SHAP/gradient explanations.
 
-# Этап III. Объяснение глубоких нейросетей и мультимодальных моделей
+# Этап III. Объяснение глубоких нейросетей и Transformer
 
-### Модуль 19. CNN и визуальная интерпретируемость
-**Темы:** convolution; receptive field; feature maps; pooling; filters; activation maximization; occlusion; saliency maps; CAM; Grad-CAM; Grad-CAM++; SmoothGrad; Integrated Gradients for images; network dissection.
+### Модуль 20. Архитектура CNN и внутренние представления
+**Темы:** convolution; kernels/filters; receptive field; feature maps; channels; stride и padding; pooling; activation functions; архитектурные блоки; residual connections; transfer learning; визуализация промежуточных представлений.  
+**Предпосылки:** модуль 9 и основы линейной алгебры.  
+**Результат:** понимание прямого прохода CNN и того, как пространственная информация преобразуется между слоями.  
+**Практика:** визуализация feature maps и receptive fields небольшой CNN.
 
-**Предпосылки:** модуль 9 и основы анализа.  
-**Результат:** визуальная диагностика CNN с проверкой корректности объяснений.  
-**Практика:** сравнение CAM и градиентных карт на небольшой CNN.
+### Модуль 21. Визуальная интерпретируемость CNN
+**Темы:** occlusion; saliency maps; Class Activation Mapping (CAM); Grad-CAM; Grad-CAM++; SmoothGrad; activation maximization; network dissection; sanity checks для визуальных объяснений.  
+**Предпосылки:** модули 6, 9, 19–20.  
+**Результат:** применение и критическая оценка методов объяснения визуальных предсказаний.  
+**Практика:** сравнение CAM, Grad-CAM и occlusion на одной модели.
 
-### Модуль 20. Градиентные и propagation-based методы
-**Темы:** input gradients; saliency; gradient×input; Integrated Gradients; axioms; DeepLIFT; Layer-wise Relevance Propagation; relevance conservation; baseline choice; saturation; implementation invariance; Captum.
-
-**Предпосылки:** модули 6, 9, 18.  
+### Модуль 22. Градиентные и propagation-based методы
+**Темы:** input gradients; saliency; gradient×input; Integrated Gradients; axioms; DeepLIFT; Layer-wise Relevance Propagation; relevance conservation; baseline choice; saturation; implementation invariance; Captum.  
+**Предпосылки:** модули 6, 9, 19–21.  
 **Результат:** математическое понимание градиентных и propagation-based атрибуций.  
-**Практика:** реализация и сравнение методов на одной модели.
+**Практика:** реализация и сравнение методов на одной модели; анализ влияния baseline.
 
-### Модуль 21. Concept-based explanations
-**Темы:** concepts vs features; TCAV; concept activation vectors; concept bottleneck models; concept embedding models; prototypes; concept completeness; concept leakage; concept quality.
+### Модуль 23. Concept-based explanations
+**Темы:** concepts versus features; TCAV; concept activation vectors; concept bottleneck models; concept embedding models; prototypes; concept completeness; concept leakage; concept quality.  
+**Предпосылки:** модули 9, 19–22.  
+**Результат:** построение объяснений через семантические концепты и понимание ограничений концептуального слоя.  
+**Практика:** обучение или исследование concept bottleneck model.
 
-**Предпосылки:** модули 9, 18–20.  
-**Результат:** объяснения через семантические концепты и понимание их ограничений.  
-**Практика:** обучить/исследовать concept bottleneck model.
-
-### Модуль 22. Embeddings и представления в NLP
-**Темы:** tokenization; vocabulary; token/position embeddings; contextual embeddings; cosine similarity; representation geometry; probing classifiers; selectivity; control tasks; embedding spaces; representation similarity.
-
+### Модуль 24. Embeddings и представления в NLP
+**Темы:** tokenization; vocabulary; token/position embeddings; contextual embeddings; cosine similarity; representation geometry; probing classifiers; selectivity; control tasks; embedding spaces; representation similarity.  
 **Предпосылки:** модули 5, 7–9.  
-**Результат:** анализ векторных представлений текста и ограничений probing.  
+**Результат:** анализ векторных представлений текста и понимание ограничений probing.  
 **Практика:** сравнение представлений слоёв небольшой языковой модели.
 
-### Модуль 23. Основы Transformer
-**Темы:** tokenization; embedding; positional information; self-attention; Q/K/V; scaled dot-product; multi-head attention; MLP/FFN; residual connections; LayerNorm/RMSNorm; logits; autoregressive generation; KV cache; decoder-only architecture.
+### Модуль 25. Архитектура Transformer и математические основы
+**Темы:** tokenization; embeddings; positional information; self-attention; Q/K/V; scaled dot-product; multi-head attention; MLP/FFN; residual connections; LayerNorm/RMSNorm; logits; autoregressive generation; KV cache; decoder-only architecture.  
+**Предпосылки:** модули 5–7, 9, 24.  
+**Результат:** способность проследить вычисления Transformer block и объяснить роль его компонентов.  
+**Практика:** ручной разбор небольшого forward pass и исследование GPT-2 small.
 
-**Предпосылки:** модули 5–7, 9, 22.  
-**Результат:** способность вручную проследить вычисления небольшого Transformer block.  
-**Практика:** forward pass GPT-2 small и визуализация attention/hidden states.
-
-### Модуль 24. Объяснение Transformer и LLM методами XAI
-**Темы:** attention weights and limitations; attention rollout/flow; gradient×attention; token attribution; input perturbation; occlusion; logit attribution; prompt sensitivity; embedding analysis; explanation of tool-use traces; multimodal attribution overview.
-
-**Предпосылки:** модули 18, 20, 22–23.  
-**Результат:** сравнение внешних объяснений LLM и понимание того, почему attention weights не равны объяснению.  
-**Практика:** атрибуция токенов для небольших языковых моделей.
+### Модуль 26. Explainable AI для Transformer и LLM
+**Темы:** attention weights и их ограничения; attention rollout/flow; gradient×attention; token attribution; input perturbation; occlusion; logit attribution; prompt sensitivity; embedding analysis; объяснение tool-use traces; обзор multimodal attribution.  
+**Предпосылки:** модули 19, 22, 24–25.  
+**Результат:** сравнение внешних XAI-объяснений LLM и понимание того, почему attention weights сами по себе не являются объяснением.  
+**Практика:** атрибуция токенов для небольшой языковой модели.
 
 # Этап IV. Mechanistic Interpretability
 
-### Модуль 25. Введение в Mechanistic Interpretability
-**Темы:** behavioral vs mechanistic explanations; levels of analysis; reverse engineering; circuits; features; neurons; superposition; polysemanticity; interpretability hypotheses; model organisms; limits of current methods.
+### Модуль 27. Введение в Mechanistic Interpretability
+**Темы:** behavioral versus mechanistic explanations; levels of analysis; reverse engineering; circuits; features; neurons; superposition; polysemanticity; interpretability hypotheses; model organisms; limits of current methods.  
+**Предпосылки:** модули 5–7, 9, 24–26.  
+**Результат:** формулировка проверяемых гипотез о внутренних механизмах модели.  
+**Практика:** критический разбор опубликованного mechanistic interpretability case study.
 
-**Предпосылки:** модули 5–7, 9, 22–24.  
-**Результат:** формулировка проверяемых гипотез о внутреннем механизме модели.  
-**Практика:** разбор опубликованного case study.
-
-### Модуль 26. Внутренние представления Transformer
-**Темы:** residual stream; attention head decomposition; QK circuit; OV circuit; head composition; MLP as key-value memory (как полезная модель, а не универсальный закон); LayerNorm; neuron activations; logit lens; tuned lens; activation statistics.
-
-**Предпосылки:** модули 5–6, 23, 25.  
+### Модуль 28. Внутреннее устройство и декомпозиция Transformer
+**Темы:** residual stream; attention head decomposition; QK circuit; OV circuit; head composition; MLP as key-value memory (как полезная модель, а не универсальный закон); LayerNorm; neuron activations; logit lens; tuned lens; activation statistics.  
+**Предпосылки:** модули 5–6, 25, 27.  
 **Результат:** чтение промежуточных вычислений модели и анализ вклада компонентов.  
-**Практика:** TransformerLens на GPT-2 small.
+**Практика:** исследование GPT-2 small с TransformerLens.
 
-### Модуль 27. Features, superposition и dictionary learning
-**Темы:** feature hypothesis; superposition; basis mismatch; polysemantic neurons; sparse coding; dictionary learning; autoencoders; sparse autoencoders; reconstruction vs sparsity; dead latents; feature splitting/merging; feature dashboards.
+### Модуль 29. Probes, lenses и анализ представлений
+**Темы:** linear probes; nonlinear probes; selectivity; control tasks; logit lens; tuned lens; Patchscopes; representation stitching; causal versus correlational probing; out-of-distribution generalization.  
+**Предпосылки:** модули 24–28.  
+**Результат:** понимание того, какую информацию можно декодировать из представлений и почему декодируемость не доказывает её причинное использование.  
+**Практика:** сравнение probe и causal intervention на одном феномене (причинная проверка проводится после модуля 30 либо в рамках интеграционной лабораторной).
 
-**Предпосылки:** модули 5, 6, 26.  
-**Результат:** понимание проблемы superposition и способов приближённого выделения features.  
-**Практика:** обучение небольшого SAE на активациях модели.
+### Модуль 30. Причинные вмешательства в нейронные сети
+**Темы:** ablation; activation patching; path patching; causal tracing; interchange interventions; mediation; corrupted/clean inputs; counterfactual activation; causal scrubbing; Distributed Alignment Search (DAS); pitfalls of causal claims.  
+**Предпосылки:** модули 6–7, 28–29.  
+**Результат:** постановка и проведение экспериментов для проверки причинной роли компонентов и представлений.  
+**Практика:** activation patching на синтетической задаче или воспроизводимом опубликованном примере.
 
-### Модуль 28. SAE и современные варианты
-**Темы:** encoder/decoder; sparsity penalties; L1; TopK; JumpReLU; Gated SAE; tied/untied weights; transcoder; crosscoder; feature activation; feature visualization; automated labeling; feature quality; causal validation; SAE Lens.
+### Модуль 31. Circuit Discovery и алгоритмическая интерпретация
+**Темы:** induction heads; name mover/IOI circuits; composition; path-specific computation; circuit discovery; ACDC; EAP; attribution graphs; circuit completeness; redundancy; circuit faithfulness; failure cases.  
+**Предпосылки:** модули 28–30.  
+**Результат:** построение и причинная проверка гипотезы о цепочке компонентов, реализующей поведение.  
+**Практика:** воспроизведение известного circuit case study с ablation и patching.
 
-**Предпосылки:** модуль 27.  
+### Модуль 32. Features, superposition и dictionary learning
+**Темы:** feature hypothesis; superposition; basis mismatch; polysemantic neurons; sparse coding; dictionary learning; autoencoders; sparse autoencoders; reconstruction versus sparsity; dead latents; feature splitting/merging; feature dashboards.  
+**Предпосылки:** модули 5–6, 28–31.  
+**Результат:** понимание superposition и способов приближённого выделения features с критической оценкой их качества.  
+**Практика:** анализ синтетической модели superposition и подготовка активаций для SAE.
+
+### Модуль 33. Sparse Autoencoders и современные архитектуры
+**Темы:** encoder/decoder; sparsity penalties; L1; TopK; JumpReLU; Gated SAE; tied/untied weights; transcoder; crosscoder; feature activation; feature visualization; automated labeling; feature quality; causal validation; SAELens.  
+**Предпосылки:** модуль 32.  
 **Результат:** обучение, анализ и оценка SAE; понимание компромиссов архитектур.  
 **Практика:** сравнение двух SAE-конфигураций на одинаковых активациях.
 
-### Модуль 29. Circuits и алгоритмическая интерпретация
-**Темы:** induction heads; name mover/IOI circuits; composition; path-specific computation; circuit discovery; ACDC; EAP; attribution graphs; circuit completeness; redundancy; circuit faithfulness; failure cases.
+### Модуль 34. Activation Steering и редактирование знаний
+**Темы:** activation steering; steering vectors; feature interventions; ablation; refusal direction; representation engineering; concept erasure; knowledge editing; ROME/MEMIT как отдельные подходы к редактированию; causal efficacy; side effects; evaluation and robustness.  
+**Предпосылки:** модули 29–33.  
+**Результат:** контролируемый эксперимент по изменению поведения модели с измерением побочных эффектов.  
+**Практика:** steering на небольшой открытой модели и сравнение с baseline.
 
-**Предпосылки:** модули 26–28.  
-**Результат:** построение и проверка гипотезы о цепочке компонентов, реализующей поведение.  
-**Практика:** воспроизведение известного circuit case study.
+# Этап V. AI Safety и исследовательские направления
 
-### Модуль 30. Причинные вмешательства в активации
-**Темы:** ablation; activation patching; path patching; causal tracing; interchange interventions; mediation; corrupted/clean inputs; counterfactual activation; causal scrubbing; Distributed Alignment Search (DAS); ROME как knowledge-editing case study; pitfalls of causal claims.
-
-**Предпосылки:** модули 6–7, 26–29.  
-**Результат:** экспериментальная проверка причинной роли компонентов/представлений.  
-**Практика:** activation patching на синтетическом или опубликованном task.
-
-### Модуль 31. Probes, lenses, stitching и Patchscopes
-**Темы:** linear probes; nonlinear probes; selectivity; control tasks; logit lens; tuned lens; Patchscopes; representation stitching; causal vs correlational probing; out-of-distribution generalization.
-
-**Предпосылки:** модули 22, 26–30.  
-**Результат:** понимание того, что можно и нельзя заключить из декодируемости информации.  
-**Практика:** сравнение probe и causal intervention на одном феномене.
-
-### Модуль 32. Steering и управление поведением
-**Темы:** activation steering; steering vectors; feature interventions; ablation; refusal direction; representation engineering; concept erasure; knowledge editing; ROME/MEMIT; causal efficacy; side effects; evaluation and robustness.
-
-**Предпосылки:** модули 27–31.  
-**Результат:** контролируемый эксперимент с изменением поведения модели и измерением побочных эффектов.  
-**Практика:** steering на небольшой открытой модели.
-
-# Этап V. AI Safety, оценка и исследовательские направления
-
-### Модуль 33. Interpretability for AI Safety
-**Темы:** alignment; threat models; scalable oversight; model evaluations; refusal mechanisms; deception-related hypotheses; unlearning; hazardous knowledge benchmarks; WMDP; RMU; alignment audits; chain-of-thought faithfulness; limits of interpretability as a safety guarantee.
-
-**Предпосылки:** модули 18, 25–32.  
+### Модуль 35. Interpretability for AI Safety
+**Темы:** alignment; threat models; scalable oversight; model evaluations; refusal mechanisms; deception-related hypotheses; unlearning; hazardous knowledge benchmarks; WMDP; RMU; alignment audits; chain-of-thought faithfulness; limits of interpretability as a safety guarantee.  
+**Предпосылки:** модули 19, 27–34.  
 **Результат:** критическая оценка того, какие safety-вопросы интерпретируемость может поддержать, а какие не решает.  
 **Практика:** аудит узкой safety-гипотезы с несколькими независимыми тестами.
 
-### Модуль 34. Robustness, adversarial examples и атаки на объяснения
-**Темы:** adversarial perturbations; explanation manipulation; spurious correlations; shortcut learning; distribution shift; OOD; explanation invariance; model extraction risks; red teaming explanations; defensive evaluation.
-
-**Предпосылки:** модули 18–21, 24, 33.  
-**Результат:** обнаружение хрупких и вводящих в заблуждение объяснений.  
+### Модуль 36. Robustness, adversarial examples и атаки на объяснения
+**Темы:** adversarial perturbations; explanation manipulation; spurious correlations; shortcut learning; distribution shift; OOD; explanation invariance; model extraction risks; red teaming explanations; defensive evaluation.  
+**Предпосылки:** модули 19–23, 26, 35.  
+**Результат:** обнаружение хрупких и вводящих в заблуждение объяснений и оценка устойчивости метода.  
 **Практика:** red-team набор тестов для объяснений модели.
 
-### Модуль 35. Developmental Interpretability и динамика обучения
-**Темы:** training dynamics; grokking; phase transitions; feature formation; circuits across checkpoints; singular learning theory (вводно); parameter-space views; developmental analysis; limits and open problems.
-
-**Предпосылки:** модули 5–7, 9, 25–30.  
+### Модуль 37. Developmental Interpretability и динамика обучения
+**Темы:** training dynamics; grokking; phase transitions; feature formation; circuits across checkpoints; singular learning theory (вводно); parameter-space views; developmental analysis; limits and open problems.  
+**Предпосылки:** модули 5–7, 9, 27–33.  
 **Результат:** постановка экспериментов по формированию представлений в ходе обучения.  
 **Практика:** сравнение checkpoint-ов небольшой модели.
 
-### Модуль 36. Продвинутые методы и исследовательские фронтиры
-**Темы:** J-Lens/J++ Lens как исследовательский кейс; Jacobian-based analysis; Jacobian filtering; relevance propagation; representation geometry; multimodal interpretability; vision-language models; attribution graphs; model diffing; open problems and research maps.
-
-**Предпосылки:** модули 6, 20, 25–31.  
+### Модуль 38. Продвинутые методы и исследовательские фронтиры
+**Темы:** J-Lens/J++ Lens как исследовательский кейс; Jacobian-based analysis; Jacobian filtering; relevance propagation; representation geometry; multimodal interpretability; vision-language models; attribution graphs; model diffing; open problems and research maps.  
+**Предпосылки:** модули 6, 22, 27–33.  
 **Результат:** критическое чтение новой исследовательской работы и воспроизводимая реализация выбранной идеи.  
 **Практика:** репликация выбранного эксперимента с документированием расхождений.  
 **Примечание:** конкретные реализации и опубликованные метрики рассматриваются как результаты определённого протокола, а не как универсальная точность метода.
 
-### Модуль 37. Итоговый исследовательский проект
-**Темы:** выбор вопроса; literature review; preregistration/protocol; baseline; implementation; ablations; evaluation; uncertainty; limitations; reproducibility package; technical report; oral defense.
-
-**Предпосылки:** этапы I–V; допускается проект в одной выбранной специализации.  
+### Модуль 39. Итоговый исследовательский проект
+**Темы:** выбор вопроса; literature review; preregistration/protocol; baseline; implementation; ablations; evaluation; uncertainty; limitations; reproducibility package; technical report; oral defense.  
+**Предпосылки:** этапы I–V; допускается проект в одной выбранной специализации при подтверждении необходимых prerequisites.  
 **Результат:** самостоятельная исследовательская работа с кодом, данными (если лицензия позволяет), конфигурацией, метриками и критическим отчётом.
 
 ---
@@ -354,17 +329,20 @@
 
 | Понятие | Где впервые изучается | Где применяется |
 |---|---|---|
-| Векторы, матрицы, нормы, проекции | Модуль 5 | PCA, embeddings, attention, SAE, circuits |
-| Производная, chain rule, градиент | Модуль 6 | backpropagation, saliency, IG, Jacobian, patching |
-| Jacobian и Hessian | Модуль 6 | градиентные методы, J-Lens, локальная геометрия |
+| Векторы, матрицы, нормы, проекции, SVD | Модуль 5 | PCA, embeddings, attention, residual stream, SAE |
+| Производная, chain rule, градиент | Модуль 6 | backpropagation, saliency, Integrated Gradients, Jacobian |
+| Jacobian и Hessian | Модуль 6 | градиентные методы, J-Lens/J++ Lens, локальная геометрия |
 | Вероятность и условная вероятность | Модуль 7 | ML, uncertainty, causal inference, LLM |
 | Энтропия и KL divergence | Модуль 7 | loss, distillation, representation distributions |
 | Статистическое оценивание и bootstrap | Модуль 7 | сравнение объяснений, robustness, safety evaluations |
 | Оптимизация | Модули 6 и 9 | обучение сетей, SAE |
-| Causal DAG и interventions | Модуль 17 | counterfactuals, activation patching, safety experiments |
-| Тензоры и autograd | Модуль 9 | Captum, TransformerLens, SAE Lens |
-| Transformer QK/OV и residual stream | Модуль 23 | mechanistic interpretability |
-| Sparse coding и dictionary learning | Модуль 27 | SAE, transcoder, crosscoder |
+| Causal DAG, confounding и interventions | Модуль 14 | counterfactual reasoning, Causal ML, activation patching, safety experiments |
+| Тензоры и autograd | Модуль 9 | Captum, TransformerLens, SAELens |
+| Архитектура CNN и feature maps | Модуль 20 | CAM, Grad-CAM, visual interpretability |
+| Transformer, QK/OV и residual stream | Модуль 25 (основы); модуль 28 (декомпозиция) | XAI для LLM и mechanistic interpretability |
+| Probes и representation analysis | Модуль 29 | анализ декодируемости и сравнение с causal interventions |
+| Activation patching и причинные проверки | Модуль 30 | circuit discovery, feature validation, steering |
+| Sparse coding и dictionary learning | Модуль 32 | SAE, transcoder, crosscoder |
 | Экспериментальный дизайн | Модуль 10 | все исследовательские модули |
 
 **Правило:** если в уроке появляется новый математический аппарат, в начале урока должен быть отдельный prerequisite-раздел с объяснением, обозначениями, интуицией и небольшими примерами.
@@ -504,7 +482,7 @@
 
 ## 12. Важные оговорки и решения, требующие утверждения
 
-1. **Объём:** 38 модулей — верхнеуровневая карта, а не 38 коротких уроков. Каждый модуль может содержать несколько полноценных уроков.
+1. **Объём:** 40 модулей — верхнеуровневая карта, а не 38 коротких уроков. Каждый модуль может содержать несколько полноценных уроков.
 2. **Математический маршрут:** часть математики изучается до ML, часть повторяется в контексте конкретного метода.
 3. **Causal ML:** сохраняется как отдельная ветвь, потому что причинная интерпретация и post-hoc feature attribution отвечают на разные вопросы.
 4. **LLM interpretability:** attention-based XAI рассматривается отдельно от mechanistic interpretability.
@@ -515,7 +493,7 @@
 ## 13. Критерий готовности к написанию уроков
 
 До начала серийной подготовки уроков необходимо:
-- утвердить последовательность модулей и глубину математической части;
+- утвердить последовательность 40 модулей и глубину математической части;
 - утвердить шаблон урока;
 - определить минимальный стек и проверенные версии;
 - подготовить карту prerequisites для каждого урока;
