@@ -37,7 +37,7 @@ Header с DCH logo, названием и RU/EN; hero и слоган; мисс�
 Цель, аудитория, prerequisites, диагностический маршрут, модули 0–26, карта зависимостей, открытые уроки, лабораторные и результаты обучения.
 
 ### Track B — Inside AI
-Цель, prerequisites, модули 20–39 с общими зависимостями, Transformer internals, representations, circuits, SAEs, causal interventions, AI Safety, требования к вычислительным ресурсам и итоговый исследовательский проект.
+Цель, prerequisites, модули 27–39 с общими зависимостями и prerequisite-переходом через модули 20–26, Transformer internals, representations, circuits, SAEs, causal interventions, AI Safety, требования к вычислительным ресурсам и итоговый исследовательский проект.
 
 ### Track C — Building with AI
 Локальные модели и требования к оборудованию, программа C0–C12, LM Studio, квантование, локальный API, Python, RAG, MCP и Web Search, практические проекты и системные требования.
