@@ -37,7 +37,7 @@ AI Research DCH School включает три направления:
 
 AI Research DCH School включает три направления:
 - **Track A — Understanding AI:** общая база AI/ML/DL и методы Explainable AI; текущая спецификация охватывает модули 0–26.
-- **Track B — Inside AI:** исследование внутренних механизмов нейросетей, Transformer и AI Safety; основное ядро охватывает модули 20–39 и использует общие prerequisites модулей 0–10 и необходимые темы XAI.
+- **Track B — Inside AI:** исследование внутренних механизмов нейросетей, Transformer и AI Safety; основное ядро охватывает модули 27–39; модули 20–26 являются переходной подготовкой по CNN, представлениям и Transformer и использует общие prerequisites модулей 0–10 и необходимые темы XAI.
 - **Track C — Building with AI:** локальные LLM, LM Studio, Python API, RAG и MCP; отдельная программа находится в `docs/TRACK_C_LLM_ENGINEERING.md`.
 
 Модули 0–10 являются общей фундаментальной базой школы. Модули 20–26 формируют переход от анализа глубоких нейросетей и Transformer к mechanistic interpretability. Общие уроки не дублируются: продвинутые слушатели Track B проходят диагностическую проверку и могут подтвердить prerequisites.
