@@ -1,0 +1,45 @@
+{
+  "source": "AI Interpretability School",
+  "edition": "2026-11-04",
+  "language": "ru",
+  "status": "originals_received_in_chat_not_uploaded_to_git",
+  "proposed_private_dir": "research/sources/ais/2026-11-04/",
+  "files": [
+    {
+      "name": "AI_Interpretability_School_module_0_ru.pdf",
+      "pages": 14,
+      "lessons": 2,
+      "sha256": "0fc9bbed2d29b174062337ba8b074fc08748ab79a00f8a3c7d715a51d1bfce71",
+      "git_present": false
+    },
+    {
+      "name": "AI_Interpretability_School_module_1_ru.pdf",
+      "pages": 23,
+      "lessons": 3,
+      "sha256": "ed2f484fdd598f8650dd7b2aa5787ce7579c601a73ef9f8941fd9144e3c11f07",
+      "git_present": false
+    },
+    {
+      "name": "AI_Interpretability_School_module_2_ru.pdf",
+      "pages": 131,
+      "lessons": 13,
+      "sha256": "f589edaf45495d6a4ee74731e30428a764ef94b14e2841355879ad977da63324",
+      "git_present": false
+    },
+    {
+      "name": "AI_Interpretability_School_module_4_ru.pdf",
+      "pages": 191,
+      "lessons": 23,
+      "sha256": "73c0a6a2c4c20fb75d4f886141a30063232e7aedcdf2d68f8048520abfdb6621",
+      "git_present": false
+    },
+    {
+      "name": "AI_Interpretability_School_module_7_ru.pdf",
+      "pages": 111,
+      "lessons": 12,
+      "sha256": "7a0c56e38f37390915e605ef2701c56a0446cc6b61c5600f820fda0c24557401",
+      "git_present": false
+    }
+  ],
+  "rights": "license_not_verified; no public distribution or commercial reuse of original expression"
+}
