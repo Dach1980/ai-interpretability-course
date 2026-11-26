@@ -47,3 +47,21 @@ User confirms VPS SSH access now works from home Windows PC. Another ChatGPT con
 
 ## Shared VPS coordination — proposed architecture, 2026-11-26
 Family Tour project proposes one existing workstation SSH key for personal administration, independent web roots, separate Unix users and permissions, shared Nginx with independent vhosts and TLS, isolated processes/data/backups where required. DCH School proposes `/var/www/dchai` rather than generic `/var/www/site2`; Family Tour `/var/www/familytour`. DCH is currently static HTML/CSS/JS with external Supabase Auth/database/access control, GitHub Actions CI and GitHub Pages production. No dedicated always-on app process or local DB required for initial static deployment. Python labs are educational downloads, not persistent server workloads. Proposed DCH layout: releases/, current symlink, optional shared/, /var/backups/dchai/; use atomic deployment of approved public build, rollback and separate least-privilege CI deployment credentials. Never serve private repo, Git metadata or credentials. Coordinate separate Nginx vhosts/TLS/logs/users; retain public-read web assets and restrict write permissions. Keep GitHub Pages and production DNS unchanged until staging checks incl. Supabase redirects/auth and migration approval. No installation or server change performed; directory naming, deployment pipeline and actual Family Tour dependencies await coordination/verification.
+
+
+## Verified base infrastructure — 2026-11-26 (UTC 10:13–10:31)
+Evidence: user-provided SSH terminal outputs and external browser test, not independent direct SSH access.
+- Ubuntu 24.04.5 LTS, kernel 6.8.0-151-generic, hostname teavglbnlr. SSH key login confirmed, root/password policy unchanged. Fail2ban active.
+- UFW enabled and active on startup, logging low, default deny incoming/allow outgoing, routed disabled. OpenSSH TCP 22, TCP 80 and 443 allowed IPv4/IPv6. Fresh second SSH login confirmed at 10:26:58 UTC.
+- Created /swapfile with fallocate -l 2G, chmod 600, mkswap, swapon; /etc/fstab entry '/swapfile none swap sw 0 0' verified. /etc/sysctl.d/99-dch-swappiness.conf sets vm.swappiness = 10; live value verified. RAM 1.9 GiB, swap 2 GiB, disk available 9.1 GiB after swap before nginx install.
+- apt update && apt install -y nginx; nginx/1.24.0 (Ubuntu), nginx -t successful, active/enabled, TCP 80 listening both families, local HTTP 200 and external browser Welcome to nginx confirmed. No TLS yet.
+- System users created with useradd --system --user-group --no-create-home --home-dir /var/www/<name> --shell /usr/sbin/nologin: familytour UID 999 GID 988; dchai UID 997 GID 987. www-data UID/GID 33.
+- Verified directories (owner:group mode):
+  - /var/www/familytour and /var/www/familytour/releases root:familytour 0750
+  - /var/www/dchai and /var/www/dchai/releases root:dchai 0755
+  - /var/lib/familytour and /var/lib/familytour/uploads familytour:familytour 0750
+  - /etc/familytour root:familytour 0750
+  - /var/backups/familytour and /var/backups/dchai root:root 0700
+  Created using install -d -o OWNER -g GROUP -m MODE PATH. Release code root-owned, app data writable by service account; Nginx will reverse proxy Family Tour and read DCH public static assets. Backup directories alone do not constitute backups.
+- Base infrastructure checklist 12/12 complete according to user outputs. No app releases, current symlinks, Node runtime, vhosts, TLS, CI deploy, actual backups or DNS changes confirmed. Family Tour exact domain and DB/uploads source still unresolved.
+- Next: audit Family Tour package.json, server/index.ts, db.ts, lockfile and security/runtime needs; choose compatible supported Node LTS and single systemd service (proposed). Verify permissions using runuser before deployment. Test DCH separately without switching production DNS. Root SSH/password policy not changed. Do not run destructive rollback or remove users/directories once data exists. For swap rollback, verify available RAM before swapoff, then remove exact fstab entry/config and swapfile only after successful deactivation. Keep existing SSH access when modifying firewall.
