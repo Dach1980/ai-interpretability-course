@@ -1,0 +1,43 @@
+# Beget VPS — handoff 2026-11-26 (internal)
+## Decision and inventory
+Shared initial VPS for Family Tour and test deployment of AI Research DCH School. SPB, Decorous Yana, Ubuntu 24.04, 1 CPU, 2 GB RAM, 15 GB NVMe, 1 Gbit/s, IPv4 82.202.131.147, IPv6 subnet 2a04:bac0:1000:429::/64, root login. Tariff 510 + 150 = 660 RUB/month; panel indicated temporary suspension of billing. No private network. File manager enabled. Upgrade if measurements justify it. No passwords or private keys in Git.
+## Evidence and blocker
+User created VPS; status running. VNC shows text Ubuntu login; pasting password unsuccessful. Public host key file /etc/ssh/ssh_host_ed25519_key.pub was supplied; Windows displayed ED25519 SHA256:BK3bx9ky5t4KAOnC97LIzF1GRtIt6T0pAdooDSsy9DA and accepted it. First SSH connection closed immediately after known_hosts entry; subsequent ssh -vvv timed out (Windows error 10060). Test-NetConnection -ComputerName 82.202.131.147 -Port 22: TcpTestSucceeded=False, PingSucceeded=False, Ethernet; VPN disabled. Panel banner says infrastructure is undergoing recovery. Cause not confirmed. No server-side setup, reboot, password reset, DNS or hosting migration performed. VNC and file manager accessible; successful root login not established.
+## Support letter — user confirms sent 2026-11-26, awaiting response
+**Недоступен SSH на новом VPS**
+
+Добрый день!
+
+26.11.2026 создал новый виртуальный сервер.
+
+Параметры сервера:
+- Название: Decorous Yana.
+- Регион: Санкт-Петербург.
+- IP: 82.202.131.147.
+- ОС: Ubuntu 24.04.
+- Конфигурация: 1 CPU, 2 ГБ RAM, 15 ГБ NVMe.
+
+При первоначальном подключении по SSH сервер предоставил ключ ED25519, однако после подтверждения ключа соединение было закрыто.
+
+Повторные попытки подключения завершаются ошибкой:
+
+ssh: connect to host 82.202.131.147 port 22: Connection timed out
+
+Дополнительная диагностика:
+- TcpTestSucceeded: False.
+- PingSucceeded: False.
+- VPN отключён.
+- Сервер в панели управления имеет статус «Запущен».
+- VNC-консоль доступна.
+
+Прошу:
+
+1. Проверить сетевую доступность VPS.
+2. Проверить доступность порта 22 и работу службы SSH.
+3. Проверить наличие ограничений или блокировок входящих соединений.
+4. Сообщить, связана ли проблема с текущим восстановлением инфраструктуры Beget.
+5. При возможности восстановить доступ по SSH.
+
+Спасибо!
+## Resume after support response
+Repeat TCP probe, verify host fingerprint independently if changed, connect via SSH, inspect OS/resources/SSH logs, add dedicated admin and key auth, verify second session before hardening root/password access; firewall, swap if needed, Nginx, HTTPS, separate service directories/users, GitHub deployment, offsite backups. Proposed paths /var/www/family-tour-beget/, /var/www/ai-research-dch-school/, /opt/dch/, /var/backups/dch/ (not created). Test site separately before any migration. Keep dchai.ru on GitHub Pages and Supabase unchanged; no production DNS changes without separate decision and rollback plan. Continue lesson production and site improvements independently while VPS is blocked.
