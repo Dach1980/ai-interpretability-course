@@ -35,7 +35,7 @@ def run(db, action, identifier=None, apply=False, now=None):
             count = db.execute("UPDATE feedback SET legal_hold=? WHERE id=?",
                                (int(action == "hold"), identifier)).rowcount
         elif action == "purge":
-            cutoff = iso(now - dt.timedelta(days=90))
+            cutoff = iso(now - dt.timedelta(days=30))
             ids = [row[0] for row in db.execute("""SELECT id FROM feedback
                 WHERE status='closed' AND mail_status='sent' AND legal_hold=0
                 AND closed_at IS NOT NULL AND julianday(closed_at) IS NOT NULL
