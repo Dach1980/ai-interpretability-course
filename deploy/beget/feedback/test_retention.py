@@ -25,9 +25,9 @@ class RetentionTests(unittest.TestCase):
         return identifier
 
     def test_purge_boundary_and_hold(self):
-        expired = self.add(90)
-        older = self.add(91)
-        retained = [self.add(89),self.add(None,"new"),self.add(100,hold=1),
+        expired = self.add(30)
+        older = self.add(31)
+        retained = [self.add(29),self.add(None,"new"),self.add(100,hold=1),
                     self.add(100,mail="failed"),self.add(100,status="new")]
         self.assertEqual(run(self.db,"purge",now=self.now),2)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM feedback").fetchone()[0],7)
