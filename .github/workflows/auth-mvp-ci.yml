@@ -1,0 +1,28 @@
+name: DCH Auth synthetic tests
+on:
+  pull_request:
+    paths:
+      - 'auth-mvp/**'
+      - '.github/workflows/auth-mvp-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: auth-mvp
+    env:
+      DCH_AUTH_SYNTHETIC_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py test -v 2
