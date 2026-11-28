@@ -9,3 +9,7 @@ DCH_AUTH_SYNTHETIC_ONLY=1 python manage.py test -v 2
 ```
 
 Before production: verify final dependency lock and vulnerability audit, PostgreSQL and TLS, real approved consent/legal documents and evidence, server-side launch gate, email delivery/authentication/SPF/DKIM/DMARC, token expiration/replay/reset/logout, persistent shared cache and reverse-proxy rate limiting, backup/restore, admin MFA, deletion/retention, actual UID catalog contract, RU/EN/ZH frontend, security review. No billing or service activation authorized. Never expose this test configuration or use it for real users.
+
+## PostgreSQL compatibility
+
+CI now includes a disposable PostgreSQL 16 service and a non-superuser synthetic test role. The same tests execute against SQLite and PostgreSQL. Settings accept only the fixed local fixture inside GitHub Actions; no real PostgreSQL or SMTP endpoint is accepted. Test-only credentials are not production secrets. This verifies database migrations/constraints and account logic, not VPS capacity, production deployment or real email delivery. The test role has CREATEDB solely for Django's ephemeral test database. Production runtime must not have that privilege.

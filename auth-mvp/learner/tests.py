@@ -1,8 +1,9 @@
-from allauth.account.models import EmailAddress
+from allauth.account.models import EmailAddress, EmailConfirmationHMAC
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
+from django.db import IntegrityError, transaction
 from django.urls import reverse
 from .models import Progress
 
@@ -57,3 +58,35 @@ class GateTests(TestCase):
         client = Client(enforce_csrf_checks=True)
         client.force_login(user)
         self.assertEqual(client.post(reverse("progress"), {"lesson_uid": "les-a-0001", "completed": "true"}).status_code, 403)
+
+    @override_settings(DCH_SYNTHETIC_SIGNUP=True)
+    def test_confirm_email_then_login_and_logout(self):
+        self.client.post(reverse("account_signup"), {"email": "lifecycle@example.invalid", "password1": PW, "password2": PW}, secure=True)
+        user = User.objects.get(email="lifecycle@example.invalid")
+        address = EmailAddress.objects.get(user=user)
+        key = EmailConfirmationHMAC(address).key
+        route = reverse("account_confirm_email", args=[key])
+        self.assertIn(route, mail.outbox[0].body)
+        self.client.get(route, secure=True)
+        address.refresh_from_db()
+        self.assertFalse(address.verified)
+        self.client.post(route, secure=True)
+        address.refresh_from_db()
+        self.assertTrue(address.verified)
+        self.client.logout()
+        self.client.post(reverse("account_login"), {"login": user.email, "password": PW}, secure=True)
+        self.assertEqual(self.client.get(reverse("cabinet"), secure=True).status_code, 200)
+        self.client.post(reverse("account_logout"), secure=True)
+        self.assertEqual(self.client.get(reverse("cabinet"), secure=True).status_code, 403)
+
+    def test_database_uniqueness_and_account_deletion_cascade(self):
+        user = User.objects.create_user(username="delete-me", email="delete-me@example.invalid", password=PW)
+        EmailAddress.objects.create(user=user, email=user.email, primary=True, verified=True)
+        Progress.objects.create(user=user, lesson_uid="les-a-0001", completed=True)
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Progress.objects.create(user=user, lesson_uid="les-a-0001", bookmarked=True)
+        self.assertEqual(Progress.objects.filter(user=user).count(), 1)
+        user.delete()
+        self.assertFalse(Progress.objects.exists())
+        self.assertFalse(EmailAddress.objects.filter(email="delete-me@example.invalid").exists())

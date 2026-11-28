@@ -1,4 +1,4 @@
-"""Non-deployable test settings. No SMTP, persistent database or production secrets."""
+"""Non-deployable test settings. No real mail, production databases or secrets."""
 import os
 if os.environ.get("DCH_AUTH_SYNTHETIC_ONLY") != "1":
     raise RuntimeError("Synthetic test environment only")
@@ -29,6 +29,23 @@ TEMPLATES = [{
 }]
 AUTHENTICATION_BACKENDS = ["allauth.account.auth_backends.AuthenticationBackend"]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+# A disposable PostgreSQL fixture is permitted only on the explicit CI path.
+# No production DSN, hostname, password or database can be supplied here.
+if os.environ.get("DCH_AUTH_TEST_DB") == "postgresql":
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise RuntimeError("PostgreSQL fixture is restricted to GitHub Actions")
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "dch_auth_synthetic",
+        "USER": "dch_auth_ci",
+        "PASSWORD": "synthetic-ci-only-password",
+        "HOST": "127.0.0.1",
+        "PORT": "5432",
+        "TEST": {"NAME": "test_dch_auth_synthetic"},
+    }}
+elif os.environ.get("DCH_AUTH_TEST_DB") not in (None, "", "sqlite"):
+    raise RuntimeError("Unknown synthetic database backend")
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 DEFAULT_FROM_EMAIL = "school@example.invalid"
