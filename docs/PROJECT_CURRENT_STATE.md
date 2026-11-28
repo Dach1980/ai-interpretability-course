@@ -1,0 +1,22 @@
+# PROJECT CURRENT STATE — DCH School
+
+Snapshot 28.11.2026, following owner instruction to maintain durable reports. Always verify live GitHub and exact heads before acting.
+
+## Start here
+- [Permanent working-memory protocol](PROJECT_WORKING_MEMORY.md)
+- [Latest audit — publication and PostgreSQL](audits/2026-11-28-public-launch-postgres.md)
+- [Zero Extra Cost architecture](ZERO_EXTRA_COST_ARCHITECTURE_2026-11-28.md)
+- [Beget support reply](BEGET_SUPPORT_RESPONSE_2026-11-28.md)
+- [Public launch phase 2](PUBLIC_LAUNCH_PHASE_2_2026-11-28.md)
+- [Public launch roadmap](PUBLIC_LAUNCH_SEO_2026-11-28.md)
+- [Personal data audit](PERSONAL_DATA_AUDIT_2026-11-27.md)
+- [VPS handoff](BEGET_VPS_HANDOFF_2026-11-26.md)
+- [Historical project handoff](PROJECT_HANDOVER_2026-11-25.md)
+
+## Repositories
+- Public: https://github.com/Dach1980/ai-research-dch-school — public site dchai.ru; main 94d75608b44eb5df4a8168614342f64c76a7d132 at inspection; PR14 merged; PR16 candidate 0054e6b3dbc7c9bfb17b27b51faca04e75e659b6; PR15 draft pending feedback/legal gate.
+- Private: https://github.com/Dach1980/ai-interpretability-course — documentation, auth MVP PR1 candidate 2c716e1ed5e813b430f40eabfdd7bb0055c875c2. Signup closed. No paid services or actual data migration.
+- Canonical program 4 tracks/167 planned lessons; latest verified catalog snapshot 54 open published lesson triplets (Track A); actual public availability separate. SEO candidate 184 URLs including 10 track pages, 9 news, 3 homepages.
+
+## Next action
+Read latest audit, check exact-head CI (public PR16 and private PR1), obtain read-only VPS outputs from operator (command in audit); identify live origin before publication. Do not assume hosting migration. No production changes or DNS changes. New work sessions must update this file and append audit evidence. Keep originals of Beget PDFs outside the repo as appropriate; do not discard files that are only in chat.
