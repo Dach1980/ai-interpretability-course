@@ -46,3 +46,7 @@ Read-only. No password, environment file, Nginx full config, DB rows or private 
 2. Inspect VPS, capacity and Family Tour dependencies before PostgreSQL install. Keep DB socket/local only; separate owner/migration and runtime roles, non-superuser; production runtime NOCREATEDB; backups and restore to isolated test DB.
 3. Verify included Beget/Mail.ru SMTP terms; no live data until approved. Local/synthetic tests first.
 4. Prepare actual approved legal pages and versioned consent where applicable; confirm notification status, service providers, retention and deletion; no activation until acceptance.
+
+## Дополнение — подтверждённая приёмка синтетической авторизации
+
+GitHub Actions run [46095805076](https://github.com/Dach1980/ai-interpretability-course/actions/runs/46095805076) on exact head 2c716e1ed5e813b430f40eabfdd7bb0055c875c2: SUCCESS. SQLite job 140826752405: 7/7 PASS; PostgreSQL 16 job 140826752651: 7/7 PASS. Both logs confirm database migrations, Django system check (0 issues), confirmation/login/logout and uniqueness/deletion cascade tests. Total 14 test executions, 7 distinct scenarios across two backends. This supersedes the pending-auth-CI status above; no VPS or production registration, external SMTP, retention or legal acceptance tested. Public PR16 Beget and SVG green; other exact-head CI still in progress at last inspection.
