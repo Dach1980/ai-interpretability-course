@@ -77,3 +77,6 @@ PR1 candidate 3d120ff76b8cc49b26df952bae2c366d1ffd8ffa CI run 46360650717 succes
 
 ## Verified Django source prepared — 2026-11-30
 Operator confirms DJANGO_SOURCE_VERIFICATION=PASS, 17/17 exact Git blobs, release /opt/dchai-auth/releases/20261130-3d120ff. DOS ZIP metadata false positive corrected; no active service or schema changes. Next protected synthetic secret, filesystem checks, actual Django database identity and read-only migration plan. Fresh backup /var/backups/dchai/pre-migration-6G8C6gpp/dch_school.dump. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Django VPS preflight passed — 2026-11-30
+Operator confirms DJANGO_VPS_PREFLIGHT=PASS: release access checks, root-only synthetic secret, Django system checks for dch_app and dch_migrate, actual database identity including assume_role dch_owner. Next inspect migration plan read-only and verify unchanged empty schema and fresh backup. No migrations or active HTTP service. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
