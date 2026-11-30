@@ -26,3 +26,6 @@ Private auth PR1: exact head 2c716e1, run 46095805076 SUCCESS, SQLite 7/7 and Po
 
 ## Checkpoint 2026-11-30 (supersedes prior pending CI and origin assumptions)
 See [live origin audit](audits/2026-11-30-vps-live-origin-seo.md). Workstation SSH restored; observed dchai.ru DNS points to Beget and HTTPS / responds 200, robots/sitemap 404. No psql or TCP 5432 found. Public PR16 exact head 0054e6b: 4/4 CI green. Remaining next action: retrieve missing read-only resource/service/active release evidence and prepare Beget rollback/release; no production writes yet.
+
+## VPS capacity checkpoint 2026-11-30
+[Resource and active release audit](audits/2026-11-30-vps-capacity.md): RAM available 1.5 GiB of 1.9 GiB, disk available 7.1G, swap used 108 MiB of 2 GiB; active release 20261126-8cf0cf3-public. Preliminary local PostgreSQL feasibility positive, no load test or installation. Next verify active release/vhost/rollback baseline and stage SEO release; no DNS change or new paid services.
