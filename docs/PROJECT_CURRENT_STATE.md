@@ -56,3 +56,7 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 ### Разборы материалов Нетологии — 30.11.2026
 
 Оценки материалов и перспективы переработки для DCH School ведутся в [отдельной папке](../study/netology-ai-agents/netology-material-review/README.md). Туда перенесены [разбор пяти материалов занятия 3.1.2 и концепция лабораторной](../study/netology-ai-agents/netology-material-review/03-01-02-solving-tasks-with-neural-networks.md). В конспекте занятия сохранены учебные выводы и ссылка на разбор. Следующая контрольная точка — получение условия и исходных данных самостоятельной работы.
+
+### Самостоятельная работа по занятию 3.1.2 — 30.11.2026
+
+[Анализ данных с помощью ИИ](../study/netology-ai-agents/modules/03-agent-task-design/practice/02-product-review-analysis/README.md) выполнен на предоставленном CSV из 500 отзывов. Сохранены промпт, три уточнения по результатам работы с данными, выводы и воспроизводимый скрипт. Частоты проверены отдельным расчётом в SQLite. Анализ выполнен в текущем диалоге с ChatGPT. Точки подтверждения проверены как сценарий. Отдельный интерактивный прогон и отправка в Нетологию не выполнялись. [Обновлён раздел о переработке для школы](../study/netology-ai-agents/netology-material-review/03-01-02-solving-tasks-with-neural-networks.md).
