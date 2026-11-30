@@ -29,3 +29,6 @@ See [live origin audit](audits/2026-11-30-vps-live-origin-seo.md). Workstation S
 
 ## VPS capacity checkpoint 2026-11-30
 [Resource and active release audit](audits/2026-11-30-vps-capacity.md): RAM available 1.5 GiB of 1.9 GiB, disk available 7.1G, swap used 108 MiB of 2 GiB; active release 20261126-8cf0cf3-public. Preliminary local PostgreSQL feasibility positive, no load test or installation. Next verify active release/vhost/rollback baseline and stage SEO release; no DNS change or new paid services.
+
+## SEO release checkpoint 2026-11-30
+PR16 merged to public main 7ffe26ed29bca435b55b9d7462de81d337ed6802. Its Git tree exactly matches verified CI build commit 34d9a2ad02553b86d109c61ec5028be43173952a. Candidate staged on VPS /root/dchai-seo-stage-15243208353, 480/480, 184 sitemap URLs, manifest SHA256 4cad6cdca95b96fd408e11d4ba8e47b9776dcc68ce1feda40bb38410f4c21ba7. Current still 20261126-8cf0cf3-public, 478/478 Git and HTTP/HTTPS; baseline manifest digest 5a4251ad599b23a59ab45386d20d57e53b9f9b96c6dfe8714944ab2d72495c10. Next prepare candidate in releases without switching, then controlled rollback-capable activation. See capacity audit addenda. No PostgreSQL install, signup or paid services.
