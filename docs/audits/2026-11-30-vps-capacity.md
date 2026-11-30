@@ -33,3 +33,7 @@ Public PR16 open draft, mergeable, base 94d75608b44eb5df4a8168614342f64c76a7d132
 ## Дополнение — локальная проверка ZIP (30.11.2026)
 
 Owner confirmed ARTIFACT_SHA256=PASS after full exact hash comparison in Windows PowerShell against trusted GitHub artifact SHA256 677f8a864bbbc22d2064f910d3e031503654e8c8eff433b5e6fd8a68e6df54c8. Next operator step: SCP existing verified archive using workstation familytour_beget SSH identity to /root/dchai-seo-15243208353.zip, outside public root. Transfer not yet confirmed; verify SHA256 again on VPS before safe extraction. No activation, merge, server configuration change or expense confirmed.
+
+## Дополнение — передача ZIP на VPS (30.11.2026)
+
+Owner supplied SCP output: beget-preview.zip 100%, 3056KB, 2.6MB/s, 00:01. Transfer to /root/dchai-seo-15243208353.zip reported successful. Local SHA256 already PASS; server-side exact SHA256 verification pending (expected 677f8a864bbbc22d2064f910d3e031503654e8c8eff433b5e6fd8a68e6df54c8). No extraction or activation confirmed; current site and Family Tour untouched by this transfer. Next: verify ZIP on VPS, then safe extraction in separate private staging directory and validation. PR16 draft artifact remains staging-only pending approval of final release identity.
