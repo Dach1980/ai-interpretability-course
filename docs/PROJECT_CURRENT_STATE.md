@@ -35,3 +35,6 @@ PR16 merged to public main 7ffe26ed29bca435b55b9d7462de81d337ed6802. Its Git tre
 
 ## Latest checkpoint — SEO live 2026-11-30
 **SEO_DEPLOYMENT=PASS**, operator-confirmed active release `/var/www/dchai/releases/20261130-34d9a2a-public`, 480/480 local HTTP and public HTTPS. PR16 merged, main 7ffe26e, exact tree verified. Baseline retained. [Production release report](SEO_PRODUCTION_RELEASE_2026-11-30.md) supersedes previous staging status. Next verify public indexing headers and Family Tour smoke, then submit sitemap through owner accounts and run read-only PostgreSQL preflight. Registration stays closed. No added cost. Permanent CI deploy and offsite backup still pending.
+
+## Final SEO HTTP checkpoint — 2026-11-30
+Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Robots-Tag, local preview noindex/nofollow, Family Tour home HTTPS 200. See production release report addendum. SEO deployment accepted at transport/header level; indexing and console submission unverified. Next local PostgreSQL read-only package/service/capacity preflight; no install or real signup until reviewed. Zero Extra Cost.
