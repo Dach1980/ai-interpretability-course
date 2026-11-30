@@ -83,3 +83,6 @@ Operator confirms DJANGO_VPS_PREFLIGHT=PASS: release access checks, root-only sy
 
 ## Initial migration plan reviewed — 2026-11-30
 Owner confirms empty dch_school, backup checksum OK and 25 planned forward migrations (2 contenttypes, 12 auth, 9 account, 1 learner, 1 sessions). No applied migrations. Separate one-time guarded operation ops/django/initial-migration-20261130.py prepared for owner execution after backup check; original vps_manage.py remains read-only. Next validate actual migration history, ownership, runtime and backup grants and synthetic smoke tests. No public registration, real data or paid service. See audit.
+
+## Initial Django migrations applied — 2026-11-30
+Operator confirms DJANGO_INITIAL_MIGRATION=PASS, APPLIED_MIGRATIONS=25, TABLE_OWNERS=PASS, REAL_USERS=0. Schema now exists in dch_school; no public service or registration. Next actual table/sequence privilege inventory and least privilege tightening, synthetic integration smoke tests, post-migration backup, then local-only service. Do not rerun initial migration. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
