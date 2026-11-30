@@ -80,3 +80,6 @@ Operator confirms DJANGO_SOURCE_VERIFICATION=PASS, 17/17 exact Git blobs, releas
 
 ## Django VPS preflight passed — 2026-11-30
 Operator confirms DJANGO_VPS_PREFLIGHT=PASS: release access checks, root-only synthetic secret, Django system checks for dch_app and dch_migrate, actual database identity including assume_role dch_owner. Next inspect migration plan read-only and verify unchanged empty schema and fresh backup. No migrations or active HTTP service. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Initial migration plan reviewed — 2026-11-30
+Owner confirms empty dch_school, backup checksum OK and 25 planned forward migrations (2 contenttypes, 12 auth, 9 account, 1 learner, 1 sessions). No applied migrations. Separate one-time guarded operation ops/django/initial-migration-20261130.py prepared for owner execution after backup check; original vps_manage.py remains read-only. Next validate actual migration history, ownership, runtime and backup grants and synthetic smoke tests. No public registration, real data or paid service. See audit.
