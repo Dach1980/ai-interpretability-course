@@ -71,3 +71,6 @@ Eight installed packages checked via OSV, zero records; FINAL_SECURITY_AUDIT=PAS
 
 ## Psycopg VPS connectivity checkpoint — 2026-11-30
 Operator confirms PYTHON_POSTGRESQL_INTEGRATION=PASS for three dedicated identities and explicit migration SET ROLE dch_owner. Next separate synthetic Django settings and controlled source deployment, fresh backup before migrations. No schema changes or public signup. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Django candidate CI and fresh backup checkpoint — 2026-11-30
+PR1 candidate 3d120ff76b8cc49b26df952bae2c366d1ffd8ffa CI run 46360650717 success, 10/10 tests per backend, 20 executions. Operator confirms Django assume_role source support and fresh pre-migration archive /var/backups/dchai/pre-migration-6G8C6gpp/dch_school.dump checksum/list PASS. Exact 17-file manifest ops/django/auth-vps-source-3d120ff.json. Next download exact private commit archive and SCP, validate source before local-only Django check/migration plan; no migration or public registration yet. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.

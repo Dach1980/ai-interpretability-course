@@ -1,0 +1,107 @@
+{
+  "commit": "3d120ff76b8cc49b26df952bae2c366d1ffd8ffa",
+  "files": [
+    {
+      "path": "auth-mvp/README.md",
+      "git_blob_sha1": "4339bb9d245d7763c20654035a9c93723479ea41",
+      "size": 2022,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/dch_auth/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/dch_auth/adapter.py",
+      "git_blob_sha1": "055e29eed410ba2f8418eeb1a687bb7f6bdb2191",
+      "size": 322,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/dch_auth/settings.py",
+      "git_blob_sha1": "7f2e893b3abfc19e510b9074a9d18e0d0887f813",
+      "size": 3581,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/dch_auth/urls.py",
+      "git_blob_sha1": "608cd6f01c8082c412cf8bf269037bbcc3ffcf08",
+      "size": 247,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/dch_auth/vps_settings.py",
+      "git_blob_sha1": "df794d2d378312e007d9b41a8cb6e64da9ee53ca",
+      "size": 1296,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/migrations/0001_initial.py",
+      "git_blob_sha1": "88c846f63f80d80f5ab28d0c80e6b6d5f89bc817",
+      "size": 982,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/migrations/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/models.py",
+      "git_blob_sha1": "91f2a0dd05d130a24692eaa19dc02855b92395f2",
+      "size": 512,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/test_vps_settings.py",
+      "git_blob_sha1": "befe7711d692acaaf5e1f7b7b22143bb932c1265",
+      "size": 2304,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/tests.py",
+      "git_blob_sha1": "423c7eaa2b248a52b8b5a0fa2ad7794632609352",
+      "size": 5425,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/learner/views.py",
+      "git_blob_sha1": "f5232acdcfef225504e385a2f4cad2952fcaab36",
+      "size": 1854,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/manage.py",
+      "git_blob_sha1": "d164c47187dad88a46b201f4147cdb08b50da606",
+      "size": 502,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/requirements-postgres.txt",
+      "git_blob_sha1": "d558bc94462a969f02920d7f0349efcc5c01f8be",
+      "size": 43,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/requirements.txt",
+      "git_blob_sha1": "8b5745d8d738a9b16410134308701aa876ba8a5a",
+      "size": 39,
+      "mode": "100644"
+    },
+    {
+      "path": "auth-mvp/vps_manage.py",
+      "git_blob_sha1": "5d9bcf7ece8de9cf6ee250499bd7852886e8553c",
+      "size": 910,
+      "mode": "100644"
+    }
+  ]
+}
