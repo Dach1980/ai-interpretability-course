@@ -41,3 +41,6 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 
 ## PostgreSQL preflight checkpoint — 2026-11-30
 [Preflight audit](audits/2026-11-30-postgresql-preflight.md): post-SEO available RAM 1.4 GiB and disk 7.1G, swap 108 MiB used. Package inventory/candidate and apt simulation results not supplied; retrieve these before installation. No PostgreSQL installation confirmed; no new costs or signup activation.
+
+## PostgreSQL runtime checkpoint — 2026-11-30
+Installed PostgreSQL 16.15, cluster 16/main online. Operator confirms data_checksums on, max_connections 20, effective_cache_size 512 MiB, listen_addresses empty and no TCP 5432 listener. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next inspect effective HBA/roles/OS identities, config backup and shared VPS health, then create isolated school database and scoped roles. No application DB, learner data, production Django connection or registration activation yet. Zero Extra Cost.
