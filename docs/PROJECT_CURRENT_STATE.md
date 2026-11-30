@@ -38,3 +38,9 @@ PR16 merged to public main 7ffe26ed29bca435b55b9d7462de81d337ed6802. Its Git tre
 
 ## Final SEO HTTP checkpoint — 2026-11-30
 Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Robots-Tag, local preview noindex/nofollow, Family Tour home HTTPS 200. See production release report addendum. SEO deployment accepted at transport/header level; indexing and console submission unverified. Next local PostgreSQL read-only package/service/capacity preflight; no install or real signup until reviewed. Zero Extra Cost.
+
+## Учебный журнал «ИИ-агенты» — 30.11.2026
+
+В приватной ветке `education/netology-ai-agents` от `41e370a33ad80dbc9c6f0e5d70254c9f27136d49` создан [учебный журнал Нетологии](../study/netology-ai-agents/README.md). В коммите `53583bd47158a8b8ce09a05280005876b91b697d` зафиксированы восемь модулей по трём скриншотам программы. Последний модуль отведён под итоговое задание. Идеи для авторского трека DCH School ведутся в журнале.
+
+Публичный `main` сверён на `7ffe26ed29bca435b55b9d7462de81d337ed6802`, прежний публичный учебный шаблон — на `12fb9b34e537acb3ff34ef22cacabeef1285e42f`. Работа ограничена приватной веткой. Следующий учебный шаг — добавить первый конспект в соответствующий модуль. Проверка касается файлов и ссылок журнала. CI и развёртывание к этому этапу не относятся.
