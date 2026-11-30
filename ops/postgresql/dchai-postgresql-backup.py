@@ -70,11 +70,17 @@ def publish(parent, name, source=None):
                 os.fsync(f.fileno())
         sums = stage / "SHA256SUMS"
         with sums.open("x") as f:
-            f.write(digest(archive) + "  dch_school.dump\n")
+            f.write((source / "SHA256SUMS").read_text() if source is not None
+                    else digest(archive) + "  dch_school.dump\n")
             f.flush()
             os.fsync(f.fileno())
         verify(stage)
         stage.rename(target)
+        fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
     return target
 
 def prune(parent, pattern, keep):
