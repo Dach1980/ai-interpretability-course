@@ -62,3 +62,6 @@ Operator confirms BACKUP_AUTOMATION_DEPLOYED=PASS: manual systemd service succes
 
 ## Django VPS integration audit checkpoint — 2026-11-30
 Reviewed exact private draft PR1 head 2c716e1 and both CI jobs successful. Existing prototype intentionally non-deployable; preserve test guards, prepare separate synthetic VPS integration settings and explicit owner role for migrations, runtime peer identity dch_app. See [Django integration audit](audits/2026-11-30-django-vps-integration.md). Next read-only Python/venv/path preflight, then candidate configuration and fresh pre-migration backup. No deployment, real email, public signup or paid services.
+
+## Django environment checkpoint — 2026-11-30
+Python 3.12.3 isolated venv /opt/dchai-auth/venvs/20261130-auth-v1 created, write protection verified at root, both HTTPS homepages 200. Seven pinned packages installed, pip check PASS. Version inventory at ops/django/requirements-vps-20261130.txt; vulnerability review and hash-verified reproducibility pending. Next vulnerability audit, separate synthetic settings and fresh pre-migration backup. No source deployment, schema migrations, public route or real data. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
