@@ -37,3 +37,7 @@ Owner confirmed ARTIFACT_SHA256=PASS after full exact hash comparison in Windows
 ## Дополнение — передача ZIP на VPS (30.11.2026)
 
 Owner supplied SCP output: beget-preview.zip 100%, 3056KB, 2.6MB/s, 00:01. Transfer to /root/dchai-seo-15243208353.zip reported successful. Local SHA256 already PASS; server-side exact SHA256 verification pending (expected 677f8a864bbbc22d2064f910d3e031503654e8c8eff433b5e6fd8a68e6df54c8). No extraction or activation confirmed; current site and Family Tour untouched by this transfer. Next: verify ZIP on VPS, then safe extraction in separate private staging directory and validation. PR16 draft artifact remains staging-only pending approval of final release identity.
+
+## Дополнение — серверная проверка ZIP (30.11.2026)
+
+Operator confirms `/root/dchai-seo-15243208353.zip: OK` from sha256sum -c against independently recorded GitHub ZIP digest 677f8a864bbbc22d2064f910d3e031503654e8c8eff433b5e6fd8a68e6df54c8. Both workstation and server archive verification passed. Next: safe extraction into fresh private /root/dchai-seo-stage-15243208353, rejecting traversal, symlinks, special files, duplicate names, excessive sizes and unexpected paths; verify manifest commit 34d9a2ad02553b86d109c61ec5028be43173952a, exactly 480 public files and hashes, sitemap 184 URLs, robots sitemap reference, unchanged current symlink and baseline manifest digest. No activation or merge yet. Do not execute code from ZIP as root. Extraction not confirmed until operator supplies results.
