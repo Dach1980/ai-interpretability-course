@@ -65,3 +65,6 @@ Reviewed exact private draft PR1 head 2c716e1 and both CI jobs successful. Exist
 
 ## Django environment checkpoint — 2026-11-30
 Python 3.12.3 isolated venv /opt/dchai-auth/venvs/20261130-auth-v1 created, write protection verified at root, both HTTPS homepages 200. Seven pinned packages installed, pip check PASS. Version inventory at ops/django/requirements-vps-20261130.txt; vulnerability review and hash-verified reproducibility pending. Next vulnerability audit, separate synthetic settings and fresh pre-migration backup. No source deployment, schema migrations, public route or real data. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Django dependency security checkpoint — 2026-11-30
+Eight installed packages checked via OSV, zero records; FINAL_SECURITY_AUDIT=PASS. pip upgraded to 26.3 in dedicated venv only, app pins and system pip unchanged. Next separate VPS synthetic integration settings and direct Python/psycopg socket/role verification, fresh backup before migrations. No application deployment or real data; signup remains closed. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
