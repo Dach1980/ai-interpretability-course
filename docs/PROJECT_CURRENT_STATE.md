@@ -38,3 +38,6 @@ PR16 merged to public main 7ffe26ed29bca435b55b9d7462de81d337ed6802. Its Git tre
 
 ## Final SEO HTTP checkpoint — 2026-11-30
 Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Robots-Tag, local preview noindex/nofollow, Family Tour home HTTPS 200. See production release report addendum. SEO deployment accepted at transport/header level; indexing and console submission unverified. Next local PostgreSQL read-only package/service/capacity preflight; no install or real signup until reviewed. Zero Extra Cost.
+
+## PostgreSQL preflight checkpoint — 2026-11-30
+[Preflight audit](audits/2026-11-30-postgresql-preflight.md): post-SEO available RAM 1.4 GiB and disk 7.1G, swap 108 MiB used. Package inventory/candidate and apt simulation results not supplied; retrieve these before installation. No PostgreSQL installation confirmed; no new costs or signup activation.

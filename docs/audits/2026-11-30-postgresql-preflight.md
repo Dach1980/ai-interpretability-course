@@ -1,0 +1,5 @@
+# PostgreSQL preflight — 2026-11-30
+
+Owner-provided VPS terminal excerpt after successful SEO rollout: RAM 1.9 GiB total, 512 MiB used, 155 MiB free, 2.6 MiB shared, 1.5 GiB buff/cache, 1.4 GiB available; swap 2.0 GiB total, 108 MiB used, 1.9 GiB free; root filesystem 14G total, 6.5G used, 7.1G available, 48%. Prior snapshot: 462 MiB RAM used, 1.5 GiB available, same swap and available disk. Capacity remains preliminarily adequate; snapshots are not load tests and changes cannot be attributed to SEO alone.
+
+The supplied excerpt omits installed package inventory, apt-cache policy and apt-get simulation results. PREFLIGHT COMPLETE marker alone does not establish successful simulation. No PostgreSQL install confirmed. Next request a compact read-only command reporting installed packages, apt candidates, simulation exit status and proposed installations/upgrades/removals. Review before installing; no production changes, keep Family Tour isolated and registration closed. Zero Extra Cost. Source: operator SSH output, not direct server access.
