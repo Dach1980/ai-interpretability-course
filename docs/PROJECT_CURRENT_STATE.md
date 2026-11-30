@@ -47,3 +47,6 @@ Installed PostgreSQL 16.15, cluster 16/main online. Operator confirms data_check
 
 ## PostgreSQL isolated database checkpoint — 2026-11-30
 Operator confirms dch_school created with dch_owner ownership, ALLOW_CONNECTIONS=false, PUBLIC privileges revoked. Four restricted roles dch_owner/dch_migrate/dch_app/dch_backup created NOLOGIN. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next create dedicated OS service identities after collision checks, then scoped peer rules and least-privilege access tests. No production Django, real learner data or registration. No new paid service.
+
+## PostgreSQL privilege acceptance checkpoint — 2026-11-30
+Operator confirms 7/7 authentication tests and 14/14 object privilege tests passed (21 total), synthetic probe dropped. dch_school local Unix socket only; three dedicated locked Linux identities and matching peer LOGIN roles; dch_owner NOLOGIN, migration explicit SET ROLE. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next actual pg_dump with restricted backup role and synthetic fixture, isolated restore, automation/retention, independent backups, Django integration. No production auth, real learner data or registration. Zero Extra Cost.
