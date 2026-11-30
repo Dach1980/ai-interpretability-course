@@ -86,3 +86,6 @@ Owner confirms empty dch_school, backup checksum OK and 25 planned forward migra
 
 ## Initial Django migrations applied — 2026-11-30
 Operator confirms DJANGO_INITIAL_MIGRATION=PASS, APPLIED_MIGRATIONS=25, TABLE_OWNERS=PASS, REAL_USERS=0. Schema now exists in dch_school; no public service or registration. Next actual table/sequence privilege inventory and least privilege tightening, synthetic integration smoke tests, post-migration backup, then local-only service. Do not rerun initial migration. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Actual Django table permissions inventoried — 2026-11-30
+12 tables, 11 sequences owned by dch_owner; app broad CRUD, backup read-only on tables, 25 migrations, zero users/progress. Proposed transactional reduction in ops/django/synthetic-runtime-grants-20261130.sql; not applied yet. Next execute guarded grants change, test runtime and backup including negative cases, fresh post-migration archive. No public registration. See audit.
