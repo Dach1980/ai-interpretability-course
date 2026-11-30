@@ -59,3 +59,6 @@ Manual local backup, repeat/idempotency and concurrent lock tests passed; isolat
 
 ## PostgreSQL local backup deployment checkpoint — 2026-11-30
 Operator confirms BACKUP_AUTOMATION_DEPLOYED=PASS: manual systemd service success, timer enabled/active, next 2026-11-30 19:00 UTC (Dec 1 05:00 Khabarovsk). Scheduled invocation not yet observed. Local backup and synthetic restore accepted; independent encrypted backup, fresh pre-migration snapshots and role/config recovery pending. PostgreSQL 16.15 socket-only, checksums on, 20 connections, dch_school isolated, 21 authentication/privilege checks passed. Next review private auth prototype and plan isolated synthetic-only Django deployment; public signup remains closed. See [audit](audits/2026-11-30-postgresql-preflight.md). Zero Extra Cost.
+
+## Django VPS integration audit checkpoint — 2026-11-30
+Reviewed exact private draft PR1 head 2c716e1 and both CI jobs successful. Existing prototype intentionally non-deployable; preserve test guards, prepare separate synthetic VPS integration settings and explicit owner role for migrations, runtime peer identity dch_app. See [Django integration audit](audits/2026-11-30-django-vps-integration.md). Next read-only Python/venv/path preflight, then candidate configuration and fresh pre-migration backup. No deployment, real email, public signup or paid services.
