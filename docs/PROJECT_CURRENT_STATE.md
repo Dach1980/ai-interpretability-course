@@ -44,3 +44,6 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 
 ## PostgreSQL runtime checkpoint — 2026-11-30
 Installed PostgreSQL 16.15, cluster 16/main online. Operator confirms data_checksums on, max_connections 20, effective_cache_size 512 MiB, listen_addresses empty and no TCP 5432 listener. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next inspect effective HBA/roles/OS identities, config backup and shared VPS health, then create isolated school database and scoped roles. No application DB, learner data, production Django connection or registration activation yet. Zero Extra Cost.
+
+## PostgreSQL isolated database checkpoint — 2026-11-30
+Operator confirms dch_school created with dch_owner ownership, ALLOW_CONNECTIONS=false, PUBLIC privileges revoked. Four restricted roles dch_owner/dch_migrate/dch_app/dch_backup created NOLOGIN. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next create dedicated OS service identities after collision checks, then scoped peer rules and least-privilege access tests. No production Django, real learner data or registration. No new paid service.
