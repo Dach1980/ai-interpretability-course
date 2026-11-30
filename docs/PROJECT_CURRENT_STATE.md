@@ -68,3 +68,6 @@ Python 3.12.3 isolated venv /opt/dchai-auth/venvs/20261130-auth-v1 created, writ
 
 ## Django dependency security checkpoint — 2026-11-30
 Eight installed packages checked via OSV, zero records; FINAL_SECURITY_AUDIT=PASS. pip upgraded to 26.3 in dedicated venv only, app pins and system pip unchanged. Next separate VPS synthetic integration settings and direct Python/psycopg socket/role verification, fresh backup before migrations. No application deployment or real data; signup remains closed. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Psycopg VPS connectivity checkpoint — 2026-11-30
+Operator confirms PYTHON_POSTGRESQL_INTEGRATION=PASS for three dedicated identities and explicit migration SET ROLE dch_owner. Next separate synthetic Django settings and controlled source deployment, fresh backup before migrations. No schema changes or public signup. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
