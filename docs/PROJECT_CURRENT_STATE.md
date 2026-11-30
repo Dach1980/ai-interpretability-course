@@ -89,3 +89,6 @@ Operator confirms DJANGO_INITIAL_MIGRATION=PASS, APPLIED_MIGRATIONS=25, TABLE_OW
 
 ## Actual Django table permissions inventoried — 2026-11-30
 12 tables, 11 sequences owned by dch_owner; app broad CRUD, backup read-only on tables, 25 migrations, zero users/progress. Proposed transactional reduction in ops/django/synthetic-runtime-grants-20261130.sql; not applied yet. Next execute guarded grants change, test runtime and backup including negative cases, fresh post-migration archive. No public registration. See audit.
+
+## Django runtime grants tightened — 2026-11-30
+Operator confirms COMMIT and DJANGO_PERMISSION_HARDENING=PASS. App CRUD 5/12 tables, read-only 7/12, USAGE 4/11 sequences; backup read-only grants verified. Explicit future write grants required. Next actual negative SQL tests and rollback-only synthetic Django smoke, fresh post-migration backup, local-only service. Production auth-user column privileges and account deletion still unresolved; no public signup. See audit.
