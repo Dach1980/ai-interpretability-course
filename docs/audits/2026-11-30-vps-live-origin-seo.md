@@ -1,0 +1,7 @@
+# VPS live origin and SEO checkpoint — 2026-11-30
+
+Evidence: owner-provided SSH output. HTTPS HEAD / returns 200, Server nginx, Last-Modified Thu 26 Nov 2026 11:02:15 GMT; /robots.txt and /sitemap.xml return 404. VPS resolver returns the Beget VPS IPv4 address for dchai.ru. This confirms the observed DNS/HTTPS path from VPS; independent outside DNS/IPv6 and full active release/vhost mapping remain to verify. No DNS change needed on current evidence. psql not found in PATH; no TCP listener on 5432. Does not conclusively rule out an alternate socket/container installation. Resource/service/release output not supplied in latest excerpt. Earlier login banner is not a capacity audit. No server writes.
+
+GitHub verification: public main 94d75608b44eb5df4a8168614342f64c76a7d132; SEO PR16 exact head 0054e6b3dbc7c9bfb17b27b51faca04e75e659b6, four workflows SUCCESS: Pages validation 46095765948, catalog 46095765968, SVG 46095765923, Beget preview artifact 46095765979. PR CI not production publication. Main Pages deploy run 46093658839 failed previously; Beget is now observed live origin, so prioritize Beget release. Candidate not merged/deployed at this checkpoint.
+
+Next: collect remaining read-only outputs for RAM/swap/disk/services/active release and Nginx dchai vhost root, confirm exact baseline and rollback. Then approve tested release artifact, verify provenance and bytes and smoke HTTPS; install PostgreSQL only after resource and legal gates. Keep registration closed; no paid services or changes to Family Tour.

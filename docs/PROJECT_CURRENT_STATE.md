@@ -23,3 +23,6 @@ Read latest audit, check exact-head CI (public PR16 and private PR1), obtain rea
 
 ## Latest verified test checkpoint
 Private auth PR1: exact head 2c716e1, run 46095805076 SUCCESS, SQLite 7/7 and PostgreSQL 16 7/7. Production remains disabled. Public PR16: Beget/SVG green, full CI pending at last inspection. Recheck before merging. See dated audit addendum.
+
+## Checkpoint 2026-11-30 (supersedes prior pending CI and origin assumptions)
+See [live origin audit](audits/2026-11-30-vps-live-origin-seo.md). Workstation SSH restored; observed dchai.ru DNS points to Beget and HTTPS / responds 200, robots/sitemap 404. No psql or TCP 5432 found. Public PR16 exact head 0054e6b: 4/4 CI green. Remaining next action: retrieve missing read-only resource/service/active release evidence and prepare Beget rollback/release; no production writes yet.
