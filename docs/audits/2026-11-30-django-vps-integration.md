@@ -19,3 +19,6 @@ Private PR #1 is open/draft; head 2c716e1ed5e813b430f40eabfdd7bb0055c875c2, bran
 
 ## Next operator command
 Read-only Python and venv package check, path collision check and available disk. Use concise output. No installation or server changes authorized in this step. Zero extra cost; no new paid service. Assistant has no direct SSH.
+
+## VPS Python preflight — 2026-11-30
+Owner terminal confirms Python 3.12.3, python3 -m venv --help succeeds, python3-pip 24.0+dfsg-1ubuntu1.3, python3-venv and python3.12-venv listed without version. Venv help alone does not establish ensurepip availability or installation status. /opt/dchai-auth not created according to path check. Repeated backup deployment log matches previously recorded evidence; scheduled execution still not confirmed. Next read-only dpkg status and apt-get simulation of python3-venv (no removals or unexpected upgrades; review before install). Proposed root-owned /opt/dchai-auth/releases, current symlink and venv; /etc/dchai-auth/auth.env separate secrets; /var/lib/dchai-auth runtime state if required; /run/dchai-auth private Gunicorn socket. Versioned dependency environment preferable for rollback before production. No package install, environment creation, migration, public route or actual data yet. Existing sites unchanged; zero extra cost. Owner evidence, no direct SSH.
