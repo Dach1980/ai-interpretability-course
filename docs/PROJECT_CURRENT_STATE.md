@@ -140,3 +140,6 @@ Public main 7ffe26ed29bca435b55b9d7462de81d337ed6802 inspected. Legacy Supabase 
 
 ## Student cabinet UI draft — 2026-12-01
 Public draft PR17 https://github.com/Dach1980/ai-research-dch-school/pull/17, head b28288405b1dd9193fd8f77c6826b26578ad82e4. Standalone RU/EN/ZH demo cabinet, open catalogue 54/54 eligible, in-memory progress/bookmarks, fail-closed legacy auth forms, free-lesson invitation updated. Ten changed files, no lesson HTML or admin code changes. CI 46593680137 and 46593680062 running; not deployed, registration closed. Next check CI, legacy admin regression, private Django connection. See docs/DCH_CABINET_INTEGRATION_2026-12-01.md. No paid services.
+
+## Django cabinet connection candidate — 2026-12-01
+Public PR17 first four browser tests passed (validate job 142457428302); full catalog pending at inspection. Added mocked legacy admin login/role test public head 795f955, CI 46594628349/46594628339 pending. Private PR1 head cdc77c4 adds gated server-rendered RU/EN/ZH cabinet using verified Django session, CSRF and existing PostgreSQL progress API; 54 catalog items, only 2 writable synthetic UIDs; default disabled, 5 new tests. CI 46594547768 pending. No production changes. Next verify exact new CI, then isolated local browser/VPS integration. See docs/DCH_CABINET_INTEGRATION_2026-12-01.md.
