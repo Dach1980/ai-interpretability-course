@@ -98,3 +98,6 @@ Operator confirms DJANGO_RUNTIME_PERMISSION_TESTS=PASS 22/22 (7 allowed, 15 deni
 
 ## VPS synthetic smoke 5/6 — 2026-12-01
 Five tests PASS; lifecycle test failed before confirmation because regenerated timestamped HMAC link differed from actual locmem email link. Rollback zero rows, signup closed PASS. Fixed test only in draft PR1 b0b9ed55ba9c7fb92f83084bb0f13b9f4946d768; CI and VPS rerun pending. Preserve existing release; do not rerun migrations. Next verify CI and repeat smoke with corrected actual email URL. See audit.
+
+## Confirmation test fix CI accepted — 2026-12-01
+Run 46586625167 success, 10/10 per backend including corrected lifecycle test. Exact commit b0b9ed55ba9c7fb92f83084bb0f13b9f4946d768, only learner/tests.py changed in 17-file app inventory. New manifest ops/django/auth-vps-source-b0b9ed5.json. Next separate verified test-only release and rollback-only VPS smoke; no migration or public registration. See audit.
