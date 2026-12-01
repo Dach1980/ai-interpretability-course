@@ -109,3 +109,6 @@ Operator reports PYPI_WHEEL_HASH=PASS, GUNICORN_VULNERABILITIES=0, gunicorn 27.0
 
 ## Synthetic systemd configuration installed — 2026-12-01
 Operator reports SYSTEMD_CONFIGURATION=PASS and SERVICE_STARTED=false after installing WSGI wrapper and unit, systemd-analyze verify and daemon-reload. Gunicorn exact wheel lock recorded in ops/django/requirements-gunicorn-20261201.lock. Next manually start disabled unit, verify actual worker HTTP through private Unix socket, closed anonymous cabinet/signup, effective process identity and isolation, existing sites unchanged. No enable at boot or Nginx routing yet. Operator evidence, no direct SSH. Zero Extra Cost.
+
+## First local Gunicorn service start — 2026-12-01
+Operator reports active, ANONYMOUS_CABINET_HTTP=403, MainPID=64357, MemoryCurrent=53071872 bytes (~50.6 MiB), User=dch_app, PrivateNetwork=yes, RestrictAddressFamilies=AF_UNIX, UnitFileState=disabled, DJANGO_LOCAL_SERVICE=PASS. Local Unix-socket HTTP works. Config flags observed, actual process isolation and unauthorized socket access still require verification. Next inspect live namespace and process UID/NoNewPrivs/CapEff, private socket directory and denied access by dchai/familytour, check closed signup and public site HTTPS health; then decide boot enable. No public routing, real data or SMTP. Operator evidence, no direct SSH. Zero Extra Cost.

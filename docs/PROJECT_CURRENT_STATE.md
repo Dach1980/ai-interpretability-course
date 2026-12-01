@@ -119,3 +119,6 @@ Operator confirms GUNICORN_INSTALLATION=PASS, version 27.0.1, PyPI hash checked,
 
 ## Synthetic systemd configuration prepared — 2026-12-01
 SYSTEMD_CONFIGURATION=PASS; service not started. Gunicorn exact hash lock saved in ops/django/requirements-gunicorn-20261201.lock. Next controlled manual start and local socket HTTP smoke, isolation verification; no public routing or boot enable yet. See audit.
+
+## First local Django service start passed — 2026-12-01
+DJANGO_LOCAL_SERVICE=PASS, active Gunicorn, anonymous cabinet HTTP403, memory 53071872 bytes, dch_app, PrivateNetwork=yes, AF_UNIX, disabled at boot. Next actual isolation, socket access denial, closed signup and both site health checks. No public registration or Nginx route. See audit.
