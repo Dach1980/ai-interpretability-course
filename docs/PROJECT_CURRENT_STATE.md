@@ -131,3 +131,6 @@ Observed expected closed signup GET200, valid-CSRF signup POST403 generic Forbid
 
 ## Local Django integration checkpoint — 2026-12-01
 Final auth_user/learner_progress counts 0|0. Local synthetic HTTP and earlier database tests accepted within scope; VPS 1.3 GiB available RAM and 6.7G disk free. Next stop disabled synthetic unit and verify socket removal, check scheduled PostgreSQL backup run, then design website cabinet integration without opening registration. Production legal/security/SMTP/HTTPS and account deletion gates remain. Zero Extra Cost. See audit.
+
+## Local synthetic server stage closed — 2026-12-01
+Operator confirms dchai-auth-synthetic.service inactive and disabled; scheduled PostgreSQL backup service Result=success, ExecMainStatus=0. Local integration accepted within tested scope, zero users/progress, source and configuration retained. Next inspect actual public site and prepare cabinet UI integration with closed registration; no public routing until review. Production legal/security/SMTP/HTTPS and independent backup remain pending. See audit. Zero Extra Cost.
