@@ -116,3 +116,6 @@ POST_MIGRATION_RESTORE_TEST=PASS; archive checksum, isolated restore, normalized
 
 ## Gunicorn installed — 2026-12-01
 Operator confirms GUNICORN_INSTALLATION=PASS, version 27.0.1, PyPI hash checked, OSV zero records and pip check clean. Local-only systemd candidate ops/django/dchai-auth-synthetic.service and ops/django/dchai_wsgi.py prepared, not deployed or started. Next install/verify unit and start manually, test Unix socket and no public listener, then review enabling. No public signup or Nginx changes. See audit.
+
+## Synthetic systemd configuration prepared — 2026-12-01
+SYSTEMD_CONFIGURATION=PASS; service not started. Gunicorn exact hash lock saved in ops/django/requirements-gunicorn-20261201.lock. Next controlled manual start and local socket HTTP smoke, isolation verification; no public routing or boot enable yet. See audit.
