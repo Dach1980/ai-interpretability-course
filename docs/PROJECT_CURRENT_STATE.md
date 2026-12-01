@@ -95,3 +95,6 @@ Operator confirms COMMIT and DJANGO_PERMISSION_HARDENING=PASS. App CRUD 5/12 tab
 
 ## Runtime SQL permissions verified — 2026-12-01
 Operator confirms DJANGO_RUNTIME_PERMISSION_TESTS=PASS 22/22 (7 allowed, 15 denied exact SQLSTATE 42501). Next rollback-only synthetic VPS smoke under dch_app using six existing tests; operational script ops/django/synthetic-vps-smoke-20261201.py prepared. Account deletion excluded pending grants design; no public signup, real mail or real users. Fresh post-migration archive pending. See audit.
+
+## VPS synthetic smoke 5/6 — 2026-12-01
+Five tests PASS; lifecycle test failed before confirmation because regenerated timestamped HMAC link differed from actual locmem email link. Rollback zero rows, signup closed PASS. Fixed test only in draft PR1 b0b9ed55ba9c7fb92f83084bb0f13b9f4946d768; CI and VPS rerun pending. Preserve existing release; do not rerun migrations. Next verify CI and repeat smoke with corrected actual email URL. See audit.
