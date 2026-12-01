@@ -125,3 +125,6 @@ DJANGO_LOCAL_SERVICE=PASS, active Gunicorn, anonymous cabinet HTTP403, memory 53
 
 ## Local Gunicorn isolation verified — 2026-12-01
 Master dch_app, CapEff=0, NoNewPrivs=1, Seccomp=2, private network namespace, socket and directory 0700, traversal denied for dchai/familytour/www-data; both public homepages HTTP200. Individual checks passed; final marker not included. Next controlled restart and local HTTP acceptance checks, including actual signup POST with CSRF and zero rows. No public routing, real signup or boot enable. See audit.
+
+## Local Django HTTP acceptance — 2026-12-01
+Observed expected closed signup GET200, valid-CSRF signup POST403 generic Forbidden, missing-CSRF POST403 explicit CSRF error, valid-CSRF anonymous progress POST403 verified_account_required. Prior restart/login/anonymous cabinet checks passed. Local HTTP test scope accepted; final database counts and worker isolation check pending. Synthetic systemd unit manually active, disabled at boot. No public registration, HTTPS routing or production readiness claim. See audit. Next finalize local service checkpoint and review publication gates.
