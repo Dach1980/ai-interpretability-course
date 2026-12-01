@@ -92,3 +92,6 @@ Operator confirms DJANGO_INITIAL_MIGRATION=PASS, APPLIED_MIGRATIONS=25, TABLE_OW
 
 ## Django runtime grants tightened — 2026-11-30
 Operator confirms COMMIT and DJANGO_PERMISSION_HARDENING=PASS. App CRUD 5/12 tables, read-only 7/12, USAGE 4/11 sequences; backup read-only grants verified. Explicit future write grants required. Next actual negative SQL tests and rollback-only synthetic Django smoke, fresh post-migration backup, local-only service. Production auth-user column privileges and account deletion still unresolved; no public signup. See audit.
+
+## Runtime SQL permissions verified — 2026-12-01
+Operator confirms DJANGO_RUNTIME_PERMISSION_TESTS=PASS 22/22 (7 allowed, 15 denied exact SQLSTATE 42501). Next rollback-only synthetic VPS smoke under dch_app using six existing tests; operational script ops/django/synthetic-vps-smoke-20261201.py prepared. Account deletion excluded pending grants design; no public signup, real mail or real users. Fresh post-migration archive pending. See audit.
