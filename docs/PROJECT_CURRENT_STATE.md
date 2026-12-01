@@ -113,3 +113,6 @@ POST_MIGRATION_BACKUP=PASS, 12 TABLE DATA entries, 86K, SHA256 OK, root-only arc
 
 ## Post-migration restore accepted — 2026-12-01
 POST_MIGRATION_RESTORE_TEST=PASS; archive checksum, isolated restore, normalized SQL dump comparison and probe removal passed. Next Gunicorn dependency audit and local-only service. Full VPS recovery and offsite storage remain pending; public signup closed. See audit. Zero Extra Cost. Owner prefers concise one-command workflow without repeated full checklists.
+
+## Gunicorn installed — 2026-12-01
+Operator confirms GUNICORN_INSTALLATION=PASS, version 27.0.1, PyPI hash checked, OSV zero records and pip check clean. Local-only systemd candidate ops/django/dchai-auth-synthetic.service and ops/django/dchai_wsgi.py prepared, not deployed or started. Next install/verify unit and start manually, test Unix socket and no public listener, then review enabling. No public signup or Nginx changes. See audit.

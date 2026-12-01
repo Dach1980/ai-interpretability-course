@@ -1,0 +1,36 @@
+[Unit]
+Description=DCH School synthetic Django service (local socket only)
+Requires=postgresql@16-main.service
+After=postgresql@16-main.service
+
+[Service]
+Type=simple
+User=dch_app
+Group=dch_app
+WorkingDirectory=/opt/dchai-auth/runtime/20261201-b0b9ed5
+Environment=DCH_AUTH_SYNTHETIC_ONLY=1 DCH_AUTH_VPS_INTEGRATION=1 PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=GITHUB_ACTIONS DCH_AUTH_TEST_DB DCH_AUTH_SECRET_KEY PYTHONPATH PYTHONHOME GUNICORN_CMD_ARGS
+LoadCredential=django-secret:/etc/dchai-auth/synthetic-secret.key
+RuntimeDirectory=dchai-auth-synthetic
+RuntimeDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/dchai-auth/venvs/20261130-auth-v1/bin/python -m gunicorn --bind unix:/run/dchai-auth-synthetic/gunicorn.sock --workers 1 --threads 1 --umask 63 --worker-tmp-dir /run/dchai-auth-synthetic --timeout 30 --error-logfile - dchai_wsgi:application
+Restart=no
+TimeoutStopSec=30
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateNetwork=true
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=256M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
