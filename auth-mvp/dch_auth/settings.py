@@ -77,3 +77,6 @@ DCH_SYNTHETIC_SIGNUP = False
 DCH_SYNTHETIC_LESSON_UIDS = {"les-a-0001", "les-a-0051"}
 USE_TZ = True
 LANGUAGE_CODE = "ru"
+
+# Student cabinet integration is opt-in in synthetic tests only.
+DCH_STUDENT_PREVIEW = False
