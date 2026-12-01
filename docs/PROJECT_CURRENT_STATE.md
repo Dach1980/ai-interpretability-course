@@ -146,3 +146,6 @@ Public PR17 first four browser tests passed (validate job 142457428302); full ca
 
 ## Browser acceptance checkpoint — 2026-12-01
 Private cdc77c4 CI 46594547768 success, SQLite 15/15 and PostgreSQL 15/15. Public 795f955 mocked admin test step passed, full CI pending. Supabase dch-school INACTIVE confirmed through connector, actual admin verification blocked, no reactivation. Private PR1 new head 153fa63 adds two explicit Chromium LiveServer tests; CI 46595199761 queued, browser results not yet verified. No VPS changes. Next inspect CI and prepare isolated verified VPS release after success; public registration closed. See cabinet integration audit.
+
+## Deployment gate — browser harness failure fixed, retest pending — 2026-12-01
+CI 46595199761 failed in Chromium harness before browser interaction: SynchronousOnlyOperation caused by Playwright asyncio lifecycle. Both normal suites 15/15 passed (2 intentional browser skips). Private PR1 head 67f4649 fixes test lifecycle without disabling Django safety. New exact CI not yet listed at initial check. Public catalog 46594628339 passed, full Pages CI still running. VPS deployment blocked until successful CI; no server changes, registration closed. See cabinet integration audit.
