@@ -107,3 +107,6 @@ Operator confirms DJANGO_TEST_UPDATE=PASS, all 17 files verified, one changed te
 
 ## VPS synthetic smoke accepted — 2026-12-01
 DJANGO_VPS_SMOKE=PASS, 6/6 tests in 2.742s on corrected b0b9ed5 release, SYNTHETIC_ROWS_REMAIN=0, SIGNUP_CLOSED=PASS. In-process Django tests with actual PostgreSQL and reduced grants, no network/SMTP test. Next fresh independent post-migration backup and restore verification, then audited Gunicorn and local-only systemd service. Account deletion, sensitive user-column grants, production legal/security gates unresolved. No public signup. See audit.
+
+## Fresh post-migration archive created — 2026-12-01
+POST_MIGRATION_BACKUP=PASS, 12 TABLE DATA entries, 86K, SHA256 OK, root-only archive /var/backups/dchai/post-migration-wYvyKiP3/dch_school.dump. Next isolated restore verification, then audited Gunicorn and local-only systemd. No public signup. See audit. Zero Extra Cost.
