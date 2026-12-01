@@ -137,3 +137,6 @@ Operator confirms dchai-auth-synthetic.service inactive and disabled; scheduled 
 
 ## Cabinet frontend source review — 2026-12-01
 Public main 7ffe26ed29bca435b55b9d7462de81d337ed6802 inspected. Legacy Supabase auth is shared with admin; no wholesale replacement. Auth form default GET risk on JS failure identified from source (no actual leak evidence). RU/EN/ZH student flow must preserve existing public lessons and separate admin; next targeted fail-closed frontend PR and same-origin private Django integration. Plan docs/DCH_CABINET_INTEGRATION_2026-12-01.md. No public changes or new costs.
+
+## Student cabinet UI draft — 2026-12-01
+Public draft PR17 https://github.com/Dach1980/ai-research-dch-school/pull/17, head b28288405b1dd9193fd8f77c6826b26578ad82e4. Standalone RU/EN/ZH demo cabinet, open catalogue 54/54 eligible, in-memory progress/bookmarks, fail-closed legacy auth forms, free-lesson invitation updated. Ten changed files, no lesson HTML or admin code changes. CI 46593680137 and 46593680062 running; not deployed, registration closed. Next check CI, legacy admin regression, private Django connection. See docs/DCH_CABINET_INTEGRATION_2026-12-01.md. No paid services.
