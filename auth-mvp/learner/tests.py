@@ -1,10 +1,12 @@
-from allauth.account.models import EmailAddress, EmailConfirmationHMAC
+import re
+
+from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
 from django.db import IntegrityError, transaction
-from django.urls import reverse
+from django.urls import resolve, reverse
 from .models import Progress
 
 User = get_user_model()
@@ -64,9 +66,14 @@ class GateTests(TestCase):
         self.client.post(reverse("account_signup"), {"email": "lifecycle@example.invalid", "password1": PW, "password2": PW}, secure=True)
         user = User.objects.get(email="lifecycle@example.invalid")
         address = EmailAddress.objects.get(user=user)
-        key = EmailConfirmationHMAC(address).key
-        route = reverse("account_confirm_email", args=[key])
-        self.assertIn(route, mail.outbox[0].body)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, [user.email])
+        # Use the actual signed URL sent by allauth; regenerating a token
+        # can cross a timestamp boundary and produce a different signature.
+        routes = re.findall(r"https://testserver(/accounts/confirm-email/[^/\s]+/)", mail.outbox[0].body)
+        self.assertEqual(len(routes), 1)
+        route = routes[0]
+        self.assertEqual(resolve(route).url_name, "account_confirm_email")
         self.client.get(route, secure=True)
         address.refresh_from_db()
         self.assertFalse(address.verified)
