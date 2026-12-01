@@ -122,3 +122,6 @@ SYSTEMD_CONFIGURATION=PASS; service not started. Gunicorn exact hash lock saved 
 
 ## First local Django service start passed — 2026-12-01
 DJANGO_LOCAL_SERVICE=PASS, active Gunicorn, anonymous cabinet HTTP403, memory 53071872 bytes, dch_app, PrivateNetwork=yes, AF_UNIX, disabled at boot. Next actual isolation, socket access denial, closed signup and both site health checks. No public registration or Nginx route. See audit.
+
+## Local Gunicorn isolation verified — 2026-12-01
+Master dch_app, CapEff=0, NoNewPrivs=1, Seccomp=2, private network namespace, socket and directory 0700, traversal denied for dchai/familytour/www-data; both public homepages HTTP200. Individual checks passed; final marker not included. Next controlled restart and local HTTP acceptance checks, including actual signup POST with CSRF and zero rows. No public routing, real signup or boot enable. See audit.
