@@ -101,3 +101,6 @@ Five tests PASS; lifecycle test failed before confirmation because regenerated t
 
 ## Confirmation test fix CI accepted — 2026-12-01
 Run 46586625167 success, 10/10 per backend including corrected lifecycle test. Exact commit b0b9ed55ba9c7fb92f83084bb0f13b9f4946d768, only learner/tests.py changed in 17-file app inventory. New manifest ops/django/auth-vps-source-b0b9ed5.json. Next separate verified test-only release and rollback-only VPS smoke; no migration or public registration. See audit.
+
+## Corrected Django test release prepared — 2026-12-01
+Operator confirms DJANGO_TEST_UPDATE=PASS, all 17 files verified, one changed test, prior release unchanged. New release /opt/dchai-auth/releases/20261201-b0b9ed5. Next six rollback-only VPS smoke tests, then fresh post-migration archive if accepted. No migration, public registration or HTTP activation. See audit.
