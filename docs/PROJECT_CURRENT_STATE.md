@@ -104,3 +104,6 @@ Run 46586625167 success, 10/10 per backend including corrected lifecycle test. E
 
 ## Corrected Django test release prepared — 2026-12-01
 Operator confirms DJANGO_TEST_UPDATE=PASS, all 17 files verified, one changed test, prior release unchanged. New release /opt/dchai-auth/releases/20261201-b0b9ed5. Next six rollback-only VPS smoke tests, then fresh post-migration archive if accepted. No migration, public registration or HTTP activation. See audit.
+
+## VPS synthetic smoke accepted — 2026-12-01
+DJANGO_VPS_SMOKE=PASS, 6/6 tests in 2.742s on corrected b0b9ed5 release, SYNTHETIC_ROWS_REMAIN=0, SIGNUP_CLOSED=PASS. In-process Django tests with actual PostgreSQL and reduced grants, no network/SMTP test. Next fresh independent post-migration backup and restore verification, then audited Gunicorn and local-only systemd service. Account deletion, sensitive user-column grants, production legal/security gates unresolved. No public signup. See audit.
