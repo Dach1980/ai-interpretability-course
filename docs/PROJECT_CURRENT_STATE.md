@@ -143,3 +143,6 @@ Public draft PR17 https://github.com/Dach1980/ai-research-dch-school/pull/17, he
 
 ## Django cabinet connection candidate — 2026-12-01
 Public PR17 first four browser tests passed (validate job 142457428302); full catalog pending at inspection. Added mocked legacy admin login/role test public head 795f955, CI 46594628349/46594628339 pending. Private PR1 head cdc77c4 adds gated server-rendered RU/EN/ZH cabinet using verified Django session, CSRF and existing PostgreSQL progress API; 54 catalog items, only 2 writable synthetic UIDs; default disabled, 5 new tests. CI 46594547768 pending. No production changes. Next verify exact new CI, then isolated local browser/VPS integration. See docs/DCH_CABINET_INTEGRATION_2026-12-01.md.
+
+## Browser acceptance checkpoint — 2026-12-01
+Private cdc77c4 CI 46594547768 success, SQLite 15/15 and PostgreSQL 15/15. Public 795f955 mocked admin test step passed, full CI pending. Supabase dch-school INACTIVE confirmed through connector, actual admin verification blocked, no reactivation. Private PR1 new head 153fa63 adds two explicit Chromium LiveServer tests; CI 46595199761 queued, browser results not yet verified. No VPS changes. Next inspect CI and prepare isolated verified VPS release after success; public registration closed. See cabinet integration audit.
