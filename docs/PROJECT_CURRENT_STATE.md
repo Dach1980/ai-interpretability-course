@@ -128,3 +128,6 @@ Master dch_app, CapEff=0, NoNewPrivs=1, Seccomp=2, private network namespace, so
 
 ## Local Django HTTP acceptance — 2026-12-01
 Observed expected closed signup GET200, valid-CSRF signup POST403 generic Forbidden, missing-CSRF POST403 explicit CSRF error, valid-CSRF anonymous progress POST403 verified_account_required. Prior restart/login/anonymous cabinet checks passed. Local HTTP test scope accepted; final database counts and worker isolation check pending. Synthetic systemd unit manually active, disabled at boot. No public registration, HTTPS routing or production readiness claim. See audit. Next finalize local service checkpoint and review publication gates.
+
+## Local Django integration checkpoint — 2026-12-01
+Final auth_user/learner_progress counts 0|0. Local synthetic HTTP and earlier database tests accepted within scope; VPS 1.3 GiB available RAM and 6.7G disk free. Next stop disabled synthetic unit and verify socket removal, check scheduled PostgreSQL backup run, then design website cabinet integration without opening registration. Production legal/security/SMTP/HTTPS and account deletion gates remain. Zero Extra Cost. See audit.
