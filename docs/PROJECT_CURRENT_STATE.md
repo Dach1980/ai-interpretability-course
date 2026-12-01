@@ -134,3 +134,6 @@ Final auth_user/learner_progress counts 0|0. Local synthetic HTTP and earlier da
 
 ## Local synthetic server stage closed — 2026-12-01
 Operator confirms dchai-auth-synthetic.service inactive and disabled; scheduled PostgreSQL backup service Result=success, ExecMainStatus=0. Local integration accepted within tested scope, zero users/progress, source and configuration retained. Next inspect actual public site and prepare cabinet UI integration with closed registration; no public routing until review. Production legal/security/SMTP/HTTPS and independent backup remain pending. See audit. Zero Extra Cost.
+
+## Cabinet frontend source review — 2026-12-01
+Public main 7ffe26ed29bca435b55b9d7462de81d337ed6802 inspected. Legacy Supabase auth is shared with admin; no wholesale replacement. Auth form default GET risk on JS failure identified from source (no actual leak evidence). RU/EN/ZH student flow must preserve existing public lessons and separate admin; next targeted fail-closed frontend PR and same-origin private Django integration. Plan docs/DCH_CABINET_INTEGRATION_2026-12-01.md. No public changes or new costs.
