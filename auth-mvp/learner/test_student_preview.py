@@ -36,7 +36,8 @@ class StudentPreviewTests(TestCase):
             self.assertContains(response,'data-uid=',count=54)
             self.assertContains(response,'name="lesson_uid"',count=4)
             self.assertIn("no-store",response["Cache-Control"])
-            self.assertEqual(response["Referrer-Policy"],"no-referrer")
+            self.assertEqual(response["Referrer-Policy"],"same-origin")
+            self.assertContains(response, 'name="referrer" content="same-origin"')
             self.assertEqual(response["X-Robots-Tag"],"noindex, nofollow")
         self.assertEqual(self.client.post(self.update,{"lesson_uid":"les-a-0002","completed":"true"}).status_code,400)
 
