@@ -71,7 +71,7 @@ def student_preview(request):
                    locale_links=[(key,cabinet_url(key,selected)) for key in COPY],
                    filters=[(key,label,cabinet_url(lang,key)) for key,label in (("all",COPY[lang]["all"]),("completed",COPY[lang]["done_filter"]),("bookmarked",COPY[lang]["saved_filter"]))])
     response = render(request, "learner/student_preview.html", context, status=200 if allowed else 403)
-    response["Referrer-Policy"] = "no-referrer"
+    response["Referrer-Policy"] = "same-origin"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
 
