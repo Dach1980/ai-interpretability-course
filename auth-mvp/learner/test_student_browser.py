@@ -65,8 +65,13 @@ class StudentBrowserTests(LiveServerTestCase):
                 self.assertEqual(page.locator(".row form").count(),4)
                 self.assertEqual(page.locator("#published-count").inner_text(),"54")
                 row = page.locator('[data-uid="les-a-0001"]')
-                row.get_by_role("button", name="Completed").click()
-                row.get_by_role("button", name="Bookmark").click()
+                for label, counter in (("Completed", "#completed-count"), ("Bookmark", "#bookmark-count")):
+                    with page.expect_response(lambda response: "/student-preview/update/" in response.url and response.request.method == "POST") as pending:
+                        row.get_by_role("button", name=label, exact=True).click()
+                    response = pending.value
+                    self.assertEqual(response.status, 302, f"Progress POST returned {response.status}: {response.text()[:500]}")
+                    page.wait_for_url("**/student-preview/?lang=en&filter=all", wait_until="load")
+                    self.assertEqual(page.locator(counter).inner_text(), "1")
                 page.reload()
                 self.assertEqual(page.locator("#completed-count").inner_text(),"1")
                 self.assertEqual(page.locator("#bookmark-count").inner_text(),"1")
