@@ -16,7 +16,7 @@ if ENABLED:
 
 
 @unittest.skipUnless(ENABLED, "Explicit isolated browser job required")
-@override_settings(DCH_STUDENT_PREVIEW=True)
+@override_settings(DCH_STUDENT_PREVIEW=True, STATIC_URL="/static/")
 class StudentBrowserTests(LiveServerTestCase):
     host = "localhost"
 
