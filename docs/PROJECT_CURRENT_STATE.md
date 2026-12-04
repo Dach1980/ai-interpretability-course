@@ -266,3 +266,6 @@ Following visual acceptance at 4ea6d84, PR18 branch head 07e8d292b7d9de1d79139ad
 
 ### Lesson 10.2.2 merged — 2026-12-05
 PR18 exact head 07e8d29 all three final workflows success; marked ready and squash merged as 5ae6820fb4ad4fbe6032634fca272c5b5105c262. Main catalog verified 55 published, lesson 10.2.2 published in source. Combined Beget artifact awaits main push CI; actual VPS publication not performed; registration closed.
+
+### Combined Beget release accepted — 2026-12-05
+Main 5ae6820fb4ad4fbe6032634fca272c5b5105c262 runs 47435536670 and 47435536673 completed success. Artifact 15896520633 downloaded and ZIP integrity, exact 491 public file hashes, three lesson 10.2.2 pages and frontend canonical Django link verified. Manifest SHA256 967711bc41a62446fb155a13c6fbf075c9d350dd12031886689b8996c1352d09; CI log match true. No VPS activation; next operator stages and verifies before cutover; registration stays closed.
