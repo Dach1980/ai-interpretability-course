@@ -242,3 +242,6 @@ Operator confirms dchai-redis and dchai-auth-production enabled, all five releva
 
 ### Public frontend closed-cabinet linkage candidate — 2026-12-04
 Public PR17 updated at 37b2bbb6fc73ee0697450f0727ad502b436e1ff8: shared account-ui public learner navigation links canonical /student-preview/?lang=ru/en/zh, no public Supabase SDK login link; legacy /auth/, /admin/, /account/index.html behavior retained. New Chromium home locale navigation test; existing mocked admin gate retained. CI pending, no frontend release or VPS change. Closed Django route remains live and autostart verified. User-facing auth/registration remains unavailable.
+
+### Follow-up CI audit — 2026-12-04
+Public PR17 head 37b2bbb: Pages validation job and isolated Supabase migration job passed, including Chromium student cabinet navigation and fail-closed legacy forms; full catalog workflow runs 47335532948 and 47335532999 still in progress. PR18 head 282cf1a: catalog, Pages and SVG theme workflows all completed successfully (47265621341, 47265621171, 47265621126). Both PRs remain open drafts and mergeable. Manual visual acceptance and Beget deployment not confirmed; no change to public routes, registration or VPS in this check.
