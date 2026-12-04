@@ -1,0 +1,762 @@
+{
+  "source_commit": "b28288405b1dd9193fd8f77c6826b26578ad82e4",
+  "catalog_version": "3.2.26-lesson-10-2-1-review",
+  "lessons": [
+    {
+      "uid": "les-a-0001",
+      "code": "1.1.1",
+      "title_i18n": {
+        "ru": "Что такое искусственный интеллект?",
+        "en": "What Is Artificial Intelligence?",
+        "zh": "什么是人工智能？"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-1-1-1.html",
+        "en": "lessons/a-1-1-1-en.html",
+        "zh": "lessons/a-1-1-1-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0051",
+      "code": "1.1.2",
+      "title_i18n": {
+        "ru": "История развития искусственного интеллекта",
+        "en": "A Brief History of Artificial Intelligence",
+        "zh": "人工智能发展简史"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-1-1-2.html",
+        "en": "lessons/a-1-1-2-en.html",
+        "zh": "lessons/a-1-1-2-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0002",
+      "code": "1.2.1",
+      "title_i18n": {
+        "ru": "AI, Machine Learning и Deep Learning",
+        "en": "AI, Machine Learning and Deep Learning",
+        "zh": "人工智能、机器学习与深度学习"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-1-2-1-les-a-0002.html",
+        "en": "lessons/a-1-2-1-les-a-0002-en.html",
+        "zh": "lessons/a-1-2-1-les-a-0002-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0052",
+      "code": "1.2.2",
+      "title_i18n": {
+        "ru": "Символический AI и машинное обучение",
+        "en": "Symbolic AI and Machine Learning",
+        "zh": "符号人工智能与机器学习"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-1-2-2-les-a-0052.html",
+        "en": "lessons/a-1-2-2-les-a-0052-en.html",
+        "zh": "lessons/a-1-2-2-les-a-0052-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0003",
+      "code": "2.1.1",
+      "title_i18n": {
+        "ru": "Что такое данные в машинном обучении",
+        "en": "What Is Data in Machine Learning?",
+        "zh": "什么是机器学习中的数据？"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-2-1-1-les-a-0003.html",
+        "en": "lessons/a-2-1-1-les-a-0003-en.html",
+        "zh": "lessons/a-2-1-1-les-a-0003-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0004",
+      "code": "2.1.2",
+      "title_i18n": {
+        "ru": "Объекты, признаки и целевые переменные",
+        "en": "Objects, Features, and Target Variables",
+        "zh": "对象、特征与目标变量"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-2-1-2-les-a-0004.html",
+        "en": "lessons/a-2-1-2-les-a-0004-en.html",
+        "zh": "lessons/a-2-1-2-les-a-0004-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0056",
+      "code": "2.1.3",
+      "title_i18n": {
+        "ru": "Типы данных и представление признаков",
+        "en": "Data Types and Feature Representation",
+        "zh": "数据类型与特征表示"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-2-1-3-les-a-0056.html",
+        "en": "lessons/a-2-1-3-les-a-0056-en.html",
+        "zh": "lessons/a-2-1-3-les-a-0056-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0050",
+      "code": "2.2.1",
+      "title_i18n": {
+        "ru": "Обучающие, проверочные и тестовые данные",
+        "en": "Training, Validation, and Test Data",
+        "zh": "训练集、验证集与测试集"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-2-2-1-les-a-0050.html",
+        "en": "lessons/a-2-2-1-les-a-0050-en.html",
+        "zh": "lessons/a-2-2-1-les-a-0050-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0005",
+      "code": "2.2.2",
+      "title_i18n": {
+        "ru": "Качество данных, пропуски и выбросы",
+        "en": "Data Quality, Missing Values, and Outliers",
+        "zh": "数据质量、缺失值与异常值"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-2-2-2-les-a-0005.html",
+        "en": "lessons/a-2-2-2-les-a-0005-en.html",
+        "zh": "lessons/a-2-2-2-les-a-0005-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0006",
+      "code": "2.2.3",
+      "title_i18n": {
+        "ru": "Корреляция, зависимости и утечка данных",
+        "en": "Correlation, Relationships, and Data Leakage",
+        "zh": "相关性、变量关系与数据泄漏"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-2-2-3-les-a-0006.html",
+        "en": "lessons/a-2-2-3-les-a-0006-en.html",
+        "zh": "lessons/a-2-2-3-les-a-0006-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0007",
+      "code": "3.1.1",
+      "title_i18n": {
+        "ru": "Обучение с учителем — Supervised Learning",
+        "en": "Supervised Learning",
+        "zh": "监督学习 — Supervised Learning"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-3-1-1-les-a-0007.html",
+        "en": "lessons/a-3-1-1-les-a-0007-en.html",
+        "zh": "lessons/a-3-1-1-les-a-0007-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0008",
+      "code": "3.1.2",
+      "title_i18n": {
+        "ru": "Обучение без учителя — Unsupervised Learning",
+        "en": "Unsupervised Learning",
+        "zh": "无监督学习 — Unsupervised Learning"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-3-1-2-les-a-0008.html",
+        "en": "lessons/a-3-1-2-les-a-0008-en.html",
+        "zh": "lessons/a-3-1-2-les-a-0008-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0053",
+      "code": "3.1.3",
+      "title_i18n": {
+        "ru": "Обучение с подкреплением — Reinforcement Learning",
+        "en": "Reinforcement Learning",
+        "zh": "强化学习 — Reinforcement Learning"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-3-1-3-les-a-0053.html",
+        "en": "lessons/a-3-1-3-les-a-0053-en.html",
+        "zh": "lessons/a-3-1-3-les-a-0053-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0054",
+      "code": "3.2.1",
+      "title_i18n": {
+        "ru": "Классификация и регрессия",
+        "en": "Classification and Regression",
+        "zh": "分类与回归"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-3-2-1-les-a-0054.html",
+        "en": "lessons/a-3-2-1-les-a-0054-en.html",
+        "zh": "lessons/a-3-2-1-les-a-0054-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0055",
+      "code": "3.2.2",
+      "title_i18n": {
+        "ru": "Кластеризация и снижение размерности",
+        "en": "Clustering and Dimensionality Reduction",
+        "zh": "聚类与降维"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-3-2-2-les-a-0055.html",
+        "en": "lessons/a-3-2-2-les-a-0055-en.html",
+        "zh": "lessons/a-3-2-2-les-a-0055-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0009",
+      "code": "3.2.3",
+      "title_i18n": {
+        "ru": "Генеративные модели и современные подходы ИИ",
+        "en": "Generative Models and Modern AI Approaches",
+        "zh": "生成式模型与现代人工智能方法"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-3-2-3-les-a-0009.html",
+        "en": "lessons/a-3-2-3-les-a-0009-en.html",
+        "zh": "lessons/a-3-2-3-les-a-0009-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0010",
+      "code": "4.1.1",
+      "title_i18n": {
+        "ru": "Понятие модели и параметров",
+        "en": "The Model and Its Parameters",
+        "zh": "模型与参数的概念"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-4-1-1-les-a-0010.html",
+        "en": "lessons/a-4-1-1-les-a-0010-en.html",
+        "zh": "lessons/a-4-1-1-les-a-0010-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0011",
+      "code": "4.1.2",
+      "title_i18n": {
+        "ru": "Обучение модели и функция потерь",
+        "en": "Model Training and the Loss Function",
+        "zh": "模型训练与损失函数"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-4-1-2-les-a-0011.html",
+        "en": "lessons/a-4-1-2-les-a-0011-en.html",
+        "zh": "lessons/a-4-1-2-les-a-0011-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0012",
+      "code": "4.1.3",
+      "title_i18n": {
+        "ru": "Переобучение и недообучение",
+        "en": "Overfitting and Underfitting",
+        "zh": "过拟合与欠拟合"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-4-1-3-les-a-0012.html",
+        "en": "lessons/a-4-1-3-les-a-0012-en.html",
+        "zh": "lessons/a-4-1-3-les-a-0012-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0013",
+      "code": "4.2.1",
+      "title_i18n": {
+        "ru": "Обобщающая способность модели",
+        "en": "Model Generalization",
+        "zh": "模型的泛化能力"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-4-2-1-les-a-0013.html",
+        "en": "lessons/a-4-2-1-les-a-0013-en.html",
+        "zh": "lessons/a-4-2-1-les-a-0013-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0014",
+      "code": "4.2.2",
+      "title_i18n": {
+        "ru": "Гиперпараметры и настройка модели",
+        "en": "Hyperparameters and Model Tuning",
+        "zh": "超参数与模型调优"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-4-2-2-les-a-0014.html",
+        "en": "lessons/a-4-2-2-les-a-0014-en.html",
+        "zh": "lessons/a-4-2-2-les-a-0014-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0043",
+      "code": "5.1.1",
+      "title_i18n": {
+        "ru": "Зачем оценивать качество модели",
+        "en": "Why Evaluate Model Quality?",
+        "zh": "为什么要评估模型质量？"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-1-1-les-a-0043.html",
+        "en": "lessons/a-5-1-1-les-a-0043-en.html",
+        "zh": "lessons/a-5-1-1-les-a-0043-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0044",
+      "code": "5.1.2",
+      "title_i18n": {
+        "ru": "Матрица ошибок классификации",
+        "en": "The Confusion Matrix",
+        "zh": "分类混淆矩阵"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-1-2-les-a-0044.html",
+        "en": "lessons/a-5-1-2-les-a-0044-en.html",
+        "zh": "lessons/a-5-1-2-les-a-0044-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0045",
+      "code": "5.1.3",
+      "title_i18n": {
+        "ru": "Accuracy, Precision, Recall и F1",
+        "en": "Accuracy, Precision, Recall and F1",
+        "zh": "Accuracy、Precision、Recall 与 F1"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-1-3-les-a-0045.html",
+        "en": "lessons/a-5-1-3-les-a-0045-en.html",
+        "zh": "lessons/a-5-1-3-les-a-0045-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0046",
+      "code": "5.1.4",
+      "title_i18n": {
+        "ru": "ROC-AUC и Precision-Recall AUC",
+        "en": "ROC-AUC and Precision-Recall AUC",
+        "zh": "ROC-AUC 与 Precision-Recall AUC"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-1-4-les-a-0046.html",
+        "en": "lessons/a-5-1-4-les-a-0046-en.html",
+        "zh": "lessons/a-5-1-4-les-a-0046-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0047",
+      "code": "5.2.1",
+      "title_i18n": {
+        "ru": "Дисбаланс классов",
+        "en": "Class Imbalance",
+        "zh": "类别不平衡"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-2-1-les-a-0047.html",
+        "en": "lessons/a-5-2-1-les-a-0047-en.html",
+        "zh": "lessons/a-5-2-1-les-a-0047-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0015",
+      "code": "5.2.2",
+      "title_i18n": {
+        "ru": "Кросс-валидация и устойчивость результатов",
+        "en": "Cross-Validation and Result Stability",
+        "zh": "交叉验证与结果稳定性"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-2-2-les-a-0015.html",
+        "en": "lessons/a-5-2-2-les-a-0015-en.html",
+        "zh": "lessons/a-5-2-2-les-a-0015-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0048",
+      "code": "5.2.3",
+      "title_i18n": {
+        "ru": "Метрики регрессии: MAE, MSE, RMSE и R²",
+        "en": "Regression Metrics: MAE, MSE, RMSE and R²",
+        "zh": "回归指标：MAE、MSE、RMSE 与 R²"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-2-3-les-a-0048.html",
+        "en": "lessons/a-5-2-3-les-a-0048-en.html",
+        "zh": "lessons/a-5-2-3-les-a-0048-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0057",
+      "code": "5.2.4",
+      "title_i18n": {
+        "ru": "Калибровка вероятностей и качество вероятностных прогнозов",
+        "en": "Probability Calibration and Probabilistic Prediction Quality",
+        "zh": "概率校准与概率预测质量"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-5-2-4-les-a-0057.html",
+        "en": "lessons/a-5-2-4-les-a-0057-en.html",
+        "zh": "lessons/a-5-2-4-les-a-0057-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0147",
+      "code": "6.1.1",
+      "title_i18n": {
+        "ru": "Что такое интерпретируемость модели",
+        "en": "What Is Model Interpretability?",
+        "zh": "什么是模型可解释性？"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-1-1-les-a-0147.html",
+        "en": "lessons/a-6-1-1-les-a-0147-en.html",
+        "zh": "lessons/a-6-1-1-les-a-0147-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0148",
+      "code": "6.1.2",
+      "title_i18n": {
+        "ru": "Интерпретируемость и объяснимость",
+        "en": "Interpretability and Explainability",
+        "zh": "可解释性与可解释说明"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-1-2-les-a-0148.html",
+        "en": "lessons/a-6-1-2-les-a-0148-en.html",
+        "zh": "lessons/a-6-1-2-les-a-0148-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0016",
+      "code": "6.1.3",
+      "title_i18n": {
+        "ru": "Линейные модели как объяснимые модели",
+        "en": "Linear Models as Explainable Models",
+        "zh": "线性模型作为可解释模型"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-1-3.html",
+        "en": "lessons/a-6-1-3-en.html",
+        "zh": "lessons/a-6-1-3-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0168",
+      "code": "6.1.4",
+      "title_i18n": {
+        "ru": "Интерпретация деревьев решений",
+        "en": "Interpreting Decision Trees",
+        "zh": "解读决策树"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-1-4.html",
+        "en": "lessons/a-6-1-4-en.html",
+        "zh": "lessons/a-6-1-4-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0149",
+      "code": "6.2.1",
+      "title_i18n": {
+        "ru": "Компромисс между точностью и интерпретируемостью",
+        "en": "The Trade-off Between Predictive Performance and Interpretability",
+        "zh": "预测性能与可解释性之间的权衡"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-2-1-les-a-0149.html",
+        "en": "lessons/a-6-2-1-les-a-0149-en.html",
+        "zh": "lessons/a-6-2-1-les-a-0149-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0113",
+      "code": "6.2.2",
+      "title_i18n": {
+        "ru": "Нелинейные модели с интерпретируемой структурой",
+        "en": "Nonlinear Models with Interpretable Structures",
+        "zh": "具有可解释结构的非线性模型"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-2-2-les-a-0113.html",
+        "en": "lessons/a-6-2-2-les-a-0113-en.html",
+        "zh": "lessons/a-6-2-2-les-a-0113-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0114",
+      "code": "6.2.3",
+      "title_i18n": {
+        "ru": "GAM и EBM: интерпретируемые модели с нелинейными зависимостями",
+        "en": "GAM and EBM: Interpretable Models with Nonlinear Relationships",
+        "zh": "GAM 与 EBM：具有非线性关系的可解释模型"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-6-2-3-les-a-0114.html",
+        "en": "lessons/a-6-2-3-les-a-0114-en.html",
+        "zh": "lessons/a-6-2-3-les-a-0114-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0018",
+      "code": "7.1.1",
+      "title_i18n": {
+        "ru": "Что такое XAI и зачем нужно объяснять модели?",
+        "en": "What Is XAI and Why Explain Models?",
+        "zh": "什么是 XAI？为什么要解释模型？"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-7-1-1-les-a-0018.html",
+        "en": "lessons/a-7-1-1-les-a-0018-en.html",
+        "zh": "lessons/a-7-1-1-les-a-0018-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0169",
+      "code": "7.1.2",
+      "title_i18n": {
+        "ru": "Локальные и глобальные объяснения",
+        "en": "Local and Global Explanations",
+        "zh": "局部解释与全局解释"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-7-1-2-les-a-0169.html",
+        "en": "lessons/a-7-1-2-les-a-0169-en.html",
+        "zh": "lessons/a-7-1-2-les-a-0169-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0170",
+      "code": "7.1.3",
+      "title_i18n": {
+        "ru": "Intrinsic и Post-hoc методы",
+        "en": "Intrinsic and Post-hoc Methods",
+        "zh": "内在可解释方法与事后解释方法"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-7-1-3-les-a-0170.html",
+        "en": "lessons/a-7-1-3-les-a-0170-en.html",
+        "zh": "lessons/a-7-1-3-les-a-0170-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0171",
+      "code": "7.2.1",
+      "title_i18n": {
+        "ru": "Важность признаков (Feature Importance)",
+        "en": "Feature Importance",
+        "zh": "特征重要性"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-7-2-1-les-a-0171.html",
+        "en": "lessons/a-7-2-1-les-a-0171-en.html",
+        "zh": "lessons/a-7-2-1-les-a-0171-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0172",
+      "code": "7.2.2",
+      "title_i18n": {
+        "ru": "Permutation Feature Importance",
+        "en": "Permutation Feature Importance",
+        "zh": "Permutation Feature Importance（置换特征重要性）"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-7-2-2-les-a-0172.html",
+        "en": "lessons/a-7-2-2-les-a-0172-en.html",
+        "zh": "lessons/a-7-2-2-les-a-0172-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0173",
+      "code": "7.2.3",
+      "title_i18n": {
+        "ru": "Faithfulness и ограничения объяснений",
+        "en": "Faithfulness and Limitations of Explanations",
+        "zh": "解释忠实性与解释的局限性"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-7-2-3-les-a-0173.html",
+        "en": "lessons/a-7-2-3-les-a-0173-en.html",
+        "zh": "lessons/a-7-2-3-les-a-0173-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0174",
+      "code": "8.1.1",
+      "title_i18n": {
+        "ru": "PDP — Partial Dependence Plot",
+        "en": "PDP — Partial Dependence Plot",
+        "zh": "PDP — 部分依赖图"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-8-1-1-les-a-0174.html",
+        "en": "lessons/a-8-1-1-les-a-0174-en.html",
+        "zh": "lessons/a-8-1-1-les-a-0174-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0175",
+      "code": "8.1.2",
+      "title_i18n": {
+        "ru": "ICE — Individual Conditional Expectation",
+        "en": "ICE — Individual Conditional Expectation",
+        "zh": "ICE — 个体条件期望"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-8-1-2-les-a-0175.html",
+        "en": "lessons/a-8-1-2-les-a-0175-en.html",
+        "zh": "lessons/a-8-1-2-les-a-0175-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0176",
+      "code": "8.1.3",
+      "title_i18n": {
+        "ru": "ALE — Accumulated Local Effects",
+        "en": "ALE — Accumulated Local Effects",
+        "zh": "ALE — 累积局部效应"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-8-1-3-les-a-0176.html",
+        "en": "lessons/a-8-1-3-les-a-0176-en.html",
+        "zh": "lessons/a-8-1-3-les-a-0176-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0177",
+      "code": "9.1.1",
+      "title_i18n": {
+        "ru": "Идея локального объяснения",
+        "en": "The Idea of Local Explanation",
+        "zh": "局部解释的基本思想"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-9-1-1-les-a-0177.html",
+        "en": "lessons/a-9-1-1-les-a-0177-en.html",
+        "zh": "lessons/a-9-1-1-les-a-0177-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0178",
+      "code": "9.1.2",
+      "title_i18n": {
+        "ru": "Локальные суррогатные модели",
+        "en": "Local Surrogate Models",
+        "zh": "局部代理模型"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-9-1-2-les-a-0178.html",
+        "en": "lessons/a-9-1-2-les-a-0178-en.html",
+        "zh": "lessons/a-9-1-2-les-a-0178-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0179",
+      "code": "9.1.3",
+      "title_i18n": {
+        "ru": "Как работает LIME",
+        "en": "How LIME Works",
+        "zh": "LIME 的工作原理"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-9-1-3-les-a-0179.html",
+        "en": "lessons/a-9-1-3-les-a-0179-en.html",
+        "zh": "lessons/a-9-1-3-les-a-0179-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0180",
+      "code": "9.2.1",
+      "title_i18n": {
+        "ru": "Выбор окрестности и интерпретация результатов",
+        "en": "Choosing the Neighbourhood and Interpreting Results",
+        "zh": "邻域选择与结果解读"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-9-2-1-les-a-0180.html",
+        "en": "lessons/a-9-2-1-les-a-0180-en.html",
+        "zh": "lessons/a-9-2-1-les-a-0180-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0181",
+      "code": "9.2.2",
+      "title_i18n": {
+        "ru": "Ограничения и устойчивость LIME",
+        "en": "LIME Limitations and Stability",
+        "zh": "LIME 的局限性与稳定性"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-9-2-2-les-a-0181.html",
+        "en": "lessons/a-9-2-2-les-a-0181-en.html",
+        "zh": "lessons/a-9-2-2-les-a-0181-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0182",
+      "code": "10.1.1",
+      "title_i18n": {
+        "ru": "Теория игр и Shapley Values",
+        "en": "Game Theory and Shapley Values",
+        "zh": "博弈论与 Shapley 值"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-10-1-1-les-a-0182.html",
+        "en": "lessons/a-10-1-1-les-a-0182-en.html",
+        "zh": "lessons/a-10-1-1-les-a-0182-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0183",
+      "code": "10.1.2",
+      "title_i18n": {
+        "ru": "Как работает SHAP",
+        "en": "How SHAP Works",
+        "zh": "SHAP 的工作原理"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-10-1-2-les-a-0183.html",
+        "en": "lessons/a-10-1-2-les-a-0183-en.html",
+        "zh": "lessons/a-10-1-2-les-a-0183-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0184",
+      "code": "10.1.3",
+      "title_i18n": {
+        "ru": "Локальные объяснения SHAP",
+        "en": "Local SHAP Explanations",
+        "zh": "SHAP 局部解释"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-10-1-3-les-a-0184.html",
+        "en": "lessons/a-10-1-3-les-a-0184-en.html",
+        "zh": "lessons/a-10-1-3-les-a-0184-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0185",
+      "code": "10.2.1",
+      "title_i18n": {
+        "ru": "Глобальная важность признаков",
+        "en": "Global Feature Importance",
+        "zh": "全局特征重要性"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-10-2-1-les-a-0185.html",
+        "en": "lessons/a-10-2-1-les-a-0185-en.html",
+        "zh": "lessons/a-10-2-1-les-a-0185-zh.html"
+      }
+    }
+  ]
+}
