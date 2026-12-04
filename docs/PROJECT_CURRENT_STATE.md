@@ -206,3 +206,6 @@ Operator confirms Redis package installed, default service inactive/disabled, TC
 
 ### Redis isolation/memory preflight — 2026-12-04
 Operator confirms used_memory_human=426.04K, maxmemory_human=64.00M, www-data and familytour denied, REDIS_TCP_PORT=CLOSED. CONFIG GET excerpt omitted, so effective port/persistence/eviction still to be verified individually. Next inspect exact settings and dependency inventory; install Redis Python client in isolated production venv, not the accepted synthetic venv. No public route or registration.
+
+### Redis effective settings accepted — 2026-12-04
+Operator confirms port=0, maxmemory=67108864, noeviction, appendonly=no, save empty; MemoryCurrent=2891776, active/disabled. Python redis client absent in accepted synthetic venv. Next inventory installed pins and select/audit compatible Redis Python client; create separate production venv, do not mutate existing synthetic runtime. No public routing or signup.
