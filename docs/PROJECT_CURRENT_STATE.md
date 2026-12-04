@@ -236,3 +236,6 @@ Operator confirms retry with readiness polling: initial local 404, second attemp
 
 ### Closed public HTTPS security acceptance — 2026-12-04
 Operator confirms public GET 200, noindex, no-store, nosniff, DENY, no-referrer (existing Nginx policy), no Set-Cookie, registration closed text, POST 403; Django production, dedicated Redis, nginx, PostgreSQL and Family Tour all active. PUBLIC_SECURITY_ACCEPTANCE=PASS. Only informational route, not real login or registration. Next enable dedicated production and Redis services without restart, verify default Redis stays disabled and both sites healthy; reboot recovery not yet exercised. No broader public routing.
+
+### Closed production autostart — 2026-12-04
+Operator confirms dchai-redis and dchai-auth-production enabled, all five relevant services active, default redis-server inactive/disabled, dchai.ru root and closed cabinet plus familytourdv.ru HTTP200, PRODUCTION_AUTOSTART=PASS. No reboot performed. Closed public profile operational; real student auth remains unavailable. Next navbar/student-facing linkage without changing legacy admin and visual acceptance of lesson PR18; account/SMTP/legal/security gates remain. No DNS change or real registration.
