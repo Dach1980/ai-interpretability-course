@@ -215,3 +215,6 @@ Operator reports OSV 0 findings for original ten pins; production venv /opt/dcha
 
 ### Shared RedisCache cross-process acceptance — 2026-12-04
 Operator confirms first-process write, second-process read, atomic add rejection, increment and targeted cleanup all PASS, DJANGO_REDIS_SHARED_CACHE=PASS. Next exercise actual allauth login_failed policy (5/m/ip and 5/5m/key) across two independent processes with isolated key prefix, verify sixth request 429 and cleanup. No database writes or public routing.
+
+### Allauth shared-cache rate limiting accepted — 2026-12-04
+Operator confirms attempts 1–5 allowed across two independent processes, sixth HTTP429, cross-process limit and cleanup PASS. Actual Allauth login_failed policy with isolated prefix, no production database writes. Separate production closed-profile draft created ffce957fded9247cbb714889b770c80badf19d93, independent credential and Redis prefix, canonical HTTPS, no actual account routes or outbound email; only closed informative cabinet route. CI pending; no VPS changes. Full live learner access still needs separate release/security/legal/SMTP gates.
