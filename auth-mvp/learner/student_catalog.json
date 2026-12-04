@@ -1,6 +1,6 @@
 {
-  "source_commit": "b28288405b1dd9193fd8f77c6826b26578ad82e4",
-  "catalog_version": "3.2.26-lesson-10-2-1-review",
+  "source_commit": "5ae6820fb4ad4fbe6032634fca272c5b5105c262",
+  "catalog_version": "3.2.27-lesson-10-2-2-published",
   "lessons": [
     {
       "uid": "les-a-0001",
@@ -756,6 +756,20 @@
         "ru": "lessons/a-10-2-1-les-a-0185.html",
         "en": "lessons/a-10-2-1-les-a-0185-en.html",
         "zh": "lessons/a-10-2-1-les-a-0185-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0186",
+      "code": "10.2.2",
+      "title_i18n": {
+        "ru": "Summary Plot, Dependence Plot и Waterfall Plot",
+        "en": "Summary, Dependence and Waterfall Plots",
+        "zh": "SHAP 总结图、依赖图与瀑布图"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-10-2-2-les-a-0186.html",
+        "en": "lessons/a-10-2-2-les-a-0186-en.html",
+        "zh": "lessons/a-10-2-2-les-a-0186-zh.html"
       }
     }
   ]
