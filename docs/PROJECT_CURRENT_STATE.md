@@ -281,3 +281,6 @@ Private PR3 merged 65b96fb (55 entries). PR4 head fb5e9ac derives synthetic writ
 
 ### Synthetic progress and lesson review CI — 2026-12-05
 Private PR4 b78b896 run 47441672993 success after correcting browser form count to 110. Public PR19 b637308 all three workflows success (47441607520, 47441607515, 47441607526). Both remain open drafts and mergeable. Lesson 10.2.3 still review, dedicated visual acceptance, diagrams, glossary, quiz and fitted model extension pending. No VPS changes.
+
+### Full synthetic cabinet merged; lesson enrichment — 2026-12-05
+Private PR4 squash merged at 067d67f30e0f9e3ce496e92ae8acfcea12d73131 after exact-head green CI. Production remains closed and unchanged. Public PR19 head db241f859effe930deab94cdcf174b2ca6fa3f38 adds fitted RandomForest exact marginal attribution experiment (320 train/160 test, MAE .107534, prediction 1.818289 unchanged, A attribution 1.427084 to -.120242), 12 localized glossary terms, 12 scored questions, two shared SVG comparisons, 18 browser configurations and screenshot artifact pipeline. Local fitted lab executed successfully. Final CI and visual acceptance pending; lesson remains review/noindex. No VPS changes.
