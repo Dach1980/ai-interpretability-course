@@ -203,3 +203,6 @@ Operator Ubuntu 24.04.5 LTS, redis-server candidate 5:7.0.15-1ubuntu0.24.04.5, R
 
 ### Dedicated Redis runtime — 2026-12-04
 Operator confirms Redis package installed, default service inactive/disabled, TCP6379 closed. Dedicated dchai-redis.conf/service created; initial startup permission denied on /etc/redis/dchai-cache.conf due Group=dch_app; fixed SupplementaryGroups=redis, skipped reset-failed on unloaded unit, restarted active. User=redis, Group=dch_app, supplementary redis, runtime 0750 and Unix socket 0770 redis:dch_app, dch_app PING=PONG. Next verify effective port/memory/noeviction/persistence, denied unrelated users, then install pinned Python Redis client and shared-cache tests. No public route or signup.
+
+### Redis isolation/memory preflight — 2026-12-04
+Operator confirms used_memory_human=426.04K, maxmemory_human=64.00M, www-data and familytour denied, REDIS_TCP_PORT=CLOSED. CONFIG GET excerpt omitted, so effective port/persistence/eviction still to be verified individually. Next inspect exact settings and dependency inventory; install Redis Python client in isolated production venv, not the accepted synthetic venv. No public route or registration.
