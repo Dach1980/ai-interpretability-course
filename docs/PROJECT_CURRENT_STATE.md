@@ -170,3 +170,6 @@ Operator confirms rollback-only four StudentPreviewTests on VPS PostgreSQL as dc
 
 ### Candidate isolation and live-site health — 2026-12-04
 Operator confirms candidate/nginx/PostgreSQL/familytour all active, candidate disabled at boot, socket and directory both 0700 dch_app:dch_app, dchai.ru and familytourdv.ru HTTPS HTTP200. Candidate isolation local acceptance within verified scope; stop candidate and verify socket removed before separate public integration design. Lesson PR18 exact 282cf1a all three workflows success (47265621341, 47265621171, 47265621126); no publication confirmed. Gunicorn auxiliary warning remains; no public routing, no registration opened.
+
+### Isolated candidate acceptance closed — 2026-12-04
+Operator confirms ActiveState=inactive, UnitFileState=disabled, ISOLATED_ACCEPTANCE_COMPLETE=PASS, socket removed. Verified release and candidate configuration retained. Next inspect only relevant Nginx vhost routes and design separate reviewed HTTPS service profile; do not expose synthetic service, alter existing sites, or open signup. All public promotion gates remain separate.
