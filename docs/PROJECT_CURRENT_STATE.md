@@ -185,3 +185,6 @@ Operator reports nginx -t and reload PASS, nginx active. Loopback 127.0.0.1:8083
 
 ### Loopback Origin/CSRF acceptance — 2026-12-04
 Operator confirms 8083 loopback-only, noindex/no-store shown on HEAD 405 (GET previously 403), missing-CSRF POST 403, both production sites HTTPS200. Fixed preview proxy Host localhost:8083; valid-CSRF anonymous POST 403 with verified_account_required, CSRF_ORIGIN_VALIDATION=PASS, ANONYMOUS_WRITE_BLOCKED=PASS. Next authenticated local HTTP with uniquely synthetic fixture and explicit targeted cleanup; no registration or real data. Public integration remains gated.
+
+### Reverse proxy login defect — 2026-12-04
+Actual synthetic HTTP E2E login POST403, targeted cleanup PASS and all five tables zero; invalid-account diagnostic also generic 403. Operator source and independently inspected django-allauth 65.23.0 wheel show get_client_ip rejects missing IP; default trusted proxy count 0, Unix socket has no remote IP, Nginx sets X-Real-IP from $remote_addr. Configure ALLAUTH_TRUSTED_CLIENT_IP_HEADER='X-Real-IP' only in separate proxy preview wrapper; retain rate limits, CSRF, signup closed, private network and Nginx overwrite. This is a strong source-based hypothesis pending retest; no public change. Official allauth rate-limits documentation confirms setting and shared-cache production requirement.
