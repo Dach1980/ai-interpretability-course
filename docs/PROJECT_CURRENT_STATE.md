@@ -224,3 +224,6 @@ Operator supplied all 11 wheel SHA256 pins; saved ops/django/requirements-produc
 
 ### Production source staged — 2026-12-04
 Operator confirms ZIP integrity and 26/26 Git blobs match 88f9fc4; PRODUCTION_RELEASE_STAGED=PASS at /opt/dchai-auth/releases/20261204-88f9fc4-production. Next create separate root-only production secret and dedicated service with LoadCredential; keep closed routes, no public activation. No existing release/source or production database modification reported.
+
+### Closed production service local acceptance — 2026-12-04
+Operator confirms separate production secret created root:root 0600, source readable, dedicated production unit prepared, PRODUCTION_LOCAL_ACCEPTANCE=PASS. Socket directory 0750 and socket 0770 dch_app:www-data; closed page RU/EN/ZH HTTP200 through Unix socket with canonical Host/HTTPS header; login/signup/update/admin 404. No public routing yet. Next verify headers, no cookies, HTTPS redirect and exact existing Nginx vhost before narrow route with rollback. Actual user accounts/registration remain closed; no migration or real data.
