@@ -74,7 +74,14 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
 ]
 DCH_SYNTHETIC_SIGNUP = False
-DCH_SYNTHETIC_LESSON_UIDS = {"les-a-0001", "les-a-0051"}
+# Only the isolated synthetic profile imports this allowlist.
+import json
+from pathlib import Path
+DCH_SYNTHETIC_LESSON_UIDS = frozenset(
+    item["uid"] for item in json.loads(
+        (Path(__file__).resolve().parents[1] / "learner" / "student_catalog.json").read_text(encoding="utf-8")
+    )["lessons"]
+)
 USE_TZ = True
 LANGUAGE_CODE = "ru"
 
