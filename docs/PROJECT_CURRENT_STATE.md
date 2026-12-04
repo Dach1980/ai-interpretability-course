@@ -218,3 +218,6 @@ Operator confirms first-process write, second-process read, atomic add rejection
 
 ### Allauth shared-cache rate limiting accepted — 2026-12-04
 Operator confirms attempts 1–5 allowed across two independent processes, sixth HTTP429, cross-process limit and cleanup PASS. Actual Allauth login_failed policy with isolated prefix, no production database writes. Separate production closed-profile draft created ffce957fded9247cbb714889b770c80badf19d93, independent credential and Redis prefix, canonical HTTPS, no actual account routes or outbound email; only closed informative cabinet route. CI pending; no VPS changes. Full live learner access still needs separate release/security/legal/SMTP gates.
+
+### Closed production profile merged — 2026-12-04
+Operator supplied all 11 wheel SHA256 pins; saved ops/django/requirements-production-20261204.lock commit 00135c3. PR2 CI 47331907368 PASS including four new profile tests, synced main (only docs/lock) at 88f9fc4, repeat CI 47332337079 PASS, merged fdcc0c4. Manifest ops/django/auth-vps-source-88f9fc4.json pins 26 source files, 22 previously accepted blobs unchanged. Next download exact 88f9fc4 archive, stage verified source and distinct closed profile service; no authentication routes, no real registration or public activation yet. User wants full commands.
