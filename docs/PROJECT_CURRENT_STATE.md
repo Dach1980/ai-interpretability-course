@@ -221,3 +221,6 @@ Operator confirms attempts 1–5 allowed across two independent processes, sixth
 
 ### Closed production profile merged — 2026-12-04
 Operator supplied all 11 wheel SHA256 pins; saved ops/django/requirements-production-20261204.lock commit 00135c3. PR2 CI 47331907368 PASS including four new profile tests, synced main (only docs/lock) at 88f9fc4, repeat CI 47332337079 PASS, merged fdcc0c4. Manifest ops/django/auth-vps-source-88f9fc4.json pins 26 source files, 22 previously accepted blobs unchanged. Next download exact 88f9fc4 archive, stage verified source and distinct closed profile service; no authentication routes, no real registration or public activation yet. User wants full commands.
+
+### Production source staged — 2026-12-04
+Operator confirms ZIP integrity and 26/26 Git blobs match 88f9fc4; PRODUCTION_RELEASE_STAGED=PASS at /opt/dchai-auth/releases/20261204-88f9fc4-production. Next create separate root-only production secret and dedicated service with LoadCredential; keep closed routes, no public activation. No existing release/source or production database modification reported.
