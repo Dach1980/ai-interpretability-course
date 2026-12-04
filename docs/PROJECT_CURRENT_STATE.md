@@ -155,3 +155,6 @@ Private PR1 merged 811503a8f2552e817235996d227013c9908ad0c0 after non-overlappin
 
 ### SHAP fitted-model update
 Public PR18 latest 282cf1aa8dcc4b00caecb2dc827bf93db7f969b7 adds actual SHAP 0.54.1 TreeExplainer interventional cross-check against exact marginal enumeration; maximum discrepancy 1.21496738e-7 (threshold 1e-5), four actual plots generated locally. Versions numpy 2.3.5 / sklearn 1.8.0 / matplotlib 3.10.8. Primary NeurIPS 2017 and SHAP API/beeswarm/waterfall docs checked. 6212 static links, zero failures. CI and manual visual acceptance pending; remains review/noindex, not public. Local Chromium missing underlying binary. No VPS changes.
+
+### VPS operator baseline — 2026-12-04
+Operator reports dchai-auth-synthetic inactive/disabled; PostgreSQL and nginx active; current /var/www/dchai/releases/20261130-34d9a2a-public; root 14G, 7.0G used, 6.6G free, 52%. Public lesson exact head 282cf1a catalog CI 47265621341 success and SVG audit 47265621126 success; Pages CI 47265621171 still running at check. Next prepare exact private fa7083e archive via authenticated GitHub download and verify against 22-file manifest before staging; do not start/enable service or alter production routing. No VPS change.
