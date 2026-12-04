@@ -263,3 +263,6 @@ Main f4f7418 run 47342030222 success, package job 145076628498 all steps passed;
 
 ### Lesson 10.2.2 publication candidate — 2026-12-05
 Following visual acceptance at 4ea6d84, PR18 branch head 07e8d292b7d9de1d79139adcb10d3004bfaef3bb changes only lesson les-a-0186 to published/published, removes noindex from three locale pages, adds three sitemap entries with alternates; catalog now 55 published. Final workflows 47433767646, 47433767644, 47433767358 pending. No merge or deployment yet; combine frontend and lesson in one verified Beget release after final gates. VPS and closed registration unchanged.
+
+### Lesson 10.2.2 merged — 2026-12-05
+PR18 exact head 07e8d29 all three final workflows success; marked ready and squash merged as 5ae6820fb4ad4fbe6032634fca272c5b5105c262. Main catalog verified 55 published, lesson 10.2.2 published in source. Combined Beget artifact awaits main push CI; actual VPS publication not performed; registration closed.
