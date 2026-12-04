@@ -260,3 +260,6 @@ Public main f4f7418271b1f4ca15980c173328d26a000b2af8 replaces Pages deployment j
 
 ### Beget candidate and visual acceptance — 2026-12-05
 Main f4f7418 run 47342030222 success, package job 145076628498 all steps passed; downloaded artifact 15847580808 ZIP integrity passed, exact 483 public files and hashes verified, release.json SHA256 64c907d5261b3993609dc91d157567b968095dc935487a40ac5832ae566726f7 matches trusted CI log. PR18 4ea6d84 all three workflows success; downloaded artifact 15846048708, 18 screenshots inspected in contact sheets plus RU mobile detail, localized scroll hint visible and mobile scroll tests passed. Visual acceptance of draft layout passed; charts still intentionally horizontally scroll on mobile. Lesson remains review/unpublished; Beget candidate does not include lesson PR18. VPS unchanged, registration closed.
+
+### Lesson 10.2.2 publication candidate — 2026-12-05
+Following visual acceptance at 4ea6d84, PR18 branch head 07e8d292b7d9de1d79139adcb10d3004bfaef3bb changes only lesson les-a-0186 to published/published, removes noindex from three locale pages, adds three sitemap entries with alternates; catalog now 55 published. Final workflows 47433767646, 47433767644, 47433767358 pending. No merge or deployment yet; combine frontend and lesson in one verified Beget release after final gates. VPS and closed registration unchanged.
