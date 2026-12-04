@@ -209,3 +209,6 @@ Operator confirms used_memory_human=426.04K, maxmemory_human=64.00M, www-data an
 
 ### Redis effective settings accepted — 2026-12-04
 Operator confirms port=0, maxmemory=67108864, noeviction, appendonly=no, save empty; MemoryCurrent=2891776, active/disabled. Python redis client absent in accepted synthetic venv. Next inventory installed pins and select/audit compatible Redis Python client; create separate production venv, do not mutate existing synthetic runtime. No public routing or signup.
+
+### Production Python environment created — 2026-12-04
+Operator reports OSV 0 findings for original ten pins; production venv /opt/dchai-auth/venvs/20261204-production-v1 created via guarded command including PyJWT OSV and SHA256 wheel verification (final PASS supplied, individual hash lines not supplied). pip check clean, Django 5.2.19, Redis client 5.3.1, PyJWT 2.15.1. Old synthetic venv unchanged by command. Next obtain nonsecret requirements.lock and verify shared Django RedisCache via two separate processes using unique expiring key, then production-profile code/CI. No public routing or registration.
