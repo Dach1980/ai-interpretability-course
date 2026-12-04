@@ -173,3 +173,6 @@ Operator confirms candidate/nginx/PostgreSQL/familytour all active, candidate di
 
 ### Isolated candidate acceptance closed — 2026-12-04
 Operator confirms ActiveState=inactive, UnitFileState=disabled, ISOLATED_ACCEPTANCE_COMPLETE=PASS, socket removed. Verified release and candidate configuration retained. Next inspect only relevant Nginx vhost routes and design separate reviewed HTTPS service profile; do not expose synthetic service, alter existing sites, or open signup. All public promotion gates remain separate.
+
+### Nginx route audit — 2026-12-04
+Operator nginx -t PASS. School canonical HTTPS vhost dchai-public serves /var/www/dchai/current, exact /api/feedback -> 127.0.0.1:3002 and /api/ prefix separate; local previews 8080/8082 (feedback preview 3003). Family Tour independent HTTPS proxy 3001, preview 8081; search subdomain separate. No Django proxy route currently observed. Next read-only verify Nginx worker identity, existing socket-sharing group and candidate preview port availability; design separate local reverse-proxy acceptance before public routing. Never loosen candidate's 0700 socket or expose synthetic service. No production modifications.
