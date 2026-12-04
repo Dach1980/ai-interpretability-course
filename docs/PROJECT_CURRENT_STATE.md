@@ -158,3 +158,6 @@ Public PR18 latest 282cf1aa8dcc4b00caecb2dc827bf93db7f969b7 adds actual SHAP 0.5
 
 ### VPS operator baseline — 2026-12-04
 Operator reports dchai-auth-synthetic inactive/disabled; PostgreSQL and nginx active; current /var/www/dchai/releases/20261130-34d9a2a-public; root 14G, 7.0G used, 6.6G free, 52%. Public lesson exact head 282cf1a catalog CI 47265621341 success and SVG audit 47265621126 success; Pages CI 47265621171 still running at check. Next prepare exact private fa7083e archive via authenticated GitHub download and verify against 22-file manifest before staging; do not start/enable service or alter production routing. No VPS change.
+
+### Verified source staged — 2026-12-04
+Operator confirms ZIP integrity, 22/22 Git blob hashes match fa7083e, and DJANGO_RELEASE_STAGED=PASS at /opt/dchai-auth/releases/20261204-fa7083e. No activation reported. Next verify dedicated identity access, existing runtime wrapper/unit paths and disabled state before preparing isolated candidate runtime. No database migration, public routing or registration.
