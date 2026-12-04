@@ -212,3 +212,6 @@ Operator confirms port=0, maxmemory=67108864, noeviction, appendonly=no, save em
 
 ### Production Python environment created — 2026-12-04
 Operator reports OSV 0 findings for original ten pins; production venv /opt/dchai-auth/venvs/20261204-production-v1 created via guarded command including PyJWT OSV and SHA256 wheel verification (final PASS supplied, individual hash lines not supplied). pip check clean, Django 5.2.19, Redis client 5.3.1, PyJWT 2.15.1. Old synthetic venv unchanged by command. Next obtain nonsecret requirements.lock and verify shared Django RedisCache via two separate processes using unique expiring key, then production-profile code/CI. No public routing or registration.
+
+### Shared RedisCache cross-process acceptance — 2026-12-04
+Operator confirms first-process write, second-process read, atomic add rejection, increment and targeted cleanup all PASS, DJANGO_REDIS_SHARED_CACHE=PASS. Next exercise actual allauth login_failed policy (5/m/ip and 5/5m/key) across two independent processes with isolated key prefix, verify sixth request 429 and cleanup. No database writes or public routing.
