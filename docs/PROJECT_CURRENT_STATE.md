@@ -287,3 +287,6 @@ Private PR4 squash merged at 067d67f30e0f9e3ce496e92ae8acfcea12d73131 after exac
 
 ### Lesson visual contrast fix and Django candidate packaging — 2026-12-05
 PR19 db241f8 all three workflows passed; artifact 15899922894 downloaded, 18 PNGs verified and reviewed. Light-theme lab code had dark text on dark background; scoped CSS and computed color regression test added, head 334b012a4bc59df2727eeb8747b84e57849d5240, renewed visual acceptance required before publication. Private main 29256599f368374d937b234c9906e8655736bd6a adds push CI and exact tracked auth-mvp source artifact with manifest hash logged, gated by PostgreSQL/SQLite/Chromium tests. No VPS changes or registration opening. Await exact-head CI and artifact verification before operator deployment.
+
+### Verified Django source candidate — 2026-12-05
+Main 29256599f368374d937b234c9906e8655736bd6a run 47447330220 completed success; 12/12 SQLite/Chromium, 14/14 PostgreSQL, 6/6 packaging steps. Artifact 15901625531 ZIP and exact 26 file hashes independently verified; release.json SHA256 845edbab90dee6db4386b4f29293f731a9d8d27229c02906c5d72c3e776eb927 matches CI packaging log. Catalog 55, production URLconf remains only closed student-preview. PR19 334b012 SVG success, remaining workflows 47447355277 and 47447355275 in progress; renewed screenshots unavailable. No VPS changes.
