@@ -275,3 +275,6 @@ Operator confirmed PRE_SWITCH_VERIFICATION=PASS, RELEASE_SWITCH=PASS, NGINX_FILE
 
 ### Catalog reconciliation and next lesson — 2026-12-05
 Private PR3 head 58bf0c5 syncs 55 published/open lessons from deployed public 5ae6820, existing 54 entries unchanged, updates count/browser tests. Production route still closed; synthetic write scope only two lessons; real account rollout requires separate staged gates. Public PR19 head 8070365 contains RU/EN/ZH authoring draft 10.2.3 and locally executed exact two-feature lab (additivity, dependence and background sensitivity PASS), references Aas 2021 and Janzing 2020. Canonical pages, diagrams, quiz, fitted lab, visual gates pending. No VPS changes or registration opening.
+
+### Catalog merge, synthetic progress and HTML review — 2026-12-05
+Private PR3 merged 65b96fb (55 entries). PR4 head fb5e9ac derives synthetic write allowlist from catalog, updates localized scope text, tests all 55 progress/bookmark writes and ownership; production URLconf unchanged. Public PR19 head b637308 contains three canonical review/noindex HTML pages, exact lab download, nine sections, sources, initial glossary/self-check and review catalog UID les-a-0187. Diagrams, complete glossary/quiz, fitted experiment and dedicated browser acceptance still required. No VPS changes or registration opening.
