@@ -269,3 +269,6 @@ PR18 exact head 07e8d29 all three final workflows success; marked ready and squa
 
 ### Combined Beget release accepted — 2026-12-05
 Main 5ae6820fb4ad4fbe6032634fca272c5b5105c262 runs 47435536670 and 47435536673 completed success. Artifact 15896520633 downloaded and ZIP integrity, exact 491 public file hashes, three lesson 10.2.2 pages and frontend canonical Django link verified. Manifest SHA256 967711bc41a62446fb155a13c6fbf075c9d350dd12031886689b8996c1352d09; CI log match true. No VPS activation; next operator stages and verifies before cutover; registration stays closed.
+
+### Combined production deployment — 2026-12-05
+Operator confirmed PRE_SWITCH_VERIFICATION=PASS, RELEASE_SWITCH=PASS, NGINX_FILES_VERIFIED=491/491, lesson 10.2.2 RU/EN/ZH public HTTP200, dchai.ru root, student-preview and familytourdv.ru HTTP200, COMBINED_DEPLOYMENT=PASS. Active /var/www/dchai/releases/20261205-5ae6820-public; rollback /var/www/dchai/releases/20261130-34d9a2a-public retained. Source 5ae6820; 55 published lessons in deployed catalog. Django/Redis/PostgreSQL/Nginx configuration unchanged; registration remains closed by deployment scope. Next reconcile Django cabinet catalog (previously 54) before real account rollout, and lesson 10.2.3.
