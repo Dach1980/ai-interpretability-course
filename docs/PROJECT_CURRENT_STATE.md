@@ -239,3 +239,6 @@ Operator confirms public GET 200, noindex, no-store, nosniff, DENY, no-referrer 
 
 ### Closed production autostart — 2026-12-04
 Operator confirms dchai-redis and dchai-auth-production enabled, all five relevant services active, default redis-server inactive/disabled, dchai.ru root and closed cabinet plus familytourdv.ru HTTP200, PRODUCTION_AUTOSTART=PASS. No reboot performed. Closed public profile operational; real student auth remains unavailable. Next navbar/student-facing linkage without changing legacy admin and visual acceptance of lesson PR18; account/SMTP/legal/security gates remain. No DNS change or real registration.
+
+### Public frontend closed-cabinet linkage candidate — 2026-12-04
+Public PR17 updated at 37b2bbb6fc73ee0697450f0727ad502b436e1ff8: shared account-ui public learner navigation links canonical /student-preview/?lang=ru/en/zh, no public Supabase SDK login link; legacy /auth/, /admin/, /account/index.html behavior retained. New Chromium home locale navigation test; existing mocked admin gate retained. CI pending, no frontend release or VPS change. Closed Django route remains live and autostart verified. User-facing auth/registration remains unavailable.
