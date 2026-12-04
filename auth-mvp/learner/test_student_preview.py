@@ -29,11 +29,14 @@ class StudentPreviewTests(TestCase):
 
     def test_catalog_locales_and_write_scope(self):
         self.client.force_login(self.a)
-        self.assertEqual(len(CATALOG),54)
+        self.assertEqual(len(CATALOG),55)
+        lesson = next(item for item in CATALOG if item["uid"] == "les-a-0186")
+        self.assertEqual(lesson["code"], "10.2.2")
+        self.assertEqual(set(lesson["url_i18n"]), {"ru", "en", "zh"})
         for lang,html_lang in (("ru","ru"),("en","en"),("zh","zh-CN")):
             response=self.client.get(self.url,{"lang":lang},secure=True)
             self.assertContains(response,'lang="'+html_lang+'"')
-            self.assertContains(response,'data-uid=',count=54)
+            self.assertContains(response,'data-uid=',count=55)
             self.assertContains(response,'name="lesson_uid"',count=4)
             self.assertIn("no-store",response["Cache-Control"])
             self.assertEqual(response["Referrer-Policy"],"same-origin")
