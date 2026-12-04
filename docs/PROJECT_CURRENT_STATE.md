@@ -278,3 +278,6 @@ Private PR3 head 58bf0c5 syncs 55 published/open lessons from deployed public 5a
 
 ### Catalog merge, synthetic progress and HTML review — 2026-12-05
 Private PR3 merged 65b96fb (55 entries). PR4 head fb5e9ac derives synthetic write allowlist from catalog, updates localized scope text, tests all 55 progress/bookmark writes and ownership; production URLconf unchanged. Public PR19 head b637308 contains three canonical review/noindex HTML pages, exact lab download, nine sections, sources, initial glossary/self-check and review catalog UID les-a-0187. Diagrams, complete glossary/quiz, fitted experiment and dedicated browser acceptance still required. No VPS changes or registration opening.
+
+### Synthetic progress and lesson review CI — 2026-12-05
+Private PR4 b78b896 run 47441672993 success after correcting browser form count to 110. Public PR19 b637308 all three workflows success (47441607520, 47441607515, 47441607526). Both remain open drafts and mergeable. Lesson 10.2.3 still review, dedicated visual acceptance, diagrams, glossary, quiz and fitted model extension pending. No VPS changes.
