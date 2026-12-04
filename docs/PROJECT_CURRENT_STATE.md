@@ -233,3 +233,6 @@ Operator verified direct production socket security headers (200, noindex/no-sto
 
 ### Production closed public route active — 2026-12-04
 Operator confirms retry with readiness polling: initial local 404, second attempt 200, LOCAL_NGINX_ROUTE=PASS; public HTTPS /student-preview/?lang=ru/en/zh all 200, dchai.ru and familytourdv.ru 200, PRODUCTION_PUBLIC_ROUTE=PASS. Confirms reload readiness delay; rollback backup /root/dchai-public-before-django-20261204.conf retained. Exact GET-only route strips Cookie/Authorization/request body; no login, signup or progress exposed by Django. Next verify public GET headers, no Set-Cookie, closed text and POST denial, then enable dedicated production/Redis services if accepted; real accounts remain blocked. No broader routes or DNS changes.
+
+### Closed public HTTPS security acceptance — 2026-12-04
+Operator confirms public GET 200, noindex, no-store, nosniff, DENY, no-referrer (existing Nginx policy), no Set-Cookie, registration closed text, POST 403; Django production, dedicated Redis, nginx, PostgreSQL and Family Tour all active. PUBLIC_SECURITY_ACCEPTANCE=PASS. Only informational route, not real login or registration. Next enable dedicated production and Redis services without restart, verify default Redis stays disabled and both sites healthy; reboot recovery not yet exercised. No broader public routing.
