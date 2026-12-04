@@ -200,3 +200,6 @@ Operator reports 1 vCPU, 1.9 GiB RAM total/1.4 GiB available, swap 81 MiB/2 GiB,
 
 ### Redis package simulation — 2026-12-04
 Operator Ubuntu 24.04.5 LTS, redis-server candidate 5:7.0.15-1ubuntu0.24.04.5, Redis not installed. apt simulation installs 5 new packages (libatomic1, libjemalloc2, liblzf1, redis-tools, redis-server), zero upgrades/removals. Valkey and memcached also available. Selected Redis for dedicated local shared rate-limit cache, no auto-start until socket-only config verified, no public listener, bounded memory/noeviction. Official Redis security and eviction docs checked. Next install exact simulated package using temporary policy-rc.d guard only if absent, leave disabled. No service installation yet.
+
+### Dedicated Redis runtime — 2026-12-04
+Operator confirms Redis package installed, default service inactive/disabled, TCP6379 closed. Dedicated dchai-redis.conf/service created; initial startup permission denied on /etc/redis/dchai-cache.conf due Group=dch_app; fixed SupplementaryGroups=redis, skipped reset-failed on unloaded unit, restarted active. User=redis, Group=dch_app, supplementary redis, runtime 0750 and Unix socket 0770 redis:dch_app, dch_app PING=PONG. Next verify effective port/memory/noeviction/persistence, denied unrelated users, then install pinned Python Redis client and shared-cache tests. No public route or signup.
