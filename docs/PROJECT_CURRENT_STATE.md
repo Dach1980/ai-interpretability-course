@@ -161,3 +161,6 @@ Operator reports dchai-auth-synthetic inactive/disabled; PostgreSQL and nginx ac
 
 ### Verified source staged — 2026-12-04
 Operator confirms ZIP integrity, 22/22 Git blob hashes match fa7083e, and DJANGO_RELEASE_STAGED=PASS at /opt/dchai-auth/releases/20261204-fa7083e. No activation reported. Next verify dedicated identity access, existing runtime wrapper/unit paths and disabled state before preparing isolated candidate runtime. No database migration, public routing or registration.
+
+### Isolated candidate runtime — 2026-12-04
+Operator confirms source access, pip check clean; separate dchai-auth-candidate unit and runtime prepared, systemd verification PASS, disabled at boot, PrivateNetwork=yes, AF_UNIX only. Gunicorn 27.0.1 master/worker running, socket and directory 0700 dch_app, memory 65.8M; auxiliary control server warning read-only /nonexistent, not resolved. HTTP login/signup 200 and preview 404 with default gate; candidate-only WSGI wrapper opt-in (backup retained), restarted active, anonymous /student-preview/ HTTP403 as expected. No public route, migration or signup activation. Next rollback-only synthetic PostgreSQL cabinet functionality test under dch_app; do not use Django test runner against live DB. Public acceptance still pending.
