@@ -182,3 +182,6 @@ Operator confirms nginx worker www-data, port 8083 free, distinct preview servic
 
 ### Nginx loopback reverse-proxy acceptance — 2026-12-04
 Operator reports nginx -t and reload PASS, nginx active. Loopback 127.0.0.1:8083 through dedicated proxy socket: login 200, closed signup page 200, anonymous cabinet 403, /admin/ and / 404. Next verify bind, noindex, negative CSRF POST and public health; authenticated HTTPS and production settings still pending. No public routes modified or registration opened.
+
+### Loopback Origin/CSRF acceptance — 2026-12-04
+Operator confirms 8083 loopback-only, noindex/no-store shown on HEAD 405 (GET previously 403), missing-CSRF POST 403, both production sites HTTPS200. Fixed preview proxy Host localhost:8083; valid-CSRF anonymous POST 403 with verified_account_required, CSRF_ORIGIN_VALIDATION=PASS, ANONYMOUS_WRITE_BLOCKED=PASS. Next authenticated local HTTP with uniquely synthetic fixture and explicit targeted cleanup; no registration or real data. Public integration remains gated.
