@@ -179,3 +179,6 @@ Operator nginx -t PASS. School canonical HTTPS vhost dchai-public serves /var/ww
 
 ### Local reverse-proxy preview — 2026-12-04
 Operator confirms nginx worker www-data, port 8083 free, distinct preview service prepared (dch_app:www-data, PrivateNetwork=yes, AF_UNIX, disabled). Initial start failed because --worker-tmp-dir retained previous candidate path; corrected only proxy preview unit, restarted active. Socket dir 0750 and socket 0770, both dch_app:www-data. www-data direct Unix-socket HTTP login/signup 200, student preview 403. Next separate loopback-only Nginx vhost with explicit allowlist; no public route or real signup, no changes to production vhosts.
+
+### Nginx loopback reverse-proxy acceptance — 2026-12-04
+Operator reports nginx -t and reload PASS, nginx active. Loopback 127.0.0.1:8083 through dedicated proxy socket: login 200, closed signup page 200, anonymous cabinet 403, /admin/ and / 404. Next verify bind, noindex, negative CSRF POST and public health; authenticated HTTPS and production settings still pending. No public routes modified or registration opened.
