@@ -1,0 +1,13 @@
+[Unit]
+Description=DCH School PostgreSQL local backup
+Requires=postgresql@16-main.service
+After=postgresql@16-main.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/local/sbin/dchai-postgresql-backup
+TimeoutStartSec=30min
+Nice=10

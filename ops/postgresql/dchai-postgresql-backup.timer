@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily DCH School PostgreSQL backup
+
+[Timer]
+OnCalendar=*-*-* 19:00:00 UTC
+Persistent=true
+AccuracySec=1min
+Unit=dchai-postgresql-backup.service
+
+[Install]
+WantedBy=timers.target

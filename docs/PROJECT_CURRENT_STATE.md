@@ -1,0 +1,151 @@
+# PROJECT CURRENT STATE — DCH School
+
+Snapshot 28.11.2026, following owner instruction to maintain durable reports. Always verify live GitHub and exact heads before acting.
+
+## Start here
+- [Permanent working-memory protocol](PROJECT_WORKING_MEMORY.md)
+- [Latest audit — publication and PostgreSQL](audits/2026-11-28-public-launch-postgres.md)
+- [Zero Extra Cost architecture](ZERO_EXTRA_COST_ARCHITECTURE_2026-11-28.md)
+- [Beget support reply](BEGET_SUPPORT_RESPONSE_2026-11-28.md)
+- [Public launch phase 2](PUBLIC_LAUNCH_PHASE_2_2026-11-28.md)
+- [Public launch roadmap](PUBLIC_LAUNCH_SEO_2026-11-28.md)
+- [Personal data audit](PERSONAL_DATA_AUDIT_2026-11-27.md)
+- [VPS handoff](BEGET_VPS_HANDOFF_2026-11-26.md)
+- [Historical project handoff](PROJECT_HANDOVER_2026-11-25.md)
+
+## Repositories
+- Public: https://github.com/Dach1980/ai-research-dch-school — public site dchai.ru; main 94d75608b44eb5df4a8168614342f64c76a7d132 at inspection; PR14 merged; PR16 candidate 0054e6b3dbc7c9bfb17b27b51faca04e75e659b6; PR15 draft pending feedback/legal gate.
+- Private: https://github.com/Dach1980/ai-interpretability-course — documentation, auth MVP PR1 candidate 2c716e1ed5e813b430f40eabfdd7bb0055c875c2. Signup closed. No paid services or actual data migration.
+- Canonical program 4 tracks/167 planned lessons; latest verified catalog snapshot 54 open published lesson triplets (Track A); actual public availability separate. SEO candidate 184 URLs including 10 track pages, 9 news, 3 homepages.
+
+## Next action
+Read latest audit, check exact-head CI (public PR16 and private PR1), obtain read-only VPS outputs from operator (command in audit); identify live origin before publication. Do not assume hosting migration. No production changes or DNS changes. New work sessions must update this file and append audit evidence. Keep originals of Beget PDFs outside the repo as appropriate; do not discard files that are only in chat.
+
+## Latest verified test checkpoint
+Private auth PR1: exact head 2c716e1, run 46095805076 SUCCESS, SQLite 7/7 and PostgreSQL 16 7/7. Production remains disabled. Public PR16: Beget/SVG green, full CI pending at last inspection. Recheck before merging. See dated audit addendum.
+
+## Checkpoint 2026-11-30 (supersedes prior pending CI and origin assumptions)
+See [live origin audit](audits/2026-11-30-vps-live-origin-seo.md). Workstation SSH restored; observed dchai.ru DNS points to Beget and HTTPS / responds 200, robots/sitemap 404. No psql or TCP 5432 found. Public PR16 exact head 0054e6b: 4/4 CI green. Remaining next action: retrieve missing read-only resource/service/active release evidence and prepare Beget rollback/release; no production writes yet.
+
+## VPS capacity checkpoint 2026-11-30
+[Resource and active release audit](audits/2026-11-30-vps-capacity.md): RAM available 1.5 GiB of 1.9 GiB, disk available 7.1G, swap used 108 MiB of 2 GiB; active release 20261126-8cf0cf3-public. Preliminary local PostgreSQL feasibility positive, no load test or installation. Next verify active release/vhost/rollback baseline and stage SEO release; no DNS change or new paid services.
+
+## SEO release checkpoint 2026-11-30
+PR16 merged to public main 7ffe26ed29bca435b55b9d7462de81d337ed6802. Its Git tree exactly matches verified CI build commit 34d9a2ad02553b86d109c61ec5028be43173952a. Candidate staged on VPS /root/dchai-seo-stage-15243208353, 480/480, 184 sitemap URLs, manifest SHA256 4cad6cdca95b96fd408e11d4ba8e47b9776dcc68ce1feda40bb38410f4c21ba7. Current still 20261126-8cf0cf3-public, 478/478 Git and HTTP/HTTPS; baseline manifest digest 5a4251ad599b23a59ab45386d20d57e53b9f9b96c6dfe8714944ab2d72495c10. Next prepare candidate in releases without switching, then controlled rollback-capable activation. See capacity audit addenda. No PostgreSQL install, signup or paid services.
+
+## Latest checkpoint — SEO live 2026-11-30
+**SEO_DEPLOYMENT=PASS**, operator-confirmed active release `/var/www/dchai/releases/20261130-34d9a2a-public`, 480/480 local HTTP and public HTTPS. PR16 merged, main 7ffe26e, exact tree verified. Baseline retained. [Production release report](SEO_PRODUCTION_RELEASE_2026-11-30.md) supersedes previous staging status. Next verify public indexing headers and Family Tour smoke, then submit sitemap through owner accounts and run read-only PostgreSQL preflight. Registration stays closed. No added cost. Permanent CI deploy and offsite backup still pending.
+
+## Final SEO HTTP checkpoint — 2026-11-30
+Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Robots-Tag, local preview noindex/nofollow, Family Tour home HTTPS 200. See production release report addendum. SEO deployment accepted at transport/header level; indexing and console submission unverified. Next local PostgreSQL read-only package/service/capacity preflight; no install or real signup until reviewed. Zero Extra Cost.
+
+## PostgreSQL preflight checkpoint — 2026-11-30
+[Preflight audit](audits/2026-11-30-postgresql-preflight.md): post-SEO available RAM 1.4 GiB and disk 7.1G, swap 108 MiB used. Package inventory/candidate and apt simulation results not supplied; retrieve these before installation. No PostgreSQL installation confirmed; no new costs or signup activation.
+
+## PostgreSQL runtime checkpoint — 2026-11-30
+Installed PostgreSQL 16.15, cluster 16/main online. Operator confirms data_checksums on, max_connections 20, effective_cache_size 512 MiB, listen_addresses empty and no TCP 5432 listener. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next inspect effective HBA/roles/OS identities, config backup and shared VPS health, then create isolated school database and scoped roles. No application DB, learner data, production Django connection or registration activation yet. Zero Extra Cost.
+
+## PostgreSQL isolated database checkpoint — 2026-11-30
+Operator confirms dch_school created with dch_owner ownership, ALLOW_CONNECTIONS=false, PUBLIC privileges revoked. Four restricted roles dch_owner/dch_migrate/dch_app/dch_backup created NOLOGIN. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next create dedicated OS service identities after collision checks, then scoped peer rules and least-privilege access tests. No production Django, real learner data or registration. No new paid service.
+
+## PostgreSQL privilege acceptance checkpoint — 2026-11-30
+Operator confirms 7/7 authentication tests and 14/14 object privilege tests passed (21 total), synthetic probe dropped. dch_school local Unix socket only; three dedicated locked Linux identities and matching peer LOGIN roles; dch_owner NOLOGIN, migration explicit SET ROLE. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next actual pg_dump with restricted backup role and synthetic fixture, isolated restore, automation/retention, independent backups, Django integration. No production auth, real learner data or registration. Zero Extra Cost.
+
+## PostgreSQL backup/restore acceptance checkpoint — 2026-11-30
+Restricted dch_backup pg_dump and SHA256 passed; isolated synthetic restore passed rows/sequence/owner/table grants comparisons, test restore DB removed. Source synthetic public.dch_backup_probe remains pending cleanup. Archive /var/backups/dchai/pg-probe-13Yd2feA/dch_school.dump. See [PostgreSQL audit](audits/2026-11-30-postgresql-preflight.md). Next clean fixture, inspect storage/permissions, implement and validate automated local backups and retention; independent encrypted backup and global configuration/role recovery remain open. No real learner data or production Django, signup remains closed. Zero Extra Cost.
+
+## PostgreSQL backup automation checkpoint — 2026-11-30
+Manual local backup, repeat/idempotency and concurrent lock tests passed; isolated daily/weekly retention and checksum corruption tests passed. Candidate systemd service/timer saved under ops/postgresql; next operator install, verify service and enable timer at 19:00 UTC. Timer not yet deployed. Same-day snapshot reuse and per-directory retention scope documented; fresh pre-migration backup procedure, independent encrypted off-VPS backup and full recovery of roles/config still pending. No production Django, real data or registration. See [audit](audits/2026-11-30-postgresql-preflight.md). Zero Extra Cost.
+
+## PostgreSQL local backup deployment checkpoint — 2026-11-30
+Operator confirms BACKUP_AUTOMATION_DEPLOYED=PASS: manual systemd service success, timer enabled/active, next 2026-11-30 19:00 UTC (Dec 1 05:00 Khabarovsk). Scheduled invocation not yet observed. Local backup and synthetic restore accepted; independent encrypted backup, fresh pre-migration snapshots and role/config recovery pending. PostgreSQL 16.15 socket-only, checksums on, 20 connections, dch_school isolated, 21 authentication/privilege checks passed. Next review private auth prototype and plan isolated synthetic-only Django deployment; public signup remains closed. See [audit](audits/2026-11-30-postgresql-preflight.md). Zero Extra Cost.
+
+## Django VPS integration audit checkpoint — 2026-11-30
+Reviewed exact private draft PR1 head 2c716e1 and both CI jobs successful. Existing prototype intentionally non-deployable; preserve test guards, prepare separate synthetic VPS integration settings and explicit owner role for migrations, runtime peer identity dch_app. See [Django integration audit](audits/2026-11-30-django-vps-integration.md). Next read-only Python/venv/path preflight, then candidate configuration and fresh pre-migration backup. No deployment, real email, public signup or paid services.
+
+## Django environment checkpoint — 2026-11-30
+Python 3.12.3 isolated venv /opt/dchai-auth/venvs/20261130-auth-v1 created, write protection verified at root, both HTTPS homepages 200. Seven pinned packages installed, pip check PASS. Version inventory at ops/django/requirements-vps-20261130.txt; vulnerability review and hash-verified reproducibility pending. Next vulnerability audit, separate synthetic settings and fresh pre-migration backup. No source deployment, schema migrations, public route or real data. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Django dependency security checkpoint — 2026-11-30
+Eight installed packages checked via OSV, zero records; FINAL_SECURITY_AUDIT=PASS. pip upgraded to 26.3 in dedicated venv only, app pins and system pip unchanged. Next separate VPS synthetic integration settings and direct Python/psycopg socket/role verification, fresh backup before migrations. No application deployment or real data; signup remains closed. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Psycopg VPS connectivity checkpoint — 2026-11-30
+Operator confirms PYTHON_POSTGRESQL_INTEGRATION=PASS for three dedicated identities and explicit migration SET ROLE dch_owner. Next separate synthetic Django settings and controlled source deployment, fresh backup before migrations. No schema changes or public signup. See [Django audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Django candidate CI and fresh backup checkpoint — 2026-11-30
+PR1 candidate 3d120ff76b8cc49b26df952bae2c366d1ffd8ffa CI run 46360650717 success, 10/10 tests per backend, 20 executions. Operator confirms Django assume_role source support and fresh pre-migration archive /var/backups/dchai/pre-migration-6G8C6gpp/dch_school.dump checksum/list PASS. Exact 17-file manifest ops/django/auth-vps-source-3d120ff.json. Next download exact private commit archive and SCP, validate source before local-only Django check/migration plan; no migration or public registration yet. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Verified Django source prepared — 2026-11-30
+Operator confirms DJANGO_SOURCE_VERIFICATION=PASS, 17/17 exact Git blobs, release /opt/dchai-auth/releases/20261130-3d120ff. DOS ZIP metadata false positive corrected; no active service or schema changes. Next protected synthetic secret, filesystem checks, actual Django database identity and read-only migration plan. Fresh backup /var/backups/dchai/pre-migration-6G8C6gpp/dch_school.dump. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Django VPS preflight passed — 2026-11-30
+Operator confirms DJANGO_VPS_PREFLIGHT=PASS: release access checks, root-only synthetic secret, Django system checks for dch_app and dch_migrate, actual database identity including assume_role dch_owner. Next inspect migration plan read-only and verify unchanged empty schema and fresh backup. No migrations or active HTTP service. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Initial migration plan reviewed — 2026-11-30
+Owner confirms empty dch_school, backup checksum OK and 25 planned forward migrations (2 contenttypes, 12 auth, 9 account, 1 learner, 1 sessions). No applied migrations. Separate one-time guarded operation ops/django/initial-migration-20261130.py prepared for owner execution after backup check; original vps_manage.py remains read-only. Next validate actual migration history, ownership, runtime and backup grants and synthetic smoke tests. No public registration, real data or paid service. See audit.
+
+## Initial Django migrations applied — 2026-11-30
+Operator confirms DJANGO_INITIAL_MIGRATION=PASS, APPLIED_MIGRATIONS=25, TABLE_OWNERS=PASS, REAL_USERS=0. Schema now exists in dch_school; no public service or registration. Next actual table/sequence privilege inventory and least privilege tightening, synthetic integration smoke tests, post-migration backup, then local-only service. Do not rerun initial migration. See [audit](audits/2026-11-30-django-vps-integration.md). Zero Extra Cost.
+
+## Actual Django table permissions inventoried — 2026-11-30
+12 tables, 11 sequences owned by dch_owner; app broad CRUD, backup read-only on tables, 25 migrations, zero users/progress. Proposed transactional reduction in ops/django/synthetic-runtime-grants-20261130.sql; not applied yet. Next execute guarded grants change, test runtime and backup including negative cases, fresh post-migration archive. No public registration. See audit.
+
+## Django runtime grants tightened — 2026-11-30
+Operator confirms COMMIT and DJANGO_PERMISSION_HARDENING=PASS. App CRUD 5/12 tables, read-only 7/12, USAGE 4/11 sequences; backup read-only grants verified. Explicit future write grants required. Next actual negative SQL tests and rollback-only synthetic Django smoke, fresh post-migration backup, local-only service. Production auth-user column privileges and account deletion still unresolved; no public signup. See audit.
+
+## Runtime SQL permissions verified — 2026-12-01
+Operator confirms DJANGO_RUNTIME_PERMISSION_TESTS=PASS 22/22 (7 allowed, 15 denied exact SQLSTATE 42501). Next rollback-only synthetic VPS smoke under dch_app using six existing tests; operational script ops/django/synthetic-vps-smoke-20261201.py prepared. Account deletion excluded pending grants design; no public signup, real mail or real users. Fresh post-migration archive pending. See audit.
+
+## VPS synthetic smoke 5/6 — 2026-12-01
+Five tests PASS; lifecycle test failed before confirmation because regenerated timestamped HMAC link differed from actual locmem email link. Rollback zero rows, signup closed PASS. Fixed test only in draft PR1 b0b9ed55ba9c7fb92f83084bb0f13b9f4946d768; CI and VPS rerun pending. Preserve existing release; do not rerun migrations. Next verify CI and repeat smoke with corrected actual email URL. See audit.
+
+## Confirmation test fix CI accepted — 2026-12-01
+Run 46586625167 success, 10/10 per backend including corrected lifecycle test. Exact commit b0b9ed55ba9c7fb92f83084bb0f13b9f4946d768, only learner/tests.py changed in 17-file app inventory. New manifest ops/django/auth-vps-source-b0b9ed5.json. Next separate verified test-only release and rollback-only VPS smoke; no migration or public registration. See audit.
+
+## Corrected Django test release prepared — 2026-12-01
+Operator confirms DJANGO_TEST_UPDATE=PASS, all 17 files verified, one changed test, prior release unchanged. New release /opt/dchai-auth/releases/20261201-b0b9ed5. Next six rollback-only VPS smoke tests, then fresh post-migration archive if accepted. No migration, public registration or HTTP activation. See audit.
+
+## VPS synthetic smoke accepted — 2026-12-01
+DJANGO_VPS_SMOKE=PASS, 6/6 tests in 2.742s on corrected b0b9ed5 release, SYNTHETIC_ROWS_REMAIN=0, SIGNUP_CLOSED=PASS. In-process Django tests with actual PostgreSQL and reduced grants, no network/SMTP test. Next fresh independent post-migration backup and restore verification, then audited Gunicorn and local-only systemd service. Account deletion, sensitive user-column grants, production legal/security gates unresolved. No public signup. See audit.
+
+## Fresh post-migration archive created — 2026-12-01
+POST_MIGRATION_BACKUP=PASS, 12 TABLE DATA entries, 86K, SHA256 OK, root-only archive /var/backups/dchai/post-migration-wYvyKiP3/dch_school.dump. Next isolated restore verification, then audited Gunicorn and local-only systemd. No public signup. See audit. Zero Extra Cost.
+
+## Post-migration restore accepted — 2026-12-01
+POST_MIGRATION_RESTORE_TEST=PASS; archive checksum, isolated restore, normalized SQL dump comparison and probe removal passed. Next Gunicorn dependency audit and local-only service. Full VPS recovery and offsite storage remain pending; public signup closed. See audit. Zero Extra Cost. Owner prefers concise one-command workflow without repeated full checklists.
+
+## Gunicorn installed — 2026-12-01
+Operator confirms GUNICORN_INSTALLATION=PASS, version 27.0.1, PyPI hash checked, OSV zero records and pip check clean. Local-only systemd candidate ops/django/dchai-auth-synthetic.service and ops/django/dchai_wsgi.py prepared, not deployed or started. Next install/verify unit and start manually, test Unix socket and no public listener, then review enabling. No public signup or Nginx changes. See audit.
+
+## Synthetic systemd configuration prepared — 2026-12-01
+SYSTEMD_CONFIGURATION=PASS; service not started. Gunicorn exact hash lock saved in ops/django/requirements-gunicorn-20261201.lock. Next controlled manual start and local socket HTTP smoke, isolation verification; no public routing or boot enable yet. See audit.
+
+## First local Django service start passed — 2026-12-01
+DJANGO_LOCAL_SERVICE=PASS, active Gunicorn, anonymous cabinet HTTP403, memory 53071872 bytes, dch_app, PrivateNetwork=yes, AF_UNIX, disabled at boot. Next actual isolation, socket access denial, closed signup and both site health checks. No public registration or Nginx route. See audit.
+
+## Local Gunicorn isolation verified — 2026-12-01
+Master dch_app, CapEff=0, NoNewPrivs=1, Seccomp=2, private network namespace, socket and directory 0700, traversal denied for dchai/familytour/www-data; both public homepages HTTP200. Individual checks passed; final marker not included. Next controlled restart and local HTTP acceptance checks, including actual signup POST with CSRF and zero rows. No public routing, real signup or boot enable. See audit.
+
+## Local Django HTTP acceptance — 2026-12-01
+Observed expected closed signup GET200, valid-CSRF signup POST403 generic Forbidden, missing-CSRF POST403 explicit CSRF error, valid-CSRF anonymous progress POST403 verified_account_required. Prior restart/login/anonymous cabinet checks passed. Local HTTP test scope accepted; final database counts and worker isolation check pending. Synthetic systemd unit manually active, disabled at boot. No public registration, HTTPS routing or production readiness claim. See audit. Next finalize local service checkpoint and review publication gates.
+
+## Local Django integration checkpoint — 2026-12-01
+Final auth_user/learner_progress counts 0|0. Local synthetic HTTP and earlier database tests accepted within scope; VPS 1.3 GiB available RAM and 6.7G disk free. Next stop disabled synthetic unit and verify socket removal, check scheduled PostgreSQL backup run, then design website cabinet integration without opening registration. Production legal/security/SMTP/HTTPS and account deletion gates remain. Zero Extra Cost. See audit.
+
+## Local synthetic server stage closed — 2026-12-01
+Operator confirms dchai-auth-synthetic.service inactive and disabled; scheduled PostgreSQL backup service Result=success, ExecMainStatus=0. Local integration accepted within tested scope, zero users/progress, source and configuration retained. Next inspect actual public site and prepare cabinet UI integration with closed registration; no public routing until review. Production legal/security/SMTP/HTTPS and independent backup remain pending. See audit. Zero Extra Cost.
+
+## Cabinet frontend source review — 2026-12-01
+Public main 7ffe26ed29bca435b55b9d7462de81d337ed6802 inspected. Legacy Supabase auth is shared with admin; no wholesale replacement. Auth form default GET risk on JS failure identified from source (no actual leak evidence). RU/EN/ZH student flow must preserve existing public lessons and separate admin; next targeted fail-closed frontend PR and same-origin private Django integration. Plan docs/DCH_CABINET_INTEGRATION_2026-12-01.md. No public changes or new costs.
+
+## Student cabinet UI draft — 2026-12-01
+Public draft PR17 https://github.com/Dach1980/ai-research-dch-school/pull/17, head b28288405b1dd9193fd8f77c6826b26578ad82e4. Standalone RU/EN/ZH demo cabinet, open catalogue 54/54 eligible, in-memory progress/bookmarks, fail-closed legacy auth forms, free-lesson invitation updated. Ten changed files, no lesson HTML or admin code changes. CI 46593680137 and 46593680062 running; not deployed, registration closed. Next check CI, legacy admin regression, private Django connection. See docs/DCH_CABINET_INTEGRATION_2026-12-01.md. No paid services.
+
+## Django cabinet connection candidate — 2026-12-01
+Public PR17 first four browser tests passed (validate job 142457428302); full catalog pending at inspection. Added mocked legacy admin login/role test public head 795f955, CI 46594628349/46594628339 pending. Private PR1 head cdc77c4 adds gated server-rendered RU/EN/ZH cabinet using verified Django session, CSRF and existing PostgreSQL progress API; 54 catalog items, only 2 writable synthetic UIDs; default disabled, 5 new tests. CI 46594547768 pending. No production changes. Next verify exact new CI, then isolated local browser/VPS integration. See docs/DCH_CABINET_INTEGRATION_2026-12-01.md.
+
+## Browser acceptance checkpoint — 2026-12-01
+Private cdc77c4 CI 46594547768 success, SQLite 15/15 and PostgreSQL 15/15. Public 795f955 mocked admin test step passed, full CI pending. Supabase dch-school INACTIVE confirmed through connector, actual admin verification blocked, no reactivation. Private PR1 new head 153fa63 adds two explicit Chromium LiveServer tests; CI 46595199761 queued, browser results not yet verified. No VPS changes. Next inspect CI and prepare isolated verified VPS release after success; public registration closed. See cabinet integration audit.
+
+## Deployment gate — browser harness failure fixed, retest pending — 2026-12-01
+CI 46595199761 failed in Chromium harness before browser interaction: SynchronousOnlyOperation caused by Playwright asyncio lifecycle. Both normal suites 15/15 passed (2 intentional browser skips). Private PR1 head 67f4649 fixes test lifecycle without disabling Django safety. New exact CI not yet listed at initial check. Public catalog 46594628339 passed, full Pages CI still running. VPS deployment blocked until successful CI; no server changes, registration closed. See cabinet integration audit.
