@@ -194,3 +194,6 @@ Operator confirms trusted IP runtime active/disabled, private network, dch_app:w
 
 ### Local reverse-proxy stage closed — 2026-12-04
 Operator confirms two nginx syntax checks PASS, proxy preview inactive/disabled, 8083 free, dchai.ru and familytourdv.ru HTTPS200. Local E2E fully accepted and closed. Preserve verified source and disabled preview config; do not reactivate for public traffic. Next separate production closed-signup profile and controlled HTTPS routing; security, shared cache, account deletion and legal/SMTP gates remain. Owner commands must always be complete.
+
+### Production resource preflight — 2026-12-04
+Operator reports 1 vCPU, 1.9 GiB RAM total/1.4 GiB available, swap 81 MiB/2 GiB, disk 6.6G free of 14G (52%), load 0.00/0.00/0.00. No redis/valkey/memcached unit listed; 8083 absent, PostgreSQL TCP absent, local existing listeners retained. Recommend initial one Gunicorn worker under existing memory cap and a dedicated socket-only bounded cache for shared rate-limits, subject to apt package/dependency simulation and security review. No new paid service; no production capacity or load guarantee. Next read-only OS, package and install-simulation check.
