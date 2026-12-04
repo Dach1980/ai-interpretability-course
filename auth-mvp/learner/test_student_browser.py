@@ -69,7 +69,8 @@ class StudentBrowserTests(LiveServerTestCase):
                     with page.expect_response(lambda response: "/student-preview/update/" in response.url and response.request.method == "POST") as pending:
                         row.get_by_role("button", name=label, exact=True).click()
                     response = pending.value
-                    self.assertEqual(response.status, 302, f"Progress POST returned {response.status}: {response.text()[:500]}")
+                    self.assertEqual(response.status, 302, f"Progress POST returned {response.status}")
+                    self.assertEqual(response.headers.get("location"), "/student-preview/?lang=en&filter=all")
                     page.wait_for_url("**/student-preview/?lang=en&filter=all", wait_until="load")
                     self.assertEqual(page.locator(counter).inner_text(), "1")
                 page.reload()
