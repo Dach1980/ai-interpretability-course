@@ -197,3 +197,6 @@ Operator confirms two nginx syntax checks PASS, proxy preview inactive/disabled,
 
 ### Production resource preflight — 2026-12-04
 Operator reports 1 vCPU, 1.9 GiB RAM total/1.4 GiB available, swap 81 MiB/2 GiB, disk 6.6G free of 14G (52%), load 0.00/0.00/0.00. No redis/valkey/memcached unit listed; 8083 absent, PostgreSQL TCP absent, local existing listeners retained. Recommend initial one Gunicorn worker under existing memory cap and a dedicated socket-only bounded cache for shared rate-limits, subject to apt package/dependency simulation and security review. No new paid service; no production capacity or load guarantee. Next read-only OS, package and install-simulation check.
+
+### Redis package simulation — 2026-12-04
+Operator Ubuntu 24.04.5 LTS, redis-server candidate 5:7.0.15-1ubuntu0.24.04.5, Redis not installed. apt simulation installs 5 new packages (libatomic1, libjemalloc2, liblzf1, redis-tools, redis-server), zero upgrades/removals. Valkey and memcached also available. Selected Redis for dedicated local shared rate-limit cache, no auto-start until socket-only config verified, no public listener, bounded memory/noeviction. Official Redis security and eviction docs checked. Next install exact simulated package using temporary policy-rc.d guard only if absent, leave disabled. No service installation yet.
