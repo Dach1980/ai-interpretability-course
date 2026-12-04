@@ -248,3 +248,6 @@ Public PR17 head 37b2bbb: Pages validation job and isolated Supabase migration j
 
 ### Final frontend CI confirmation — 2026-12-04
 PR17 head 37b2bbb: both workflows 47335532948 and 47335532999 completed success. PR18 head 282cf1a: all three workflows remain success. Both PRs open drafts, mergeable, not merged. Frontend Beget deployment and PR18 manual visual acceptance remain pending. No production changes performed in this status check.
+
+### Frontend merged and visual evidence pipeline — 2026-12-04
+Public PR17 successfully squash merged at 10d8e25a9c0491433a01b5ad862c157328d0dc43 after two successful exact-head workflows. Main account-ui.js verified canonical Django preview link; 11 changed files, no VPS changes. Main push Pages run 47338046437 in progress. Beget source candidate is exact main SHA; release provenance and artifact verification still required before activation. PR18 previous 3 green workflows lacked lesson-1022 screenshots. Added 18 full-page screenshot captures and artifact upload in draft branch commits c714468 and b63325e; new runs 47338167767, 47338167730, 47338167641 pending. Local Chromium wrapper lacks executable; no manual visual acceptance claimed. Registration closed.
