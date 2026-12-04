@@ -254,3 +254,6 @@ Public PR17 successfully squash merged at 10d8e25a9c0491433a01b5ad862c157328d0dc
 
 ### Main CI and lesson evidence outcome — 2026-12-04
 Main 10d8e25 run 47338046437: PostgreSQL, frontend, catalog validation all success (10/10, 49/49, 94/94); deployment failed at Configure Pages, Get Pages site Not Found; no Pages artifact upload or deployment. Beget deployment remains separate and unverified. PR18 b63325e all three workflows success; catalog 96/96; screenshot artifact lesson-1022-visual-evidence ID 15842502442, 32631752 bytes. Manual inspection not yet performed. No VPS changes or registration opening during check.
+
+### Beget packaging and lesson visual review — 2026-12-04
+Public main f4f7418271b1f4ca15980c173328d26a000b2af8 replaces Pages deployment job with Beget allowlisted release build, verify, manifest SHA256, local HTTP, disposable activation/rollback and artifact upload; no VPS activation. Push run 47342030222 in progress. Downloaded PR18 artifact 15842502442, confirmed 18 PNGs, visually reviewed all full-page thumbnails and RU mobile chart detail. Mobile wide charts intentionally scroll but lack visible guidance; added localized hint, focusable viewport and mobile scrolling assertions in PR18 head 4ea6d84552f1e70f54d757be8b774565fa34bc12. Retest and renewed visual acceptance pending. No registration opening, domain or VPS changes.
