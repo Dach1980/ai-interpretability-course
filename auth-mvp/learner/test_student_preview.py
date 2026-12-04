@@ -37,12 +37,19 @@ class StudentPreviewTests(TestCase):
             response=self.client.get(self.url,{"lang":lang},secure=True)
             self.assertContains(response,'lang="'+html_lang+'"')
             self.assertContains(response,'data-uid=',count=55)
-            self.assertContains(response,'name="lesson_uid"',count=4)
+            self.assertContains(response,'name="lesson_uid"',count=110)
             self.assertIn("no-store",response["Cache-Control"])
             self.assertEqual(response["Referrer-Policy"],"same-origin")
             self.assertContains(response, 'name="referrer" content="same-origin"')
             self.assertEqual(response["X-Robots-Tag"],"noindex, nofollow")
-        self.assertEqual(self.client.post(self.update,{"lesson_uid":"les-a-0002","completed":"true"}).status_code,400)
+        self.assertEqual(self.client.post(self.update,{"lesson_uid":"not-published","completed":"true"}).status_code,400)
+
+    def test_all_published_lessons_writable(self):
+        self.client.force_login(self.a)
+        for item in CATALOG:
+            self.assertEqual(self.client.post(self.update, {"lesson_uid": item["uid"], "completed": "true", "bookmarked": "true"}).status_code, 302)
+        self.assertEqual(Progress.objects.filter(user=self.a, completed=True, bookmarked=True).count(), 55)
+        self.assertFalse(Progress.objects.filter(user=self.b).exists())
 
     def test_persistence_filters_and_owner_isolation(self):
         self.client.force_login(self.a)
