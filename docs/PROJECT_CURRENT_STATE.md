@@ -296,3 +296,6 @@ Operator confirmed source 2925659 verified 26/26, SQLite 13/13 and independent U
 
 ### Lesson 10.2.3 publication candidate after contrast acceptance — 2026-12-05
 PR19 334b012 all three workflows passed. Downloaded artifact 15901805090, 18 PNGs verified and reviewed; RU light desktop lab detail confirms corrected contrast, computed-color tests passed across configurations. Promoted only les-a-0187 to published/published in PR branch, removed noindex from 3 locales, added sitemap entries. Head ec37db30a1499eae2ba41b210bff8410b24d31c1 final CI pending, not merged or deployed. Django production remains closed with catalog 55; sync to 56 after frontend publication.
+
+### Lesson 10.2.3 merged — 2026-12-05
+PR19 ec37db3 all three publication workflows success (47454967943, 47454967917, 47454968027); squash merged f45463b09ca63b0b2fa091834d5c1d03a28100a8. Main Beget package pending; actual frontend remains 55 until deployment. Django production remains closed; no real registration enabled.
