@@ -329,3 +329,7 @@ Operator supplied received Gmail Inbox message, subject DCH School AI — SMTP t
 
 ### Content-depth remediation and account candidate — 2026-12-05
 Live browser audit of 10.2.3 confirmed text renders but each theory section had only one paragraph; RU quiz question seven malformed due delimiter in formula. Public PR21 babedac expands all nine sections to 27 paragraphs per locale and fixes question. PR20 updated JS and Python catalog hierarchy expectations (11 Track A themes, 42 modules), expanded nine rule-lesson sections to 18 paragraphs per locale; head 22d10ab. Both require exact-head CI and visual acceptance before combined Beget deployment. Private PR7 exact-head CI success and squash merged 7fc64ee; real mail worker and isolated live lifecycle remain pending. Production unchanged, registration closed.
+
+
+### Visual acceptance and publication candidate — 2026-12-05
+Public PR21 babedac all three CI workflows passed, artifact 15928750316 digest verified and 18 screenshots reviewed with detailed RU desktop/mobile crops. Squash merged 66c96285b913400d0162fceea3556845dd22b5b9. PR20 22d10ab all three CI workflows passed; artifact 15927894770 digest verified, 18 screenshots reviewed plus RU desktop/mobile crops. Promoted only les-a-0188 to published, removed locale noindex and added three sitemap URLs. Final publication head 14828e3a805444b2f60104cb018eb34238063751 awaits CI; no merge or combined Beget artifact yet. VPS unchanged and registration closed.
