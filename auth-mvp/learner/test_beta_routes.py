@@ -27,3 +27,22 @@ class BetaAccessTests(TestCase):
             self.assertEqual(self.client.get(reverse("student_preview"),secure=True).status_code,expected)
             if expected==403:
                 self.assertEqual(self.client.post(reverse("student_preview_update"),{"lesson_uid":"les-a-0001","completed":"true"},secure=True).status_code,403)
+
+    def test_invited_browser_workflow(self):
+        from django.core import mail
+        from django.core.cache import cache
+        cache.clear()
+        email="invited@example.invalid"
+        pw="Only-test-12345!"
+        user=get_user_model().objects.create_user(username="invited",email=email,password=pw)
+        EmailAddress.objects.create(user=user,email=email,primary=True,verified=True)
+        self.assertEqual(self.client.get(reverse("account_login"),secure=True).status_code,200)
+        self.assertEqual(self.client.post(reverse("account_login"),{"login":email,"password":pw},secure=True).status_code,302)
+        self.assertEqual(self.client.get(reverse("student_preview"),secure=True).status_code,200)
+        self.assertEqual(self.client.post(reverse("student_preview_update"),{"lesson_uid":"les-a-0001","completed":"true"},secure=True).status_code,302)
+        self.assertContains(self.client.get(reverse("student_preview"),secure=True),'id="completed-count">1')
+        self.assertEqual(self.client.post(reverse("account_logout"),secure=True).status_code,302)
+        self.assertEqual(self.client.get(reverse("student_preview"),secure=True).status_code,403)
+        self.assertEqual(self.client.get(reverse("account_reset_password"),secure=True).status_code,200)
+        self.assertEqual(self.client.post(reverse("account_reset_password"),{"email":email},secure=True).status_code,302)
+        self.assertEqual(len(mail.outbox),1)
