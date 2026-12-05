@@ -311,3 +311,6 @@ Operator confirmed FRONTEND_DEPLOYMENT=PASS for f45463b, archive/local HTTP/Ngin
 
 ### Catalog 56, mail readiness and rule lesson — 2026-12-05
 Private PR5 merged a44a744. Private draft PR6 553290e syncs exact deployed public f45463b catalog (56, old 55 unchanged), updates cabinet tests and adds isolated SMTP config validator with credential file and TLS/SSL selection; no production mail or signup enabled. Public draft PR20 57561b6 adds RU/EN/ZH rule-based explanations and executed RandomForest surrogate lab (300 held-out, fidelity .8933, accuracy .8367, black-box .9100; local leaf 10% coverage/.5667 fidelity). Canonical UI and publication gates pending. No VPS changes.
+
+### Catalog/mail and rule lesson CI — 2026-12-05
+Private PR6 553290e run 47465706143 success (SQLite/Chromium 12/12, PostgreSQL 14/14). Public PR20 57561b6 workflows 47465808397 and 47465808379 success; authoring draft only, no dedicated lesson UI or visual acceptance. Both unmerged drafts. SMTP provider/credentials/real delivery not configured; production registration closed. No VPS changes.
