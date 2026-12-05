@@ -302,3 +302,6 @@ PR19 ec37db3 all three publication workflows success (47454967943, 47454967917, 
 
 ### Account launch readiness started — 2026-12-05
 Private draft PR5 e7eecbf adds synthetic password reset request and CSRF tests, docs/AUTH_LAUNCH_GATES.md covering SMTP choice, systemd credentials, TLS, proxy, rate limits, privacy and invitation-only gates. Production URLconf and signup remain closed; no SMTP service configured. Public main f45463b packaging run 47462800422 still in progress; no artifact yet, no VPS changes.
+
+### Frontend release and password recovery CI — 2026-12-05
+Public main f45463b both workflows completed success (47462800422,47462800163), artifact 15908347520 independently verified 498/498 file hashes, manifest SHA256 9474ccc007eaf2b616c065b4b700a9072fe340250e529de5b1df898821457205 matches CI log; 56 published catalog entries and 3 lesson 10.2.3 pages verified. Private PR5 e7eecbf run 47463186238 success SQLite/Chromium and PostgreSQL, synthetic password reset request/CSRF tests only; real SMTP and full token lifecycle pending. No VPS changes; await operator deployment; registration closed.
