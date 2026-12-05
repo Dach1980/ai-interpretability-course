@@ -373,3 +373,7 @@ Canonical curriculum confirms remaining Track A 11.2.1 Counterfactual explanatio
 
 ### Student cabinet launch priority — 2026-12-05
 Operator asks to finish student cabinet rollout. PR10 sanitized relay diagnostics CI success merged 78ceb3e; public PR22 Anchors final three CI success merged 5709ea7. Main Beget artifact pending. Private PR11 head 8befcb1 adds confirmation/logout CSRF and GET logout safety regressions plus minimum invitation-only launch gates. Public PR23 draft CI green; HTML not yet created. Real reset delivery unresolved with provider; production remains closed. Prioritize invitation-only production-like acceptance after reset, secure mail service, database grants, proxy/security and privacy/backup gates; defer cosmetic enhancements. No VPS changes.
+
+
+### Restricted beta candidate — 2026-12-05
+Operator requests fewer larger steps and completing cabinet launch. Private PR11 exact CI success merged 5b0bea4. Private draft PR12 31664a7 introduces explicit beta profile, narrow account routes, operator-provisioned verified email allowlist (max 10), read/write allowlist enforcement and tests. Signup and mail backend remain closed; not yet deployable. Need real reset delivery, mail production policy and failure handling, actual DB grants, proxy/browser acceptance, privacy/backup review and operator go/no-go before beta; no public signup. Three milestones: candidate, combined VPS acceptance, controlled launch. No VPS changes.
