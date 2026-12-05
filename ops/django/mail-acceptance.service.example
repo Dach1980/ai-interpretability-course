@@ -1,0 +1,24 @@
+[Unit]
+Description=DCH isolated mail acceptance relay
+After=network-online.target
+
+[Service]
+Type=simple
+User=dch_mail
+Group=dch_app
+WorkingDirectory=/opt/dchai-auth/mail-acceptance
+ExecStart=/opt/dchai-auth/venvs/20261204-production/bin/python -m dch_auth.relay_run
+Environment=DCH_MAIL_ACCEPTANCE=1
+EnvironmentFile=/etc/dchai-auth/mail-acceptance.env
+LoadCredential=django-smtp-password:/etc/dchai-auth/unisender-smtp.key
+RuntimeDirectory=dchai-mail-acceptance
+RuntimeDirectoryMode=0750
+UMask=0007
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=128M
+TasksMax=16
