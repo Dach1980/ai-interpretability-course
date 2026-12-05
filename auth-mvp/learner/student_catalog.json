@@ -1,6 +1,6 @@
 {
-  "source_commit": "5ae6820fb4ad4fbe6032634fca272c5b5105c262",
-  "catalog_version": "3.2.27-lesson-10-2-2-published",
+  "source_commit": "f45463b09ca63b0b2fa091834d5c1d03a28100a8",
+  "catalog_version": "3.2.28-lesson-10-2-3-published",
   "lessons": [
     {
       "uid": "les-a-0001",
@@ -770,6 +770,20 @@
         "ru": "lessons/a-10-2-2-les-a-0186.html",
         "en": "lessons/a-10-2-2-les-a-0186-en.html",
         "zh": "lessons/a-10-2-2-les-a-0186-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0187",
+      "code": "10.2.3",
+      "title_i18n": {
+        "ru": "Ограничения SHAP",
+        "en": "SHAP Limitations",
+        "zh": "SHAP 的局限性"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-10-2-3-les-a-0187.html",
+        "en": "lessons/a-10-2-3-les-a-0187-en.html",
+        "zh": "lessons/a-10-2-3-les-a-0187-zh.html"
       }
     }
   ]
