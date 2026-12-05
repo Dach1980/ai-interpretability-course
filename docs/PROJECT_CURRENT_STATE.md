@@ -365,3 +365,7 @@ Operator confirmed SIGNUP_AND_UNVERIFIED_DENIAL=PASS and EMAIL_CONFIRMATION_AND_
 
 ### Anchors visual acceptance and publication candidate — 2026-12-05
 Public PR22 dbf5193 all three workflows success (47517214188,47517214258,47517214221). Artifact 15931503411 ZIP SHA256 verified, 18 screenshots reviewed in contact sheet plus RU desktop/mobile crops. Promoted les-a-0189 to published in PR, removed three noindex tags and appended localized sitemap entries; final head 91c250c0f22f421fff2d792662608bacd3a8b4d4 awaiting final CI. No merge or VPS deployment yet. Operator awaiting Unisender support on reset delivery; no SMTP or production changes.
+
+
+### Counterfactual lesson draft — 2026-12-05
+Canonical curriculum confirms remaining Track A 11.2.1 Counterfactual explanations and 11.2.2 Feasibility and plausibility. Public PR23 head 10f66b1 adds original RU/EN/ZH draft, finite-grid lab executed successfully (equal weights cost 2, weighted and locked feature cost 3), primary references Wachter et al. and Karimi et al. HTML/assessment/browser gates pending. PR22 publication CI still running. Real password reset delivery remains blocked pending provider reply; no VPS or SMTP changes.
