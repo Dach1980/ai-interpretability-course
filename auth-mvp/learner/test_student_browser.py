@@ -117,3 +117,26 @@ class StudentBrowserTests(LiveServerTestCase):
                 self.browser.close()
         self.assertFalse(Progress.objects.exists())
         self.assertEqual(get_user_model().objects.count(),3)
+
+    @override_settings(ROOT_URLCONF="dch_auth.beta_urls", DCH_BETA_EMAILS=frozenset({"a@example.invalid"}))
+    def test_beta_login_password_toggle_and_responsive_card(self):
+        with sync_playwright() as pw:
+            self.browser = pw.chromium.launch()
+            try:
+                for viewport, theme in (({"width": 390, "height": 844}, "light"), ({"width": 1280, "height": 900}, "dark")):
+                    context, page = self.page(viewport=viewport, color_scheme=theme)
+                    page.goto(self.live_server_url + "/accounts/login/?next=/student-preview/")
+                    password = page.locator('input[name="password"]')
+                    toggle = page.locator("#password-toggle")
+                    password.fill("Synthetic-only-A9!moon")
+                    self.assertEqual(password.get_attribute("type"), "password")
+                    toggle.click()
+                    self.assertEqual(password.get_attribute("type"), "text")
+                    self.assertEqual(toggle.get_attribute("aria-pressed"), "true")
+                    toggle.click()
+                    self.assertEqual(password.get_attribute("type"), "password")
+                    self.assertEqual(password.input_value(), "Synthetic-only-A9!moon")
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    context.close()
+            finally:
+                self.browser.close()
