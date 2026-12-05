@@ -314,3 +314,6 @@ Private PR5 merged a44a744. Private draft PR6 553290e syncs exact deployed publi
 
 ### Catalog/mail and rule lesson CI — 2026-12-05
 Private PR6 553290e run 47465706143 success (SQLite/Chromium 12/12, PostgreSQL 14/14). Public PR20 57561b6 workflows 47465808397 and 47465808379 success; authoring draft only, no dedicated lesson UI or visual acceptance. Both unmerged drafts. SMTP provider/credentials/real delivery not configured; production registration closed. No VPS changes.
+
+### Catalog merge, Beget SMTP preparation and rule lesson UI — 2026-12-05
+Private PR6 merged 8a2fc55 after green CI. Official Beget docs specify smtp.beget.com:465 TLS, full mailbox login; proposed noreply@dchai.ru requires operator mailbox/entitlement confirmation, no credential or mail sent. Public PR20 head 44e40f4 adds three review/noindex HTML pages, theme/module/lesson UID les-a-0188, 12 localized glossary terms and quiz questions, two shared SVG comparisons, downloadable lab, 18 browser configurations and screenshot artifact CI. Tests/visual acceptance pending. VPS unchanged and registration closed.
