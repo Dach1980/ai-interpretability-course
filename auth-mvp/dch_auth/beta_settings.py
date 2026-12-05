@@ -22,7 +22,14 @@ DCH_SYNTHETIC_LESSON_UIDS = frozenset(
         (Path(__file__).resolve().parents[1] / "learner/student_catalog.json").read_text(encoding="utf-8")
     )["lessons"]
 )
-# Mail remains closed until a separate reviewed production relay is accepted.
+# Mail stays closed unless the operator explicitly enables the accepted relay.
+if os.environ.get("DCH_BETA_MAIL") == "1":
+    EMAIL_BACKEND = "dch_auth.mail_relay.UnixRelayBackend"
+    DCH_MAIL_RELAY_SOCKET = "/run/dchai-mail-beta/relay.sock"
+    DEFAULT_FROM_EMAIL = "noreply@auth.dchai.ru"
+    ACCOUNT_EMAIL_SUBJECT_PREFIX = "[DCH School AI] "
+# Preserve explicit security limits and add password reset throttling.
+ACCOUNT_RATE_LIMITS = {**ACCOUNT_RATE_LIMITS, "reset_password": "5/m/ip,3/h/key"}
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "/student-preview/"
 ACCOUNT_LOGOUT_REDIRECT_URL = "/student-preview/"

@@ -57,3 +57,14 @@ class RelayTests(SimpleTestCase):
                 finally:
                     server.shutdown()
                     thread.join()
+
+    def test_beta_allowlist(self):
+        backend = Mock()
+        backend.send_messages.return_value = 1
+        allowed = frozenset({"one@example.invalid", "two@example.invalid"})
+        for address in allowed:
+            deliver({"subject": "Reset", "body": "fixture", "to": [address]}, allowed, backend)
+        for targets in (["three@example.invalid"], list(allowed), [], "one@example.invalid", [None]):
+            with self.assertRaises(ValueError):
+                deliver({"subject": "Reset", "body": "fixture", "to": targets}, allowed, backend)
+        self.assertEqual(backend.send_messages.call_count, 2)

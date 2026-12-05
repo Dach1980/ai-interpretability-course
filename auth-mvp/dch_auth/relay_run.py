@@ -3,8 +3,10 @@ import os
 from pathlib import Path
 
 def main():
-    if os.environ.get("DCH_MAIL_ACCEPTANCE") != "1":
-        raise RuntimeError("Acceptance only")
+    acceptance = os.environ.get("DCH_MAIL_ACCEPTANCE") == "1"
+    beta = os.environ.get("DCH_MAIL_BETA") == "1"
+    if acceptance == beta:
+        raise RuntimeError("Exactly one explicit relay profile required")
     os.environ["DCH_AUTH_SYNTHETIC_ONLY"] = "1"
     os.environ["DJANGO_SETTINGS_MODULE"] = "dch_auth.settings"
     import django
@@ -12,11 +14,21 @@ def main():
     from .unisender import unisender_settings
     from .mail_relay import serve
     directory = Path(os.environ["RUNTIME_DIRECTORY"])
-    if directory != Path("/run/dchai-mail-acceptance"):
+    if directory != Path("/run/dchai-mail-acceptance" if acceptance else "/run/dchai-mail-beta"):
         raise RuntimeError("Unexpected runtime directory")
-    recipient = os.environ["DCH_MAIL_TEST_RECIPIENT"]
-    if not recipient or any(c in recipient for c in "\r\n,; ") or recipient.count("@") != 1:
-        raise RuntimeError("Single recipient required")
+    if acceptance:
+        recipient = os.environ["DCH_MAIL_TEST_RECIPIENT"]
+        if not recipient or any(c in recipient for c in "\r\n,; ") or recipient.count("@") != 1:
+            raise RuntimeError("Single recipient required")
+    else:
+        import json
+        from django.core.validators import validate_email
+        addresses = json.loads((Path(os.environ["CREDENTIALS_DIRECTORY"]) / "django-beta-allowlist").read_text())
+        if not isinstance(addresses, list) or not 1 <= len(addresses) <= 10:
+            raise RuntimeError("Invalid beta allowlist")
+        for address in addresses:
+            validate_email(address)
+        recipient = frozenset(address.casefold() for address in addresses)
     os.umask(0o007)
     serve(str(directory / "relay.sock"), recipient,
           unisender_settings(os.environ["DCH_SMTP_USERNAME"], os.environ["CREDENTIALS_DIRECTORY"]))
