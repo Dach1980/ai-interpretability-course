@@ -377,3 +377,7 @@ Operator asks to finish student cabinet rollout. PR10 sanitized relay diagnostic
 
 ### Restricted beta candidate — 2026-12-05
 Operator requests fewer larger steps and completing cabinet launch. Private PR11 exact CI success merged 5b0bea4. Private draft PR12 31664a7 introduces explicit beta profile, narrow account routes, operator-provisioned verified email allowlist (max 10), read/write allowlist enforcement and tests. Signup and mail backend remain closed; not yet deployable. Need real reset delivery, mail production policy and failure handling, actual DB grants, proxy/browser acceptance, privacy/backup review and operator go/no-go before beta; no public signup. Three milestones: candidate, combined VPS acceptance, controlled launch. No VPS changes.
+
+
+### Beta consolidation — 2026-12-05
+PR12 exact-head 31664a7 CI success, squash merged e2a523ea323393ffb81f6ed68b9b81300f2c2b08. New draft PR13 head 87f9263 tests restricted actual login/reset routes, progress and logout, corrects LOGIN_REDIRECT_URL, localizes beta cabinet notices; synthetic mail only in test, beta settings still closed mail. Production unchanged. Before rollout require actual reset delivery and production mail integration, database/proxy/privacy/backup acceptance. Public Anchors main packaging still running. Operator prefers three grouped milestones, no repetitive VPS steps.
