@@ -97,3 +97,25 @@ class GateTests(TestCase):
         user.delete()
         self.assertFalse(Progress.objects.exists())
         self.assertFalse(EmailAddress.objects.filter(email="delete-me@example.invalid").exists())
+
+
+class PasswordRecoveryTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_verified_account_reset_request_uses_private_mail_fixture(self):
+        user = User.objects.create_user(username="recover", email="recover@example.invalid", password=PW)
+        EmailAddress.objects.create(user=user, email=user.email, primary=True, verified=True)
+        response = self.client.post(reverse("account_reset_password"), {"email": user.email}, secure=True)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, [user.email])
+        self.assertIn("https://testserver/accounts/password/reset/key/", mail.outbox[0].body)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(PW))
+
+    def test_reset_request_requires_csrf(self):
+        client = Client(enforce_csrf_checks=True)
+        response = client.post(reverse("account_reset_password"), {"email": "unused@example.invalid"}, secure=True)
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(User.objects.exists())
