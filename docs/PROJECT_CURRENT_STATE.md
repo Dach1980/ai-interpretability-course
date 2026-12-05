@@ -381,3 +381,7 @@ Operator requests fewer larger steps and completing cabinet launch. Private PR11
 
 ### Beta consolidation — 2026-12-05
 PR12 exact-head 31664a7 CI success, squash merged e2a523ea323393ffb81f6ed68b9b81300f2c2b08. New draft PR13 head 87f9263 tests restricted actual login/reset routes, progress and logout, corrects LOGIN_REDIRECT_URL, localizes beta cabinet notices; synthetic mail only in test, beta settings still closed mail. Production unchanged. Before rollout require actual reset delivery and production mail integration, database/proxy/privacy/backup acceptance. Public Anchors main packaging still running. Operator prefers three grouped milestones, no repetitive VPS steps.
+
+
+### Provider reply and beta validation — 2026-12-06 (operator local time)
+Operator supplied Unisender support reply and Gmail screenshot: reset email ultimately delivered at 23:25 local Dec 5 after 22:18:53 send (~66 min). Prior disposable environment stopped, so live token change/replay remains unverified. Provider did not identify exact delay; unsubscribe disable requires at least two weeks active sending plus review. Keep footer, no skip_unsubscribe until approved; do not generate artificial marketing traffic. Mandatory-message delivery after opt-out remains unresolved. PR13 exact CI success, merged 9a999c1bf08b7807fd46645650527a793e3b9220. Anchors main CI success. No VPS changes. Next controlled reset rerun and combined beta acceptance; no public signup.
