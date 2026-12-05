@@ -11,5 +11,5 @@ _ALLOWED = {
 urlpatterns = [
     path("student-preview/", student_preview.student_preview, name="student_preview"),
     path("student-preview/update/", student_preview.student_preview_update, name="student_preview_update"),
-    path("accounts/", include([p for p in account_urls.urlpatterns if p.name in _ALLOWED])),
+    path("accounts/", include([p for p in account_urls.urlpatterns if getattr(p, "name", None) in _ALLOWED])),
 ]
