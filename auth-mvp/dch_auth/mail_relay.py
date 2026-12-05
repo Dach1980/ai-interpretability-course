@@ -1,4 +1,4 @@
-"""Isolated acceptance relay: one allowlisted mailbox, Unix socket only."""
+"""Isolated acceptance and beta relay: allowlisted mailboxes, Unix socket only."""
 import json
 import logging
 import smtplib
@@ -20,7 +20,6 @@ def deliver(payload, recipient, backend):
     if not isinstance(targets, list) or len(targets) != 1 or not isinstance(targets[0], str) or targets[0].casefold() not in allowed:
         raise ValueError("Recipient or payload rejected")
     recipient = targets[0]
-        raise ValueError("Recipient or payload rejected")
     if not all(isinstance(payload[k], str) for k in ("subject", "body")):
         raise ValueError("Invalid message")
     if "\n" in payload["subject"] or "\r" in payload["subject"]:
