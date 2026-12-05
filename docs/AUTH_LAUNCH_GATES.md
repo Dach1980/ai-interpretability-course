@@ -1,0 +1,11 @@
+# Real account launch gates
+
+Production currently exposes only closed student-preview. Do not replace URLconf or enable signup until all gates pass.
+
+1. Select SMTP provider and verify sender/domain, encrypted transport, credential storage via systemd (never commit secrets), outbound network isolation policy, real delivery to operator-controlled inbox.
+2. Separate launch settings: secure cookies, mandatory email verification, POST confirmation and logout, password validators, reset timeout, shared Redis rate limits, verified trusted proxy header, no admin exposure. Reuse allauth; never implement custom password storage.
+3. Full lifecycle tests: signup, verification, password reset token expiry/replay, login/logout, cross-user isolation, anonymous write denial, abuse limits, SMTP outage and closed-by-default behavior.
+4. Review privacy notice, consent, retention/deletion, backups and restore; approve legal and operational requirements before collecting real data.
+5. Stage invitation-only acceptance with explicit operator authorization, then public registration only after documented go/no-go. Preserve open lessons and rollback to current closed route.
+
+References: https://docs.allauth.org/en/latest/account/configuration.html and https://docs.allauth.org/en/latest/account/rate_limits.html
