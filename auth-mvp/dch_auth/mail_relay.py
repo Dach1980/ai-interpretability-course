@@ -13,7 +13,13 @@ MAX_BYTES = 65536
 
 
 def deliver(payload, recipient, backend):
-    if set(payload) != {"subject", "body", "to"} or payload["to"] != [recipient]:
+    allowed = {recipient.casefold()} if isinstance(recipient, str) else recipient
+    if not isinstance(payload, dict) or set(payload) != {"subject", "body", "to"}:
+        raise ValueError("Recipient or payload rejected")
+    targets = payload["to"]
+    if not isinstance(targets, list) or len(targets) != 1 or not isinstance(targets[0], str) or targets[0].casefold() not in allowed:
+        raise ValueError("Recipient or payload rejected")
+    recipient = targets[0]
         raise ValueError("Recipient or payload rejected")
     if not all(isinstance(payload[k], str) for k in ("subject", "body")):
         raise ValueError("Invalid message")
