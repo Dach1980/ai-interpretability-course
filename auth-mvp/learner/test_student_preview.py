@@ -29,15 +29,15 @@ class StudentPreviewTests(TestCase):
 
     def test_catalog_locales_and_write_scope(self):
         self.client.force_login(self.a)
-        self.assertEqual(len(CATALOG),56)
+        self.assertEqual(len(CATALOG),57)
         lesson = next(item for item in CATALOG if item["uid"] == "les-a-0186")
         self.assertEqual(lesson["code"], "10.2.2")
         self.assertEqual(set(lesson["url_i18n"]), {"ru", "en", "zh"})
         for lang,html_lang in (("ru","ru"),("en","en"),("zh","zh-CN")):
             response=self.client.get(self.url,{"lang":lang},secure=True)
             self.assertContains(response,'lang="'+html_lang+'"')
-            self.assertContains(response,'data-uid=',count=56)
-            self.assertContains(response,'name="lesson_uid"',count=112)
+            self.assertContains(response,'data-uid=',count=57)
+            self.assertContains(response,'name="lesson_uid"',count=114)
             self.assertIn("no-store",response["Cache-Control"])
             self.assertEqual(response["Referrer-Policy"],"same-origin")
             self.assertContains(response, 'name="referrer" content="same-origin"')
@@ -48,7 +48,7 @@ class StudentPreviewTests(TestCase):
         self.client.force_login(self.a)
         for item in CATALOG:
             self.assertEqual(self.client.post(self.update, {"lesson_uid": item["uid"], "completed": "true", "bookmarked": "true"}).status_code, 302)
-        self.assertEqual(Progress.objects.filter(user=self.a, completed=True, bookmarked=True).count(), 56)
+        self.assertEqual(Progress.objects.filter(user=self.a, completed=True, bookmarked=True).count(), 57)
         self.assertFalse(Progress.objects.filter(user=self.b).exists())
 
     def test_persistence_filters_and_owner_isolation(self):

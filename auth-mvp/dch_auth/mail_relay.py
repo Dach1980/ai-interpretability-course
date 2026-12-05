@@ -1,0 +1,67 @@
+"""Isolated acceptance relay: one allowlisted mailbox, Unix socket only."""
+import json
+import socket
+import socketserver
+from django.conf import settings
+from django.core.mail import EmailMessage
+from django.core.mail.backends.base import BaseEmailBackend
+from .unisender import TransactionalBackend
+
+MAX_BYTES = 65536
+
+
+def deliver(payload, recipient, backend):
+    if set(payload) != {"subject", "body", "to"} or payload["to"] != [recipient]:
+        raise ValueError("Recipient or payload rejected")
+    if not all(isinstance(payload[k], str) for k in ("subject", "body")):
+        raise ValueError("Invalid message")
+    if "\n" in payload["subject"] or "\r" in payload["subject"]:
+        raise ValueError("Invalid subject")
+    message = EmailMessage(payload["subject"], payload["body"],
+                           from_email="noreply@auth.dchai.ru", to=[recipient])
+    if backend.send_messages([message]) != 1:
+        raise RuntimeError("Delivery not accepted")
+
+
+class RelayHandler(socketserver.StreamRequestHandler):
+    def handle(self):
+        self.request.settimeout(15)
+        try:
+            raw = self.rfile.readline(MAX_BYTES + 1)
+            if len(raw) > MAX_BYTES or not raw.endswith(b"\n"):
+                raise ValueError("Invalid frame")
+            deliver(json.loads(raw), self.server.recipient, self.server.backend)
+            self.wfile.write(b"OK\n")
+        except Exception:
+            self.wfile.write(b"ERROR\n")
+
+
+class UnixRelayBackend(BaseEmailBackend):
+    def send_messages(self, email_messages):
+        count = 0
+        for msg in email_messages or []:
+            if msg.cc or msg.bcc or msg.attachments or getattr(msg, "alternatives", []) or msg.reply_to:
+                raise ValueError("Only plain transactional messages supported")
+            raw = (json.dumps({"subject": msg.subject, "body": msg.body, "to": msg.to}) + "\n").encode()
+            if len(raw) > MAX_BYTES:
+                raise ValueError("Message too large")
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+                conn.settimeout(20)
+                conn.connect(settings.DCH_MAIL_RELAY_SOCKET)
+                conn.sendall(raw)
+                with conn.makefile("rb") as response:
+                    if response.readline(16) != b"OK\n":
+                        raise RuntimeError("Mail relay rejected message")
+            count += 1
+        return count
+
+
+def serve(socket_path, recipient, smtp_config):
+    # Caller is a dedicated foreground systemd process with a protected runtime directory.
+    backend = TransactionalBackend(host=smtp_config["EMAIL_HOST"],
+        port=smtp_config["EMAIL_PORT"], username=smtp_config["EMAIL_HOST_USER"],
+        password=smtp_config["EMAIL_HOST_PASSWORD"], use_tls=True, timeout=10)
+    with socketserver.UnixStreamServer(socket_path, RelayHandler) as server:
+        server.recipient = recipient
+        server.backend = backend
+        server.serve_forever()

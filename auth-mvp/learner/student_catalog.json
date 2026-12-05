@@ -1,6 +1,6 @@
 {
-  "source_commit": "f45463b09ca63b0b2fa091834d5c1d03a28100a8",
-  "catalog_version": "3.2.28-lesson-10-2-3-published",
+  "source_commit": "2bbd8e671e1be07223d4bfd6e6fad73a296861b0",
+  "catalog_version": "3.2.29-lesson-11-1-1-review",
   "lessons": [
     {
       "uid": "les-a-0001",
@@ -784,6 +784,20 @@
         "ru": "lessons/a-10-2-3-les-a-0187.html",
         "en": "lessons/a-10-2-3-les-a-0187-en.html",
         "zh": "lessons/a-10-2-3-les-a-0187-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0188",
+      "code": "11.1.1",
+      "title_i18n": {
+        "ru": "Объяснения на основе правил",
+        "en": "Rule-based explanations",
+        "zh": "基于规则的解释"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-11-1-1-les-a-0188.html",
+        "en": "lessons/a-11-1-1-les-a-0188-en.html",
+        "zh": "lessons/a-11-1-1-les-a-0188-zh.html"
       }
     }
   ]
