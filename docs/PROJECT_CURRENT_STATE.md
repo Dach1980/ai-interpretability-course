@@ -305,3 +305,6 @@ Private draft PR5 e7eecbf adds synthetic password reset request and CSRF tests, 
 
 ### Frontend release and password recovery CI — 2026-12-05
 Public main f45463b both workflows completed success (47462800422,47462800163), artifact 15908347520 independently verified 498/498 file hashes, manifest SHA256 9474ccc007eaf2b616c065b4b700a9072fe340250e529de5b1df898821457205 matches CI log; 56 published catalog entries and 3 lesson 10.2.3 pages verified. Private PR5 e7eecbf run 47463186238 success SQLite/Chromium and PostgreSQL, synthetic password reset request/CSRF tests only; real SMTP and full token lifecycle pending. No VPS changes; await operator deployment; registration closed.
+
+### Lesson 10.2.3 production publication — 2026-12-05
+Operator confirmed FRONTEND_DEPLOYMENT=PASS for f45463b, archive/local HTTP/Nginx exact hashes 498/498, RU/EN/ZH lesson HTTP200, 56 published catalog entries, root/closed cabinet/Family Tour HTTP200, all four services active and registration closed. Active /var/www/dchai/releases/20261205-f45463b-public; rollback /var/www/dchai/releases/20261205-5ae6820-public. Django runtime unchanged (55 catalog entries); reconcile to 56 and continue account launch readiness PR5, SMTP and password lifecycle. No real registration opened.
