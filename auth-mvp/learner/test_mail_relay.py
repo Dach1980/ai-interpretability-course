@@ -30,3 +30,30 @@ class RelayTests(SimpleTestCase):
         with self.assertRaises(RuntimeError):
             deliver({"subject": "Confirm", "body": "fixture", "to": ["owner@example.invalid"]},
                     "owner@example.invalid", backend)
+
+    def test_actual_unix_socket_roundtrip(self):
+        import socketserver
+        import tempfile
+        import threading
+        from pathlib import Path
+        from django.core.mail import EmailMessage
+        from django.test import override_settings
+        from dch_auth.mail_relay import RelayHandler, UnixRelayBackend
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(Path(directory) / "relay.sock")
+            with socketserver.UnixStreamServer(path, RelayHandler) as server:
+                server.recipient = "owner@example.invalid"
+                server.backend = Mock()
+                server.backend.send_messages.return_value = 1
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    with override_settings(DCH_MAIL_RELAY_SOCKET=path):
+                        relay = UnixRelayBackend()
+                        self.assertEqual(relay.send_messages([EmailMessage("Confirm", "test", to=[server.recipient])]), 1)
+                        with self.assertRaises(RuntimeError):
+                            relay.send_messages([EmailMessage("Confirm", "test", to=["other@example.invalid"])])
+                    self.assertEqual(server.backend.send_messages.call_count, 1)
+                finally:
+                    server.shutdown()
+                    thread.join()
