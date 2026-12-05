@@ -325,3 +325,7 @@ Operator confirmed verified sender subdomain auth.dchai.ru and DKIM in Unisender
 
 ### SMTP inbox delivery confirmed — 2026-12-05
 Operator supplied received Gmail Inbox message, subject DCH School AI — SMTP test, sender noreply@auth.dchai.ru, with expected VPS test body. SMTP end-to-end delivery accepted (not a full Django lifecycle test). Provider appended unsubscribe footer; transactional auth messages need separate review of tracking/unsubscribe behavior and delivery of verification/reset links. Do not record recipient-specific unsubscribe token or credentials. Production registration remains closed; next isolated Django integration and lifecycle acceptance.
+
+
+### Content-depth remediation and account candidate — 2026-12-05
+Live browser audit of 10.2.3 confirmed text renders but each theory section had only one paragraph; RU quiz question seven malformed due delimiter in formula. Public PR21 babedac expands all nine sections to 27 paragraphs per locale and fixes question. PR20 updated JS and Python catalog hierarchy expectations (11 Track A themes, 42 modules), expanded nine rule-lesson sections to 18 paragraphs per locale; head 22d10ab. Both require exact-head CI and visual acceptance before combined Beget deployment. Private PR7 exact-head CI success and squash merged 7fc64ee; real mail worker and isolated live lifecycle remain pending. Production unchanged, registration closed.
