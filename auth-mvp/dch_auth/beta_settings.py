@@ -24,5 +24,5 @@ DCH_SYNTHETIC_LESSON_UIDS = frozenset(
 )
 # Mail remains closed until a separate reviewed production relay is accepted.
 LOGIN_URL = "account_login"
-ACCOUNT_LOGIN_REDIRECT_URL = "/student-preview/"
+LOGIN_REDIRECT_URL = "/student-preview/"
 ACCOUNT_LOGOUT_REDIRECT_URL = "/student-preview/"

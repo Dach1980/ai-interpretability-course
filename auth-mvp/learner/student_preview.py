@@ -60,7 +60,15 @@ def student_preview(request):
                              writable=uid in settings.DCH_SYNTHETIC_LESSON_UIDS))
     suffix = "" if lang == "ru" else "-" + lang
     known = {item["uid"] for item in CATALOG}
-    context = dict(w=COPY[lang], lang=lang, html_lang="zh-CN" if lang == "zh" else lang,
+    beta = getattr(settings, "DCH_BETA_EMAILS", None) is not None
+    copy = dict(COPY[lang])
+    if beta:
+        copy.update({
+            "ru": dict(notice="Закрытая бета-версия. Доступ только приглашённым студентам.", denied="Войдите в приглашённый подтверждённый аккаунт.", scope="Все бесплатные уроки доступны без аккаунта."),
+            "en": dict(notice="Private beta. Access for invited students only.", denied="Sign in to an invited verified account.", scope="All free lessons remain available without an account."),
+            "zh": dict(notice="封闭测试，仅限受邀学生。", denied="请登录已验证的受邀账户。", scope="所有免费课程无需账户即可访问。"),
+        }[lang])
+    context = dict(w=copy, beta=beta, lang=lang, html_lang="zh-CN" if lang == "zh" else lang,
                    allowed=allowed, rows=rows, total=len(CATALOG),
                    completed_count=sum(p.completed for uid,p in saved.items() if uid in known),
                    bookmark_count=sum(p.bookmarked for uid,p in saved.items() if uid in known),
