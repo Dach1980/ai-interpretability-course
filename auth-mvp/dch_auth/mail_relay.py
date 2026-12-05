@@ -1,5 +1,7 @@
 """Isolated acceptance relay: one allowlisted mailbox, Unix socket only."""
 import json
+import logging
+import smtplib
 import socket
 import socketserver
 from django.conf import settings
@@ -32,7 +34,9 @@ class RelayHandler(socketserver.StreamRequestHandler):
                 raise ValueError("Invalid frame")
             deliver(json.loads(raw), self.server.recipient, self.server.backend)
             self.wfile.write(b"OK\n")
-        except Exception:
+        except Exception as exc:
+            code = exc.smtp_code if isinstance(exc, smtplib.SMTPResponseException) else None
+            logging.getLogger(__name__).warning("Mail relay failure type=%s smtp_code=%s", type(exc).__name__, code)
             self.wfile.write(b"ERROR\n")
 
 
