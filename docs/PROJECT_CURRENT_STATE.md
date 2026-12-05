@@ -369,3 +369,7 @@ Public PR22 dbf5193 all three workflows success (47517214188,47517214258,4751721
 
 ### Counterfactual lesson draft — 2026-12-05
 Canonical curriculum confirms remaining Track A 11.2.1 Counterfactual explanations and 11.2.2 Feasibility and plausibility. Public PR23 head 10f66b1 adds original RU/EN/ZH draft, finite-grid lab executed successfully (equal weights cost 2, weighted and locked feature cost 3), primary references Wachter et al. and Karimi et al. HTML/assessment/browser gates pending. PR22 publication CI still running. Real password reset delivery remains blocked pending provider reply; no VPS or SMTP changes.
+
+
+### Student cabinet launch priority — 2026-12-05
+Operator asks to finish student cabinet rollout. PR10 sanitized relay diagnostics CI success merged 78ceb3e; public PR22 Anchors final three CI success merged 5709ea7. Main Beget artifact pending. Private PR11 head 8befcb1 adds confirmation/logout CSRF and GET logout safety regressions plus minimum invitation-only launch gates. Public PR23 draft CI green; HTML not yet created. Real reset delivery unresolved with provider; production remains closed. Prioritize invitation-only production-like acceptance after reset, secure mail service, database grants, proxy/security and privacy/backup gates; defer cosmetic enhancements. No VPS changes.
