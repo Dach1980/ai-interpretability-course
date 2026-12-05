@@ -1,5 +1,5 @@
 {
-  "source_commit": "2bbd8e671e1be07223d4bfd6e6fad73a296861b0",
+  "source_commit": "5709ea7d20fb12b00babd20df65cee7882326d3c",
   "catalog_version": "3.2.29-lesson-11-1-1-review",
   "lessons": [
     {
@@ -798,6 +798,20 @@
         "ru": "lessons/a-11-1-1-les-a-0188.html",
         "en": "lessons/a-11-1-1-les-a-0188-en.html",
         "zh": "lessons/a-11-1-1-les-a-0188-zh.html"
+      }
+    },
+    {
+      "uid": "les-a-0189",
+      "code": "11.1.2",
+      "title_i18n": {
+        "ru": "Якорные объяснения (Anchors)",
+        "en": "Anchors",
+        "zh": "锚点解释（Anchors）"
+      },
+      "url_i18n": {
+        "ru": "lessons/a-11-1-2-les-a-0189.html",
+        "en": "lessons/a-11-1-2-les-a-0189-en.html",
+        "zh": "lessons/a-11-1-2-les-a-0189-zh.html"
       }
     }
   ]
