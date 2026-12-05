@@ -299,3 +299,6 @@ PR19 334b012 all three workflows passed. Downloaded artifact 15901805090, 18 PNG
 
 ### Lesson 10.2.3 merged — 2026-12-05
 PR19 ec37db3 all three publication workflows success (47454967943, 47454967917, 47454968027); squash merged f45463b09ca63b0b2fa091834d5c1d03a28100a8. Main Beget package pending; actual frontend remains 55 until deployment. Django production remains closed; no real registration enabled.
+
+### Account launch readiness started — 2026-12-05
+Private draft PR5 e7eecbf adds synthetic password reset request and CSRF tests, docs/AUTH_LAUNCH_GATES.md covering SMTP choice, systemd credentials, TLS, proxy, rate limits, privacy and invitation-only gates. Production URLconf and signup remain closed; no SMTP service configured. Public main f45463b packaging run 47462800422 still in progress; no artifact yet, no VPS changes.
