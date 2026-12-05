@@ -119,3 +119,32 @@ class PasswordRecoveryTests(TestCase):
         response = client.post(reverse("account_reset_password"), {"email": "unused@example.invalid"}, secure=True)
         self.assertEqual(response.status_code, 403)
         self.assertFalse(User.objects.exists())
+
+    def test_reset_link_changes_password_and_cannot_be_reused(self):
+        user = User.objects.create_user(username="reset-life", email="reset-life@example.invalid", password=PW)
+        EmailAddress.objects.create(user=user, email=user.email, primary=True, verified=True)
+        self.client.post(reverse("account_reset_password"), {"email": user.email}, secure=True)
+        routes = re.findall(r"https://testserver(/accounts/password/reset/key/[^/\s]+/)", mail.outbox[0].body)
+        self.assertEqual(len(routes), 1)
+        route = routes[0]
+        response = self.client.get(route, secure=True)
+        self.assertEqual(response.status_code, 302)
+        form_url = response["Location"]
+        new_password = "New-synthetic-A9!sunrise"
+        self.client.post(form_url, {"password1": new_password, "password2": new_password}, secure=True)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(new_password))
+        self.assertFalse(user.check_password(PW))
+        replay = Client()
+        response = replay.get(route, secure=True)
+        if response.status_code == 302:
+            replay.post(response["Location"], {"password1": PW, "password2": PW}, secure=True)
+        else:
+            replay.post(route, {"password1": PW, "password2": PW}, secure=True)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(new_password))
+        self.client.logout()
+        self.client.post(reverse("account_login"), {"login": user.email, "password": new_password}, secure=True)
+        self.assertEqual(self.client.get(reverse("cabinet"), secure=True).status_code, 200)
+        self.client.post(reverse("account_logout"), secure=True)
+        self.assertEqual(self.client.get(reverse("cabinet"), secure=True).status_code, 403)
