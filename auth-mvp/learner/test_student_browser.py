@@ -61,9 +61,9 @@ class StudentBrowserTests(LiveServerTestCase):
             try:
                 context, page = self.page(viewport={"width":390,"height":844}, java_script_enabled=False)
                 self.login(page,self.a)
-                self.assertEqual(page.locator(".row").count(),57)
+                self.assertEqual(page.locator(".row").count(),58)
                 self.assertEqual(page.locator(".row form").count(),114)
-                self.assertEqual(page.locator("#published-count").inner_text(),"57")
+                self.assertEqual(page.locator("#published-count").inner_text(),"58")
                 row = page.locator('[data-uid="les-a-0001"]')
                 for label, counter in (("Completed", "#completed-count"), ("Bookmark", "#bookmark-count")):
                     with page.expect_response(lambda response: "/student-preview/update/" in response.url and response.request.method == "POST") as pending:
