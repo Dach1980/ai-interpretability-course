@@ -6,7 +6,13 @@ from django.views.decorators.http import require_GET, require_POST
 from .models import Progress
 
 def verified(request):
-    return request.user.is_authenticated and EmailAddress.objects.filter(user=request.user, primary=True, verified=True).exists()
+    if not request.user.is_authenticated:
+        return False
+    emails = EmailAddress.objects.filter(user=request.user, primary=True, verified=True)
+    allowlist = getattr(settings, "DCH_BETA_EMAILS", None)
+    if allowlist is None:
+        return emails.exists()
+    return any(email.casefold() in allowlist for email in emails.values_list("email", flat=True))
 
 @never_cache
 @require_GET
