@@ -46,3 +46,12 @@ class BetaAccessTests(TestCase):
         self.assertEqual(self.client.get(reverse("account_reset_password"),secure=True).status_code,200)
         self.assertEqual(self.client.post(reverse("account_reset_password"),{"email":email},secure=True).status_code,302)
         self.assertEqual(len(mail.outbox),1)
+
+    def test_branded_login_preserves_form_and_safe_redirect(self):
+        response = self.client.get(reverse("account_login"), {"next": "/student-preview/?lang=en"}, secure=True)
+        self.assertTemplateUsed(response, "learner/beta_login.html")
+        self.assertContains(response, 'id="password-toggle"')
+        self.assertContains(response, 'type="password"')
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, 'name="next" value="/student-preview/?lang=en"')
+        self.assertContains(response, reverse("account_reset_password"))
