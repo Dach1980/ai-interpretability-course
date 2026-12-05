@@ -148,3 +148,24 @@ class PasswordRecoveryTests(TestCase):
         self.assertEqual(self.client.get(reverse("cabinet"), secure=True).status_code, 200)
         self.client.post(reverse("account_logout"), secure=True)
         self.assertEqual(self.client.get(reverse("cabinet"), secure=True).status_code, 403)
+
+    def test_logout_get_does_not_end_session_and_post_requires_csrf(self):
+        user = User.objects.create_user(username="logout-test", email="logout-test@example.invalid", password=PW)
+        EmailAddress.objects.create(user=user, email=user.email, primary=True, verified=True)
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(user)
+        client.get(reverse("account_logout"), secure=True)
+        self.assertEqual(client.get(reverse("cabinet"), secure=True).status_code, 200)
+        self.assertEqual(client.post(reverse("account_logout"), secure=True).status_code, 403)
+        self.assertEqual(client.get(reverse("cabinet"), secure=True).status_code, 200)
+
+    @override_settings(DCH_SYNTHETIC_SIGNUP=True)
+    def test_confirmation_post_requires_csrf(self):
+        self.client.post(reverse("account_signup"), {"email":"confirm-csrf@example.invalid","password1":PW,"password2":PW}, secure=True)
+        address = EmailAddress.objects.get(email="confirm-csrf@example.invalid")
+        route = re.findall(r"https://testserver(/accounts/confirm-email/[^/\s]+/)", mail.outbox[0].body)[0]
+        client = Client(enforce_csrf_checks=True)
+        client.get(route, secure=True)
+        self.assertEqual(client.post(route, secure=True).status_code, 403)
+        address.refresh_from_db()
+        self.assertFalse(address.verified)
