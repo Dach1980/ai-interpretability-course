@@ -308,3 +308,6 @@ Public main f45463b both workflows completed success (47462800422,47462800163), 
 
 ### Lesson 10.2.3 production publication — 2026-12-05
 Operator confirmed FRONTEND_DEPLOYMENT=PASS for f45463b, archive/local HTTP/Nginx exact hashes 498/498, RU/EN/ZH lesson HTTP200, 56 published catalog entries, root/closed cabinet/Family Tour HTTP200, all four services active and registration closed. Active /var/www/dchai/releases/20261205-f45463b-public; rollback /var/www/dchai/releases/20261205-5ae6820-public. Django runtime unchanged (55 catalog entries); reconcile to 56 and continue account launch readiness PR5, SMTP and password lifecycle. No real registration opened.
+
+### Catalog 56, mail readiness and rule lesson — 2026-12-05
+Private PR5 merged a44a744. Private draft PR6 553290e syncs exact deployed public f45463b catalog (56, old 55 unchanged), updates cabinet tests and adds isolated SMTP config validator with credential file and TLS/SSL selection; no production mail or signup enabled. Public draft PR20 57561b6 adds RU/EN/ZH rule-based explanations and executed RandomForest surrogate lab (300 held-out, fidelity .8933, accuracy .8367, black-box .9100; local leaf 10% coverage/.5667 fidelity). Canonical UI and publication gates pending. No VPS changes.
