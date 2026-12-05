@@ -10,5 +10,9 @@ Production currently exposes only closed student-preview. Do not replace URLconf
 
 References: https://docs.allauth.org/en/latest/account/configuration.html and https://docs.allauth.org/en/latest/account/rate_limits.html
 
-## Beget SMTP candidate
+## Beget SMTP candidate (superseded — historical)
 Official provider docs: https://beget.com/ru/kb/how-to/mail/obshhie-svedeniya and https://beget.com/ru/kb/manual/pochta. Use smtp.beget.com:465 implicit TLS, full mailbox username; proposed noreply@dchai.ru only after operator confirms mailbox exists and service entitlement. Do not assume STARTTLS 587 supported by Beget. Verify DNS and authenticated delivery, sender authorization, recipient receipt, and outbound restrictions in an isolated test before modifying production. Password supplied locally through systemd credential, never chat or git. Closed production mail backend and URLconf remain unchanged.
+
+
+### Unisender Go SMTP transport acceptance — 2026-12-05
+Operator confirmed verified sender subdomain auth.dchai.ru and DKIM in Unisender Go; Reg.ru DNS already configured. Supersedes Beget mailbox candidate. Rotated exposed credential; new key entered only on VPS. SMTP_DNS=PASS, SMTP_TLS=PASS (TLSv1.3), SMTP_AUTHENTICATION=PASS, SMTP_MESSAGE_ACCEPTED=PASS, SMTP_CREDENTIAL_SAVED=PASS, SMTP_TRANSPORT_TEST=PASS. smtp.go2.unisender.ru:587 STARTTLS; root-only credential file /etc/dchai-auth/unisender-smtp.key. Recipient inbox delivery not yet confirmed. nginx, PostgreSQL, dedicated Redis and Django production active. No public registration or production mail integration enabled. Preserve existing network isolation; next confirm recipient delivery and implement isolated full account lifecycle including password reset, without opening registration. Public PR20 head 44e40f4: SVG workflow success, catalog and Beget workflows failed; diagnose before visual acceptance or publication.
