@@ -83,12 +83,19 @@ def student_preview(request):
         email = EmailAddress.objects.filter(user=request.user, primary=True, verified=True).values_list("email", flat=True).first()
         full_name = request.user.get_full_name()
         groups = {}
+        for item in CATALOG:
+            key = ".".join(item["code"].split(".")[:2])
+            p = saved.get(item["uid"])
+            group = groups.setdefault(key, dict(code=key, title=item["title_i18n"][lang], total=0, completed=0, rows=[]))
+            group["total"] += 1
+            group["completed"] += int(bool(p and p.completed))
         for row in rows:
-            groups.setdefault(row["code"].split(".")[0], []).append(row)
+            groups[".".join(row["code"].split(".")[:2])]["rows"].append(row)
+        groups = [g for g in groups.values() if g["rows"]]
         next_lesson = next((item for item in CATALOG if not (saved.get(item["uid"]) and saved[item["uid"]].completed)), None)
         context.update(profile_name=full_name, profile_email=email,
                        first_name=request.user.first_name, last_name=request.user.last_name,
-                       initials=(full_name or email or "?")[:1].upper(), groups=groups.items(),
+                       initials=(full_name or email or "?")[:1].upper(), groups=groups,
                        remaining_count=len(CATALOG)-context["completed_count"],
                        percent=round(100*context["completed_count"]/max(1,len(CATALOG))),
                        next_lesson=next_lesson and dict(title=next_lesson["title_i18n"][lang], url="https://dchai.ru/"+next_lesson["url_i18n"][lang]),
