@@ -5,7 +5,8 @@ from pathlib import Path
 def main():
     acceptance = os.environ.get("DCH_MAIL_ACCEPTANCE") == "1"
     beta = os.environ.get("DCH_MAIL_BETA") == "1"
-    if acceptance == beta:
+    public = os.environ.get("DCH_MAIL_PUBLIC") == "1"
+    if sum((acceptance, beta, public)) != 1:
         raise RuntimeError("Exactly one explicit relay profile required")
     os.environ["DCH_AUTH_SYNTHETIC_ONLY"] = "1"
     os.environ["DJANGO_SETTINGS_MODULE"] = "dch_auth.settings"
@@ -20,6 +21,8 @@ def main():
         recipient = os.environ["DCH_MAIL_TEST_RECIPIENT"]
         if not recipient or any(c in recipient for c in "\r\n,; ") or recipient.count("@") != 1:
             raise RuntimeError("Single recipient required")
+    elif public:
+        recipient = None
     else:
         import json
         from django.core.validators import validate_email
