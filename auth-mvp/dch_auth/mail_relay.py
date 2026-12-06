@@ -17,9 +17,13 @@ def deliver(payload, recipient, backend):
     if not isinstance(payload, dict) or set(payload) != {"subject", "body", "to"}:
         raise ValueError("Recipient or payload rejected")
     targets = payload["to"]
-    if not isinstance(targets, list) or len(targets) != 1 or not isinstance(targets[0], str) or targets[0].casefold() not in allowed:
+    if not isinstance(targets, list) or len(targets) != 1 or not isinstance(targets[0], str) or (allowed is not None and targets[0].casefold() not in allowed):
         raise ValueError("Recipient or payload rejected")
     recipient = targets[0]
+    from django.core.validators import validate_email
+    validate_email(recipient)
+    if any(c in recipient for c in "\r\n,; "):
+        raise ValueError("Invalid recipient")
     if not all(isinstance(payload[k], str) for k in ("subject", "body")):
         raise ValueError("Invalid message")
     if "\n" in payload["subject"] or "\r" in payload["subject"]:
