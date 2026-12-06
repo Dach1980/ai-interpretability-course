@@ -389,3 +389,7 @@ Operator supplied Unisender support reply and Gmail screenshot: reset email ulti
 
 ### Restricted beta deployed — 2026-12-06
 Operator confirmed BETA_TECHNICAL_DEPLOYMENT=PASS for 5a120a5, 36 source files and 58 lessons; PostgreSQL backup verified; owner account created with usable password and verified email, no staff or superuser privileges. Separate dchai-auth-beta and dchai-mail-beta active/enabled, nginx routes switched, public signup/email change closed, anonymous progress writes blocked, Django admin disabled, pre-existing static admin unchanged. Both websites HTTP 200. Operator confirmed real browser login and screenshot shows 58 lessons. Progress/bookmarks persistence and real password reset remain pending. PR15 f055ef3 adds branded beta login and password visibility control, not deployed yet. No credentials recorded.
+
+
+## 2026-12-06 legal compliance candidate
+RKN notification transmitted per owner; registry pending. Private PR18 adds signup consent form, evidence model and migration, tests (not yet executed). See [audit](audits/2026-12-06-legal-consent-implementation.md). Do not deploy until documents approved and public URLs, feedback server enforcement, existing-user consent, CI and migration permissions verified. Production stays unchanged.
