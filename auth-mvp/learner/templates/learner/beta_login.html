@@ -13,7 +13,7 @@
 </style>
 </head>
 <body><main><section class="card" aria-labelledby="login-title">
-<div class="brand">DCH School AI <span class="tag">BETA</span></div>
+<div class="brand">DCH School AI {% url "account_signup" as signup_url %}{% if not signup_url %}<span class="tag">BETA</span>{% endif %}</div>
 <h1 id="login-title">Вход в личный кабинет</h1>
 <p>Продолжайте обучение, сохраняйте прогресс и закладки.</p>
 <form method="post" action="{% url 'account_login' %}">
@@ -31,7 +31,7 @@
 <button type="submit" class="submit">Войти</button>
 </form>
 <div class="links"><a href="{% url 'account_reset_password' %}">Забыли пароль?</a><a href="/">На главную</a></div>
-<p>Доступ только приглашённым студентам. Регистрация пока закрыта.</p>
+{% if signup_url %}<p><a href="{{ signup_url }}">Создать аккаунт</a></p>{% else %}<p>Доступ только приглашённым студентам. Регистрация пока закрыта.</p>{% endif %}
 </section></main>
 <script>
 (function () {
