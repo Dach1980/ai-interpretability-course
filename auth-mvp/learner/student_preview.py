@@ -60,7 +60,8 @@ def student_preview(request):
                              writable=uid in settings.DCH_SYNTHETIC_LESSON_UIDS))
     suffix = "" if lang == "ru" else "-" + lang
     known = {item["uid"] for item in CATALOG}
-    beta = getattr(settings, "DCH_BETA_EMAILS", None) is not None
+    public = getattr(settings, "DCH_PUBLIC_SIGNUP", False)
+    beta = getattr(settings, "DCH_BETA_EMAILS", None) is not None or public
     copy = dict(COPY[lang])
     if beta:
         copy.update({
@@ -78,6 +79,9 @@ def student_preview(request):
                    selected=selected, current_url=cabinet_url(lang, selected),
                    locale_links=[(key,cabinet_url(key,selected)) for key in COPY],
                    filters=[(key,label,cabinet_url(lang,key)) for key,label in (("all",COPY[lang]["all"]),("completed",COPY[lang]["done_filter"]),("bookmarked",COPY[lang]["saved_filter"]))])
+    if public:
+        copy["notice"] = {"ru":"Личный кабинет студента", "en":"Student account", "zh":"学生账户"}[lang]
+        copy["denied"] = {"ru":"Войдите в подтверждённый аккаунт.", "en":"Sign in to a verified account.", "zh":"请登录已验证的账户。"}[lang]
     if beta and allowed:
         from allauth.account.models import EmailAddress
         email = EmailAddress.objects.filter(user=request.user, primary=True, verified=True).values_list("email", flat=True).first()
@@ -117,7 +121,7 @@ def student_preview(request):
 def student_preview_update(request):
     gate()
     if request.POST.get("operation") == "profile":
-        if getattr(settings, "DCH_BETA_EMAILS", None) is None or not views.verified(request):
+        if (getattr(settings, "DCH_BETA_EMAILS", None) is None and not getattr(settings, "DCH_PUBLIC_SIGNUP", False)) or not views.verified(request):
             return HttpResponseForbidden()
         if set(request.POST) - {"operation", "first_name", "last_name", "csrfmiddlewaretoken"}:
             return HttpResponseBadRequest()
