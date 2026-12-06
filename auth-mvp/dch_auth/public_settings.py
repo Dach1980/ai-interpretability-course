@@ -18,3 +18,5 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 ACCOUNT_FORMS = {"signup": "dch_auth.legal_forms.ConsentSignupForm"}
+
+DCH_REQUIRE_LEGAL_ACCEPTANCE = True
