@@ -140,3 +140,37 @@ class StudentBrowserTests(LiveServerTestCase):
                     context.close()
             finally:
                 self.browser.close()
+
+    @override_settings(ROOT_URLCONF="dch_auth.beta_urls", DCH_BETA_EMAILS=frozenset({"a@example.invalid"}))
+    def test_beta_dashboard_profile_modules_and_progress(self):
+        with sync_playwright() as pw:
+            self.browser = pw.chromium.launch()
+            try:
+                for viewport in ({"width":390,"height":844},{"width":1280,"height":900}):
+                    context, page = self.page(viewport=viewport)
+                    page.goto(self.live_server_url + "/accounts/login/?next=/student-preview/%3Flang%3Den")
+                    page.locator('input[name="login"]').fill(self.a.email)
+                    page.locator('input[name="password"]').fill("Synthetic-only-A9!moon")
+                    page.locator('form[action*="/accounts/login/"] button[type="submit"]').first.click()
+                    page.wait_for_url("**/student-preview/?lang=en")
+                    self.assertEqual(page.locator("#published-count").inner_text(),"58")
+                    page.locator("#first-name").fill("Dmitry")
+                    page.locator("#last-name").fill("Test")
+                    page.get_by_role("button",name="Save profile").click()
+                    page.wait_for_url("**profile=saved")
+                    self.assertIn("Dmitry Test",page.locator("h1").inner_text())
+                    self.assertGreater(page.locator("details.module").count(),10)
+                    page.locator("#lesson-search").fill("1.1.1")
+                    row=page.locator('[data-uid="les-a-0001"]')
+                    self.assertTrue(row.is_visible())
+                    self.assertFalse(page.locator('[data-uid="les-a-0002"]').is_visible())
+                    page.locator("#lesson-search").fill("")
+                    if row.get_by_role("button",name="Mark complete",exact=True).count():
+                        row.get_by_role("button",name="Mark complete",exact=True).click()
+                    self.assertEqual(page.locator("#completed-count").inner_text(),"1")
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.get_by_role("button",name="Sign out").click()
+                    self.assertEqual(page.goto(self.live_server_url+"/student-preview/").status,403)
+                    context.close()
+            finally:
+                self.browser.close()

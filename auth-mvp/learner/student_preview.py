@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from django.conf import settings
-from django.http import Http404, HttpResponseRedirect
+from django.http import Http404, HttpResponseRedirect, HttpResponseBadRequest, HttpResponseForbidden
 from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
@@ -31,7 +31,7 @@ def locale(request):
 
 def selection(request):
     value = request.GET.get("filter", "all")
-    return value if value in {"all", "completed", "bookmarked"} else "all"
+    return value if value in {"all", "completed", "bookmarked", "pending"} else "all"
 
 def cabinet_url(lang, selected="all"):
     return reverse("student_preview") + "?" + urlencode({"lang": lang, "filter": selected})
@@ -52,7 +52,7 @@ def student_preview(request):
             p = saved.get(uid)
             completed = bool(p and p.completed)
             bookmarked = bool(p and p.bookmarked)
-            if selected == "completed" and not completed or selected == "bookmarked" and not bookmarked:
+            if selected == "completed" and not completed or selected == "bookmarked" and not bookmarked or selected == "pending" and completed:
                 continue
             rows.append(dict(uid=uid, code=item["code"], title=item["title_i18n"][lang],
                              url="https://dchai.ru/" + item["url_i18n"][lang],
@@ -78,7 +78,35 @@ def student_preview(request):
                    selected=selected, current_url=cabinet_url(lang, selected),
                    locale_links=[(key,cabinet_url(key,selected)) for key in COPY],
                    filters=[(key,label,cabinet_url(lang,key)) for key,label in (("all",COPY[lang]["all"]),("completed",COPY[lang]["done_filter"]),("bookmarked",COPY[lang]["saved_filter"]))])
-    response = render(request, "learner/student_preview.html", context, status=200 if allowed else 403)
+    if beta and allowed:
+        from allauth.account.models import EmailAddress
+        email = EmailAddress.objects.filter(user=request.user, primary=True, verified=True).values_list("email", flat=True).first()
+        full_name = request.user.get_full_name()
+        groups = {}
+        for item in CATALOG:
+            key = ".".join(item["code"].split(".")[:2])
+            p = saved.get(item["uid"])
+            group = groups.setdefault(key, dict(code=key, title=item["title_i18n"][lang], total=0, completed=0, rows=[]))
+            group["total"] += 1
+            group["completed"] += int(bool(p and p.completed))
+        for row in rows:
+            groups[".".join(row["code"].split(".")[:2])]["rows"].append(row)
+        groups = [g for g in groups.values() if g["rows"]]
+        next_lesson = next((item for item in CATALOG if not (saved.get(item["uid"]) and saved[item["uid"]].completed)), None)
+        context.update(profile_name=full_name, profile_email=email,
+                       first_name=request.user.first_name, last_name=request.user.last_name,
+                       initials=(full_name or email or "?")[:1].upper(), groups=groups,
+                       remaining_count=len(CATALOG)-context["completed_count"],
+                       percent=round(100*context["completed_count"]/max(1,len(CATALOG))),
+                       next_lesson=next_lesson and dict(title=next_lesson["title_i18n"][lang], url="https://dchai.ru/"+next_lesson["url_i18n"][lang]),
+                       profile_saved=request.GET.get("profile") == "saved")
+        context["w"].update({
+            "ru": dict(profile="Мой профиль", first="Имя", last="Фамилия", email="Электронная почта", save_profile="Сохранить профиль", saved="Профиль сохранён", greeting="Здравствуйте", unnamed="Студент", remaining="Осталось", resume="Продолжить обучение", module="Раздел", mark="Отметить пройденным", unmark="Отменить отметку", add_bookmark="В закладки", remove_bookmark="Убрать закладку", pending="Не пройденные", search="Поиск по урокам", no_results="Уроки не найдены"),
+            "en": dict(profile="My profile", first="First name", last="Last name", email="Email", save_profile="Save profile", saved="Profile saved", greeting="Hello", unnamed="Student", remaining="Remaining", resume="Continue learning", module="Section", mark="Mark complete", unmark="Undo completion", add_bookmark="Add bookmark", remove_bookmark="Remove bookmark", pending="Not completed", search="Search lessons", no_results="No matching lessons"),
+            "zh": dict(profile="我的资料", first="名", last="姓", email="电子邮件", save_profile="保存资料", saved="资料已保存", greeting="你好", unnamed="学生", remaining="剩余", resume="继续学习", module="章节", mark="标记完成", unmark="取消完成", add_bookmark="添加收藏", remove_bookmark="取消收藏", pending="未完成", search="搜索课程", no_results="未找到课程"),
+        }[lang])
+        context["filters"].append(("pending",context["w"]["pending"],cabinet_url(lang,"pending")))
+    response = render(request, "learner/beta_dashboard.html" if beta and allowed else "learner/student_preview.html", context, status=200 if allowed else 403)
     response["Referrer-Policy"] = "same-origin"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
@@ -88,6 +116,17 @@ def student_preview(request):
 @csrf_protect
 def student_preview_update(request):
     gate()
+    if request.POST.get("operation") == "profile":
+        if getattr(settings, "DCH_BETA_EMAILS", None) is None or not views.verified(request):
+            return HttpResponseForbidden()
+        if set(request.POST) - {"operation", "first_name", "last_name", "csrfmiddlewaretoken"}:
+            return HttpResponseBadRequest()
+        first, last = (request.POST.get(key, "").strip() for key in ("first_name", "last_name"))
+        if not first or any(len(value) > 150 or any(ord(c) < 32 for c in value) for value in (first,last)):
+            return HttpResponseBadRequest("Invalid profile name")
+        request.user.first_name, request.user.last_name = first, last
+        request.user.save(update_fields=["first_name", "last_name"])
+        return HttpResponseRedirect(cabinet_url(locale(request), selection(request)) + "&profile=saved")
     response = views.progress(request)
     if response.status_code != 200:
         return response
