@@ -5,10 +5,13 @@ from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
 from allauth.account.models import EmailAddress
+from learner.models import LegalAcceptance
+from dch_auth.legal_forms import LEGAL_VERSION
 
 @override_settings(ROOT_URLCONF="dch_auth.public_urls", DCH_PUBLIC_SIGNUP=True,
                    DCH_BETA_EMAILS=None, DCH_STUDENT_PREVIEW=True,
-                   LOGIN_REDIRECT_URL="/student-preview/")
+                   LOGIN_REDIRECT_URL="/student-preview/",
+                   ACCOUNT_FORMS={"signup": "dch_auth.legal_forms.ConsentSignupForm"})
 class PublicSignupTests(TestCase):
     def test_signup_requires_verified_email(self):
         cache.clear()
@@ -16,10 +19,12 @@ class PublicSignupTests(TestCase):
         password = "Synthetic-only-A9!moon"
         self.assertEqual(self.client.get(reverse("account_signup"), secure=True).status_code, 200)
         response = self.client.post(reverse("account_signup"), {
-            "email": email, "password1": password, "password2": password
+            "email": email, "password1": password, "password2": password,
+            "privacy_consent": "on", "user_agreement": "on", "legal_version": LEGAL_VERSION
         }, secure=True)
         self.assertEqual(response.status_code, 302)
         user = get_user_model().objects.get(email=email)
+        self.assertEqual(LegalAcceptance.objects.filter(user=user, version=LEGAL_VERSION).count(), 2)
         address = EmailAddress.objects.get(user=user)
         self.assertFalse(address.verified)
         self.assertEqual(len(mail.outbox), 1)
@@ -50,3 +55,11 @@ class PublicSignupTests(TestCase):
         self.client.post(response["Location"], {"password1":new_password,"password2":new_password}, secure=True)
         user.refresh_from_db()
         self.assertTrue(user.check_password(new_password))
+
+    def test_missing_or_stale_consent_rejected(self):
+        cache.clear()
+        data = {"email": "no-consent@example.invalid", "password1": "Synthetic-only-A9!moon", "password2": "Synthetic-only-A9!moon", "legal_version": LEGAL_VERSION}
+        for extra in ({}, {"privacy_consent": "on"}, {"privacy_consent": "on", "user_agreement": "on", "legal_version": "stale"}):
+            self.assertEqual(self.client.post(reverse("account_signup"), {**data, **extra}, secure=True).status_code, 200)
+        self.assertFalse(get_user_model().objects.filter(email=data["email"]).exists())
+        self.assertFalse(LegalAcceptance.objects.exists())

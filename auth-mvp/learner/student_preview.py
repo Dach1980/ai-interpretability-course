@@ -12,7 +12,10 @@ from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 
 from . import views
-from .models import Progress
+from .models import Progress, LegalAcceptance
+from dch_auth.legal_forms import LEGAL_VERSION
+from django.db import transaction
+from django.http import JsonResponse
 
 COPY = {
     "ru": dict(title="Личный кабинет", notice="Закрытое испытание. Регистрация закрыта. Используйте только синтетические учётные записи.", library="Все уроки", login="Войти", logout="Выйти", published="Открытые уроки", completed="Пройдено", bookmarks="Закладки", learning="Моё обучение", denied="Войдите в подтверждённый тестовый аккаунт.", done="Пройден", save="Закладка", unavailable="Сохранение пока недоступно для этого урока", all="Все", done_filter="Пройденные", saved_filter="Закладки", empty="Нет уроков в этом разделе.", scope="Сохранение проверяется на всех открытых уроках. Все бесплатные уроки остаются открытыми."),
@@ -110,6 +113,9 @@ def student_preview(request):
             "zh": dict(profile="我的资料", first="名", last="姓", email="电子邮件", save_profile="保存资料", saved="资料已保存", greeting="你好", unnamed="学生", remaining="剩余", resume="继续学习", module="章节", mark="标记完成", unmark="取消完成", add_bookmark="添加收藏", remove_bookmark="取消收藏", pending="未完成", search="搜索课程", no_results="未找到课程"),
         }[lang])
         context["filters"].append(("pending",context["w"]["pending"],cabinet_url(lang,"pending")))
+    if public and allowed and getattr(settings, 'DCH_REQUIRE_LEGAL_ACCEPTANCE', False):
+        accepted = set(LegalAcceptance.objects.filter(user=request.user, version=LEGAL_VERSION).values_list('document', flat=True))
+        context.update(legal_pending=not {'student_consent', 'user_agreement'}.issubset(accepted), legal_version=LEGAL_VERSION)
     response = render(request, "learner/beta_dashboard.html" if beta and allowed else "learner/student_preview.html", context, status=200 if allowed else 403)
     response["Referrer-Policy"] = "same-origin"
     response["X-Robots-Tag"] = "noindex, nofollow"
@@ -120,6 +126,19 @@ def student_preview(request):
 @csrf_protect
 def student_preview_update(request):
     gate()
+    if request.POST.get("operation") == "legal":
+        if not getattr(settings, "DCH_REQUIRE_LEGAL_ACCEPTANCE", False) or not views.verified(request):
+            return HttpResponseForbidden()
+        if request.POST.get("legal_version") != LEGAL_VERSION or any(request.POST.get(k) != "on" for k in ("privacy_consent", "user_agreement")):
+            return HttpResponseBadRequest("Consent required")
+        with transaction.atomic():
+            for kind in ("student_consent", "user_agreement"):
+                LegalAcceptance.objects.get_or_create(user=request.user, document=kind, version=LEGAL_VERSION)
+        return HttpResponseRedirect(cabinet_url(locale(request), selection(request)))
+    if getattr(settings, "DCH_REQUIRE_LEGAL_ACCEPTANCE", False) and views.verified(request):
+        accepted = set(LegalAcceptance.objects.filter(user=request.user, version=LEGAL_VERSION).values_list("document", flat=True))
+        if not {"student_consent", "user_agreement"}.issubset(accepted):
+            return HttpResponseForbidden("Consent required")
     if request.POST.get("operation") == "profile":
         if (getattr(settings, "DCH_BETA_EMAILS", None) is None and not getattr(settings, "DCH_PUBLIC_SIGNUP", False)) or not views.verified(request):
             return HttpResponseForbidden()
@@ -135,3 +154,11 @@ def student_preview_update(request):
     if response.status_code != 200:
         return response
     return HttpResponseRedirect(cabinet_url(locale(request), selection(request)))
+
+
+@never_cache
+@require_GET
+def session_identity(request):
+    response = JsonResponse({"authenticated": bool(views.verified(request)), "name": request.user.get_full_name() if views.verified(request) else ""})
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
