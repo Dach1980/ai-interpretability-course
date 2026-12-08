@@ -1,0 +1,25 @@
+{% extends "learner/auth_shell.html" %}
+{% block head_title %}Регистрация{% endblock %}
+{% block content %}
+<h1>Создайте аккаунт</h1>
+<p>Начните изучать искусственный интеллект, сохраняйте прогресс и закладки.</p>
+<form method="post" action="{% url 'account_signup' %}">
+{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+{% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+{% for field in form.visible_fields %}
+{% if field.name == "privacy_consent" or field.name == "user_agreement" %}
+{% else %}
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}
+{% if field.name == "password1" %}<div class="meter" aria-hidden="true"><span id="password-meter"></span></div><p class="hint" id="password-hint" aria-live="polite">Минимум 12 символов</p>{% endif %}
+{% if field.name == "password2" %}<p class="hint" id="password-match" aria-live="polite"></p>{% endif %}
+{% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+{% endif %}
+{% endfor %}
+{% if form.privacy_consent %}<label class="consent">{{ form.privacy_consent }}<span>{{ form.privacy_consent.label }}</span></label>{{ form.privacy_consent.errors }}{% endif %}
+{% if form.user_agreement %}<label class="consent">{{ form.user_agreement }}<span>{{ form.user_agreement.label }}</span></label>{{ form.user_agreement.errors }}{% endif %}
+<button type="submit">Создать аккаунт</button>
+</form>
+<div class="links"><a href="{% url 'account_login' %}">Уже есть аккаунт? Войти</a><a href="/legal/privacy.html">Политика обработки персональных данных</a></div>
+{% endblock %}

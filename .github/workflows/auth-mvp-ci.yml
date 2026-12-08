@@ -39,6 +39,18 @@ jobs:
         env:
           DCH_AUTH_BROWSER_TESTS: '1'
         run: python manage.py test learner.test_student_browser -v 2
+      - name: Test public authentication UI in Chromium
+        env:
+          DCH_AUTH_BROWSER_TESTS: '1'
+          DCH_AUTH_SCREENSHOTS: ${{ runner.temp }}/auth-ui-screens
+        run: python manage.py test learner.test_auth_ui_browser -v 2
+      - name: Upload auth UI screenshots
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: auth-ui-screens-${{ github.sha }}
+          path: ${{ runner.temp }}/auth-ui-screens
+          retention-days: 7
   postgres:
     runs-on: ubuntu-latest
     services:
@@ -115,3 +127,4 @@ jobs:
           path: ${{ runner.temp }}/django-release
           if-no-files-found: error
           retention-days: 7
+
