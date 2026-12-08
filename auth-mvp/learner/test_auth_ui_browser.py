@@ -5,7 +5,7 @@ from pathlib import Path
 from django.test import LiveServerTestCase, override_settings
 
 @unittest.skipUnless(os.environ.get("DCH_AUTH_BROWSER_TESTS") == "1", "Explicit browser job required")
-@override_settings(ROOT_URLCONF="dch_auth.public_urls", DCH_PUBLIC_SIGNUP=True,
+@override_settings(STATIC_URL="/static/", ROOT_URLCONF="dch_auth.public_urls", DCH_PUBLIC_SIGNUP=True,
                    DCH_BETA_EMAILS=None, DCH_STUDENT_PREVIEW=True,
                    ACCOUNT_FORMS={"signup": "dch_auth.legal_forms.ConsentSignupForm"})
 class AuthUIBrowserTests(LiveServerTestCase):
@@ -24,7 +24,7 @@ class AuthUIBrowserTests(LiveServerTestCase):
                     context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(self.live_server_url+"/") else r.abort())
                     page = context.new_page()
                     for name,path in [("signup","/accounts/signup/"),("login","/accounts/login/"),("reset","/accounts/password/reset/"),("verify","/accounts/confirm-email/")]:
-                        self.assertEqual(page.goto(self.live_server_url+path).status,200)
+                        self.assertEqual(page.goto(self.live_server_url+path).status,200,path)
                         self.assertTrue(page.locator(".card").is_visible())
                         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                         if name == "signup":
