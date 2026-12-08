@@ -17,7 +17,10 @@ class PublicSignupTests(TestCase):
         cache.clear()
         email = "new-student@example.invalid"
         password = "Synthetic-only-A9!moon"
-        self.assertEqual(self.client.get(reverse("account_signup"), secure=True).status_code, 200)
+        response = self.client.get(reverse("account_signup"), secure=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/auth_shell.html")
+        self.assertContains(response, "Создайте аккаунт")
         response = self.client.post(reverse("account_signup"), {
             "email": email, "password1": password, "password2": password,
             "privacy_consent": "on", "user_agreement": "on", "legal_version": LEGAL_VERSION

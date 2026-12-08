@@ -1,5 +1,6 @@
 """Non-deployable test settings. No real mail, production databases or secrets."""
 import os
+from pathlib import Path
 if os.environ.get("DCH_AUTH_SYNTHETIC_ONLY") != "1":
     raise RuntimeError("Synthetic test environment only")
 SECRET_KEY = "test-only-not-a-production-secret"
@@ -21,7 +22,7 @@ MIDDLEWARE = [
 ]
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
-    "APP_DIRS": True, "OPTIONS": {"context_processors": [
+    "DIRS": [Path(__file__).resolve().parents[1] / "learner" / "templates"], "APP_DIRS": True, "OPTIONS": {"context_processors": [
         "django.template.context_processors.request",
         "django.contrib.auth.context_processors.auth",
         "django.contrib.messages.context_processors.messages",
