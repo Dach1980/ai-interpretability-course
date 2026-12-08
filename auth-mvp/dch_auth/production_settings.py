@@ -33,7 +33,7 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
 ]
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
-              "APP_DIRS": True, "OPTIONS": {"context_processors": [
+              "DIRS": [Path(__file__).resolve().parents[1] / "learner" / "templates"], "APP_DIRS": True, "OPTIONS": {"context_processors": [
                   "django.template.context_processors.request",
                   "django.contrib.auth.context_processors.auth",
                   "django.contrib.messages.context_processors.messages",

@@ -25,7 +25,7 @@ class AuthUIBrowserTests(LiveServerTestCase):
                     page = context.new_page()
                     for name,path in [("signup","/accounts/signup/"),("login","/accounts/login/"),("reset","/accounts/password/reset/"),("verify","/accounts/confirm-email/")]:
                         self.assertEqual(page.goto(self.live_server_url+path).status,200,path)
-                        self.assertTrue(page.locator(".card").is_visible())
+                        self.assertTrue(page.locator(".card").is_visible(), path)
                         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                         if name == "signup":
                             self.assertEqual(page.locator(".eye").count(),2)
