@@ -77,7 +77,7 @@ class StudentBrowserTests(LiveServerTestCase):
                 self.assertEqual(page.locator("#completed-count").inner_text(),"1")
                 self.assertEqual(page.locator("#bookmark-count").inner_text(),"1")
                 self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
-                for label, language in (("RU","ru"),("ZH","zh-CN"),("EN","en")):
+                for label, language in (("RU","ru"),("中文","zh-CN"),("EN","en")):
                     page.locator("header nav").get_by_role("link",name=label,exact=True).click()
                     self.assertEqual(page.locator("html").get_attribute("lang"),language)
                     self.assertEqual(page.locator("#completed-count").inner_text(),"1")
