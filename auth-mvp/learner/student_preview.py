@@ -85,7 +85,25 @@ def student_preview(request):
     if public:
         copy["notice"] = {"ru":"Личный кабинет студента", "en":"Student account", "zh":"学生账户"}[lang]
         copy["denied"] = {"ru":"Войдите в подтверждённый аккаунт.", "en":"Sign in to a verified account.", "zh":"请登录已验证的账户。"}[lang]
+    copy.update({
+        "ru": dict(legal_title="Документы и согласия", legal_intro="Для сохранения профиля и прогресса подтвердите актуальные документы.", legal_consent="Даю согласие на обработку персональных данных", legal_terms="Принимаю пользовательское соглашение", legal_policy="Политика обработки персональных данных", legal_accept="Подтвердить", track_progress="Прогресс по трекам", planet_progress="Планеты обучения", track="Трек"),
+        "en": dict(legal_title="Legal documents and consent", legal_intro="Accept the current documents to save your profile and progress.", legal_consent="I consent to the processing of personal data", legal_terms="I accept the user agreement", legal_policy="Personal data policy", legal_accept="Confirm", track_progress="Track progress", planet_progress="Learning planets", track="Track"),
+        "zh": dict(legal_title="法律文件与同意", legal_intro="请确认当前文件以保存个人资料与学习进度。", legal_consent="我同意处理个人数据", legal_terms="我接受用户协议", legal_policy="个人数据政策", legal_accept="确认", track_progress="学习路线进度", planet_progress="学习星球", track="路线"),
+    }[lang])
     if beta and allowed:
+        tracks, planets = {}, {}
+        for item in CATALOG:
+            track = item["uid"].split("-")[1].upper()
+            planet = track + "." + item["code"].split(".")[0]
+            completed = int(bool(saved.get(item["uid"]) and saved[item["uid"]].completed))
+            for collection, key in ((tracks, track), (planets, planet)):
+                entry = collection.setdefault(key, dict(code=key, total=0, completed=0))
+                entry["total"] += 1
+                entry["completed"] += completed
+        for entry in list(tracks.values()) + list(planets.values()):
+            entry["percent"] = round(100 * entry["completed"] / entry["total"])
+            entry["fraction"] = format(entry["completed"] / entry["total"], ".3f")
+        context.update(track_progress=list(tracks.values()), planet_progress=list(planets.values()))
         from allauth.account.models import EmailAddress
         email = EmailAddress.objects.filter(user=request.user, primary=True, verified=True).values_list("email", flat=True).first()
         full_name = request.user.get_full_name()
