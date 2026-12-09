@@ -13,6 +13,7 @@ def main():
     import django
     django.setup()
     from .unisender import unisender_settings
+    from .mail_config import smtp_settings
     from .mail_relay import serve
     directory = Path(os.environ["RUNTIME_DIRECTORY"])
     if directory != Path("/run/dchai-mail-acceptance" if acceptance else "/run/dchai-mail-beta"):
@@ -33,8 +34,16 @@ def main():
             validate_email(address)
         recipient = frozenset(address.casefold() for address in addresses)
     os.umask(0o007)
-    serve(str(directory / "relay.sock"), recipient,
-          unisender_settings(os.environ["DCH_SMTP_USERNAME"], os.environ["CREDENTIALS_DIRECTORY"]))
+    provider = os.environ.get("DCH_MAIL_PROVIDER", "unisender")
+    if provider == "beget":
+        config = smtp_settings("smtp.beget.com", 465, "noreply@dchai.ru",
+                               "noreply@dchai.ru", os.environ["CREDENTIALS_DIRECTORY"],
+                               credential_name="django-beget-smtp-password")
+    elif provider == "unisender":
+        config = unisender_settings(os.environ["DCH_SMTP_USERNAME"], os.environ["CREDENTIALS_DIRECTORY"])
+    else:
+        raise RuntimeError("Unknown mail provider")
+    serve(str(directory / "relay.sock"), recipient, config)
 
 if __name__ == "__main__":
     main()
