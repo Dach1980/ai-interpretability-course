@@ -9,6 +9,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
  for width in [390,1280]:
   page=b.new_page(viewport={'width':width,'height':900},color_scheme='dark')
+  page.route('https://**/*', lambda route: route.fulfill(status=200,body='') if '/embed/' in route.request.url else route.abort())
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   for f in sorted(root.glob('*.html')):
    page.goto(f.as_uri()); page.evaluate("localStorage.removeItem('dch-school-theme'); localStorage.removeItem('dch-theme')"); page.reload(); assert page.locator('h1').count()==1
@@ -26,7 +27,11 @@ with sync_playwright() as p:
    if f.name.startswith('lesson'):
     page.locator('input[value="0"]').first.check();page.locator('.quiz button').click();assert 'Попробуйте' in page.locator('output').inner_text()
     page.locator('input[value="1"]').check();page.locator('.quiz button').click();assert 'Верно' in page.locator('output').inner_text()
-    assert page.locator('.diagram span').count()==4
+    assert page.locator('.course-figure img').evaluate('(img)=>img.complete && img.naturalWidth>0')
+    assert 'rutube.ru/play/embed/' in page.locator('.video-frame iframe').get_attribute('src')
+    if page.locator('button[data-embed*="youtube"]').count():
+     page.locator('button[data-embed*="youtube"]').click();assert 'youtube-nocookie.com/embed/' in page.locator('.video-frame iframe').get_attribute('src')
+     page.locator('button[data-embed*="rutube"]').click();assert 'rutube.ru/play/embed/' in page.locator('.video-frame iframe').get_attribute('src')
    assert not errors, errors
    print(width,f.name,'PASS')
   page.close()

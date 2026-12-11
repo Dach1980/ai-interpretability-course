@@ -4,6 +4,11 @@ on:
     paths:
       - 'curriculum/track-c/lm-studio-intensive/**'
       - '.github/workflows/lm-studio-preview.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'curriculum/track-c/lm-studio-intensive/**'
+      - '.github/workflows/lm-studio-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +25,7 @@ jobs:
       - run: python curriculum/track-c/lm-studio-intensive/verify_preview.py
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: private-lm-studio-review
           path: |
