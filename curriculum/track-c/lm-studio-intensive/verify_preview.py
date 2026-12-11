@@ -8,10 +8,11 @@ root=Path(__file__).resolve().parent / 'preview'
 with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
  for width in [390,1280]:
-  page=b.new_page(viewport={'width':width,'height':900})
+  page=b.new_page(viewport={'width':width,'height':900},color_scheme='dark')
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   for f in sorted(root.glob('*.html')):
-   page.goto(f.as_uri()); assert page.locator('h1').count()==1
+   page.goto(f.as_uri()); page.evaluate("localStorage.removeItem('dch-school-theme'); localStorage.removeItem('dch-theme')"); page.reload(); assert page.locator('h1').count()==1
+   assert page.locator('header .brand img').evaluate('(img)=>img.complete && img.naturalWidth>0')
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (f.name,width,'overflow')
    for link in page.locator('a[href]').all():
     url=link.get_attribute('href')
@@ -19,7 +20,7 @@ with sync_playwright() as p:
     path,_,anchor=url.partition('#')
     assert (root/path).is_file() if path else page.locator('#'+anchor).count()==1, (f.name,url)
    page.screenshot(path=str(screens / f'{f.stem}-{width}-dark.png'))
-   page.locator('#theme').click(); assert page.locator('html').get_attribute('data-theme')=='light'
+   page.locator('[data-dch-theme-control]').click(); assert page.locator('html').get_attribute('data-theme')=='light'
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (f.name,width,'light overflow')
    page.screenshot(path=str(screens / f'{f.stem}-{width}-light.png'))
    if f.name.startswith('lesson'):
