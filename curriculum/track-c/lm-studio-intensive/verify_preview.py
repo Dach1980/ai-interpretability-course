@@ -2,6 +2,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from html.parser import HTMLParser
 import re
+screens = Path('preview-screenshots')
+screens.mkdir(exist_ok=True)
 root=Path(__file__).resolve().parent / 'preview'
 with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
@@ -16,8 +18,10 @@ with sync_playwright() as p:
     if url.startswith('http'):continue
     path,_,anchor=url.partition('#')
     assert (root/path).is_file() if path else page.locator('#'+anchor).count()==1, (f.name,url)
+   page.screenshot(path=str(screens / f'{f.stem}-{width}-dark.png'))
    page.locator('#theme').click(); assert page.locator('html').get_attribute('data-theme')=='light'
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (f.name,width,'light overflow')
+   page.screenshot(path=str(screens / f'{f.stem}-{width}-light.png'))
    if f.name.startswith('lesson'):
     page.locator('input[value="0"]').first.check();page.locator('.quiz button').click();assert 'Попробуйте' in page.locator('output').inner_text()
     page.locator('input[value="1"]').check();page.locator('.quiz button').click();assert 'Верно' in page.locator('output').inner_text()
