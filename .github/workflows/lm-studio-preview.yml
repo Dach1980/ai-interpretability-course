@@ -18,3 +18,11 @@ jobs:
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python curriculum/track-c/lm-studio-intensive/verify_preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-lm-studio-review
+          path: |
+            curriculum/track-c/lm-studio-intensive/preview/
+            preview-screenshots/
+          retention-days: 7
