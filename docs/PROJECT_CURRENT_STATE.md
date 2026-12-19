@@ -68,3 +68,8 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 ### Занятия 3.2.1 и 3.2.2 — 06.12.2026
 
 [Опись](../study/netology-ai-agents/modules/03-agent-task-design/lessons/sources/README-03-02.md): 11 файлов, 10 уникальных. Девять сохранены без изменения, 23 слайда большой презентации n8n в компактной визуальной копии; оригинал сохранён в исходном RAR, ссылка и SHA-256 в описи. Оба занятия завершены, самостоятельная работа принята по скриншоту. Анализ и перспективы [3.2.1](../study/netology-ai-agents/netology-material-review/03-02-01-designing-an-agent.md), [3.2.2](../study/netology-ai-agents/netology-material-review/03-02-02-agent-environment.md). Выявлено расхождение инструкции и ожидаемых категорий в Albato. Практические проверки сервисов и production не выполнялись. Следующее занятие программы 3.2.3.
+
+
+## 2026-12-19 · Учебная ветка Нетологии
+
+[Модуль 4](../study/netology-ai-agents/modules/04-agent-architecture/README.md) — материалы четырёх занятий, решение 02.03 для размещения в облаке и проект 04.03. Следующий шаг — запуск трёх примеров в n8n с LLM и Google Sheets. [Оценка и план лабораторной](../study/netology-ai-agents/netology-material-review/04-agent-architecture.md). Сайт не менялся.
