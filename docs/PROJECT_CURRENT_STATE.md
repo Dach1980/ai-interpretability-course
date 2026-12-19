@@ -73,3 +73,7 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 ## 2026-12-19 · Учебная ветка Нетологии
 
 [Модуль 4](../study/netology-ai-agents/modules/04-agent-architecture/README.md) — материалы четырёх занятий, решение 02.03 для размещения в облаке и проект 04.03. Следующий шаг — запуск трёх примеров в n8n с LLM и Google Sheets. [Оценка и план лабораторной](../study/netology-ai-agents/netology-material-review/04-agent-architecture.md). Сайт не менялся.
+
+## 2026-12-19 · Авторская программа ИИ-агентов
+
+[План 0.1](../study/netology-ai-agents/site-track/curriculum.md) · [Аудит](audits/2026-12-19-agent-curriculum.md). 02.03 отправлена на проверку, оценка ожидается. 04.03 требует запуска. Для школы первым предложен пилот 04.04 на синтетическом комплекте. Уроки пока в плане.

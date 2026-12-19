@@ -18,3 +18,6 @@
 Для итоговой работы выделен [модуль 8](modules/08-implementation-simulator/README.md). [Идеи для будущего трека DCH School](site-track/README.md) ведём по мере прохождения курса.
 
 [Анализ материалов Нетологии и идеи их переработки для DCH School](netology-material-review/README.md).
+
+
+[Программа трека DCH School — 8 модулей и 32 урока](site-track/curriculum.md)
