@@ -1,0 +1,15 @@
+name: netology-0403
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.50.16
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Vladivostok
+      TZ: Asia/Vladivostok
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

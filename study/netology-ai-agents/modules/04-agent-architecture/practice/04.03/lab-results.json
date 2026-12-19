@@ -1,0 +1,34 @@
+{
+  "environment": "n8n 2.50.16 CLI",
+  "mode": "Mock LLM and local HTTP collector in place of Google Sheets",
+  "status": "success",
+  "routes": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "rows": [
+    {
+      "message": "Сколько стоит настройка рекламы?",
+      "category": "price",
+      "summary": "Стоимость настройки рекламы",
+      "status": "Запрос цены",
+      "date": "2026-12-19T03:01:56.882-05:00"
+    },
+    {
+      "message": "Добрый день, хочу записаться на консультацию.",
+      "category": "consultation",
+      "summary": "Запись на консультацию",
+      "status": "Запись",
+      "date": "2026-12-19T03:01:56.894-05:00"
+    },
+    {
+      "message": "Здравствуйте, расскажите, чем вы занимаетесь.",
+      "category": "other",
+      "summary": "Общая информация о компании",
+      "status": "Общий вопрос",
+      "date": "2026-12-19T03:01:56.900-05:00"
+    }
+  ]
+}
