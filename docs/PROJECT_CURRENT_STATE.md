@@ -89,3 +89,7 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 ## 19.12.2026 · Практикум по автоматизации
 
 [План десяти уроков](../study/netology-ai-agents/site-track/n8n-lm-studio.md) · [Аудит](audits/2026-12-19-n8n-practicum.md). Следующий эксперимент — повторная доставка обращения.
+
+## 20.12.2026 · Модуль 4 завершён
+
+Обе практики зачтены. [Отзывы](../study/netology-ai-agents/modules/04-agent-architecture/feedback.md) · [Шаблоны](../study/netology-ai-agents/site-track/templates/feedback/README.md) · [Аудит](audits/2026-12-20-feedback.md). Следующий эксперимент — ветка Invalid.

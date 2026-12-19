@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ decision }} · {{ group }} · {{ task }}</title>
+<body style="margin:0;background:#eff3f7;color:#182d43;font:16px/1.55 Arial,sans-serif">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:22px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;text-align:left;overflow-wrap:anywhere">
+<tr><td style="padding:0 0 14px;font-weight:bold;color:#163450">DCH <span style="color:#087363">AI SCHOOL</span>　 ·　 {{ group }}</td></tr>
+<tr><td style="background:#fff;border-radius:18px;padding:24px">
+<div style="font-size:14px;color:#52677a">{{ course }} / {{ module }}</div>
+<h1 style="font-size:24px;line-height:1.25;margin:10px 0 18px">{{ task }}</h1>
+<div style="padding:16px 20px;border-radius:12px;background:{{ '#d8f7eb' if accepted else '#fff0ce' }};font-weight:bold;font-size:20px">{{ decision }}</div>
+<p>Здравствуйте, {{ student }}!</p>
+<p>{{ finding }}</p>
+<div style="background:#f2f5f8;padding:16px 20px;border-radius:12px"><b>{{ 'Для следующего эксперимента' if accepted else 'Что исправить перед повторной сдачей' }}</b><br>{{ advice }}</div>
+<p style="font-size:14px;color:#465e73">{{ teacher }} · преподаватель курса</p>
+<a href="{{ work_url }}" style="display:inline-block;background:#163450;color:white;padding:13px 20px;text-decoration:none;border-radius:9px;font-weight:bold">{{ action }} →</a>
+</td></tr>
+<tr><td style="padding:18px 8px;font-size:14px">Остались вопросы? <a style="color:#075f62" href="{{ support_url }}">Написать куратору</a></td></tr>
+</table></td></tr></table></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ module }} · DCH School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#142d44;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+header{background:#112c45;color:white;padding:24px 0 44px}main,nav{width:min(94%,960px);margin:auto}
+nav a{color:#9de7d9}nav b{letter-spacing:1px}h1,h2,p{margin:10px 0}h1{font-size:clamp(23px,4vw,32px)}
+section,details{background:white;border:1px solid #dce5ed;border-radius:16px;margin-bottom:12px}
+section{padding:26px;margin-top:-26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-top:4px solid #108275}
+strong{color:#08695f}aside{background:#e2f6f1;border-radius:12px;padding:20px;text-align:center}
+a{color:#075c77;text-underline-offset:3px}.button{display:inline-block;padding:12px 18px;border-radius:9px;background:#123650;color:white;text-decoration:none;font-weight:bold;margin:8px 0}
+summary{padding:16px;cursor:pointer;font-weight:bold}details div{padding:12px 16px;border-top:1px solid #e1e8ee;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+small{display:block;font-size:14px;color:#4e6477}footer{padding:10px 0 25px}
+@media(max-width:620px){section{grid-template-columns:1fr;padding:18px}aside{text-align:left}}
+</style>
+<header><nav><b>DCH AI SCHOOL</b>　/　<a href="{{ course_url }}">{{ course }}</a><h1>{{ module }}</h1>{{ dates }}　·　{{ group }}</nav></header>
+<main><section><div><strong>{{ 'Модуль завершён' if complete else 'Обучение продолжается' }}</strong>
+<h2>{{ student }}, {{ 'вы справились!' if complete else 'продолжим?' }}</h2>
+<p>Зачтено обязательных работ — {{ passed }} из {{ total }}.</p>
+<a class="button" href="{{ next_url }}">{{ next_title }} →</a></div>
+{% if complete %}<aside><b>Свидетельство об обучении</b><br>
+{% if pdf_url %}<a class="button" href="{{ pdf_url }}">Скачать PDF ↓</a>{% else %}Документ готовится{% endif %}
+{% if share_url %}<br><a href="{{ share_url }}">Открыть публичную версию</a>{% endif %}</aside>{% endif %}</section>
+<h2>Программа модуля</h2>
+{% for unit in units %}<details open><summary>{{ unit.title }}</summary>
+{% for item in unit.lessons %}<div><span>{{ item.name }}<small>{{ item.kind }} · {{ item.minutes }} мин</small></span>
+<strong>{{ item.status }}</strong>{% if item.review %}<a href="{{ item.review }}">Открыть отзыв</a>{% endif %}</div>{% endfor %}</details>{% endfor %}
+<footer><a href="{{ support_url }}">Задать вопрос куратору</a></footer></main></html>

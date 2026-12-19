@@ -12,3 +12,6 @@
 | [4. Архитектура и сборка](04-agent-architecture.md) | Четыре занятия и два задания | Сверка проектных документов, проверка записи и повторов |
 
 [К учебному журналу](../README.md) · [К плану будущего трека](../site-track/README.md)
+
+
+[Разбор оформления письма и кабинета](../site-track/templates/feedback/README.md) · [Итоги двух проверок](../modules/04-agent-architecture/feedback.md)
