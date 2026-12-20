@@ -99,3 +99,5 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 [AGENTS-01](../study/netology-ai-agents/site-track/skydive-ai-agents-01.md) подготовлено для передачи. Реализация и публикация не выполнялись. [Аудит](audits/2026-12-20-skydive-ai-agents.md).
 
 [20.12.2026 · Карта AGIN-10, наличие материалов и предложения DCH](../study/netology-ai-agents/netology-material-review/course-map.md)
+
+[20.12.2026 · Макет курса и UI-01](audits/2026-12-20-agents-preview.md). Следующий материал — 01.01. Презентации достаточны, видео не блокирует разработку.
