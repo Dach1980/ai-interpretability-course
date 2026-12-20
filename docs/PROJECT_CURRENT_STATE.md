@@ -93,3 +93,7 @@ Owner confirms sitemap HTTP 200 XML 184 URLs, public home HTTP 200 without X-Rob
 ## 20.12.2026 · Модуль 4 завершён
 
 Обе практики зачтены. [Отзывы](../study/netology-ai-agents/modules/04-agent-architecture/feedback.md) · [Шаблоны](../study/netology-ai-agents/site-track/templates/feedback/README.md) · [Аудит](audits/2026-12-20-feedback.md). Следующий эксперимент — ветка Invalid.
+
+## 20.12.2026 · ИИ-агенты
+
+[AGENTS-01](../study/netology-ai-agents/site-track/skydive-ai-agents-01.md) подготовлено для передачи. Реализация и публикация не выполнялись. [Аудит](audits/2026-12-20-skydive-ai-agents.md).
