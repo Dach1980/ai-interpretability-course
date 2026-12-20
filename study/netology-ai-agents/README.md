@@ -21,3 +21,5 @@
 
 
 [Программа трека DCH School — 8 модулей и 32 урока](site-track/curriculum.md)
+
+[20.12.2026 · Карта AGIN-10, наличие материалов и предложения DCH](netology-material-review/course-map.md)

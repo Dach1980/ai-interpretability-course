@@ -15,3 +15,5 @@
 
 
 [Разбор оформления письма и кабинета](../site-track/templates/feedback/README.md) · [Итоги двух проверок](../modules/04-agent-architecture/feedback.md)
+
+[20.12.2026 · Карта AGIN-10, наличие материалов и предложения DCH](course-map.md)
